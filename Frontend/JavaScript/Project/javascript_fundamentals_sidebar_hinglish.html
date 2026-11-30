@@ -114,11 +114,13 @@ console.log(4 * 2);</textarea>
                 <a class="sub" href="#ternary">Ternary operator</a>
                 <a href="#loops">21. Loops</a>
                 <a class="sub" href="#for-loop">for loop</a>
-                <a class="sub" href="#while-loop">while & do...while</a>
+                <a class="sub" href="#while-loop">while loop</a>
+                <a class="sub" href="#do-while-loop">do...while loop</a>
                 <a class="sub" href="#for-of">for...of Loop</a>
                 <a class="sub" href="#for-in">for...in Loop</a>
                 <a class="sub" href="#break">break Statement</a>
                 <a class="sub" href="#continue">continue Statement</a>
+                <a class="sub" href="#multiplication-table">5 ka table</a>
                 <a href="#functions">22. Functions</a>
                 <a class="sub" href="#function-basics">Parameters & return</a>
                 <a class="sub" href="#arrow-functions">Function & arrow expressions</a>
@@ -164,6 +166,9 @@ MOV AX, 1</pre>
                     <div class="card">
                         <h3>High-level</h3>
                         <p>Human-readable aur abstractions ke saath comparatively aasaan language.</p>
+                        <p class="syntax-label">High-level JavaScript mein value calculate karke print karne ka syntax:</p>
+                        <pre class="syntax-example"><code><span class="syntax-keyword">let</span> <span class="syntax-variable">total</span> <span class="syntax-operator">=</span> <span class="syntax-value">10</span> <span class="syntax-operator">+</span> <span class="syntax-value">20</span><span class="syntax-punctuation">;</span>
+<span class="syntax-function">console.log</span>(<span class="syntax-variable">total</span>)<span class="syntax-punctuation">;</span></code></pre>
                         <pre data-language="javascript">let total = 10 + 20;
 console.log(total);</pre>
                     </div>
@@ -235,8 +240,16 @@ console.log(total);</pre>
                 <h2>5. JavaScript run karne ke methods</h2>
                 <h3 id="browser">Browser Console</h3>
                 <p>Browser open → right click → Inspect → Console tab → code type → Enter.</p>
+                <p class="syntax-label">Console mein JavaScript likhne ka example:</p>
+                <pre class="syntax-example"><code><span class="syntax-function">console.log</span>(<span class="syntax-string">"Hello JavaScript"</span>)<span class="syntax-punctuation">;</span></code></pre>
+                <p>Console mein code type karke Enter dabayein; <code>console.log()</code> value print karega.</p>
                 <pre data-language="javascript">console.log("Hello JavaScript");</pre>
                 <h3 id="script-tag">HTML inline script</h3>
+                <p class="syntax-label">HTML page ke andar JavaScript likhne ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">&lt;script&gt;</span>
+  <span class="syntax-function">console.log</span>(<span class="syntax-string">"Hello from HTML"</span>)<span class="syntax-punctuation">;</span>
+<span class="syntax-keyword">&lt;/script&gt;</span></code></pre>
+                <p><code>&lt;script&gt;</code> tag ke andar JavaScript code likhte hain; closing tag script ko end karta hai.</p>
                 <pre data-language="javascript">&lt;script&gt;
  console.log("Hello from HTML");
 &lt;/script&gt;</pre>
@@ -244,6 +257,9 @@ console.log(total);</pre>
                 <p>JS code ko alag file mein likhkar HTML se link karte hain (section 8).</p>
                 <h3 id="node-method">Node.js</h3>
                 <p>Node.js JavaScript ko browser ke bahar run karne deta hai, jaise terminal scripts.</p>
+                <p class="syntax-label">Terminal se JavaScript file run karne ka format:</p>
+                <pre class="syntax-example"><code>node <span class="syntax-value">file-name.js</span></code></pre>
+                <p><code>file-name.js</code> ki jagah apni JavaScript file ka naam likhein, jaise <code>node main.js</code>.</p>
                 <div class="topic-review">
                     <h3>Interview Questions (Medium–Hard)</h3>
                     <ol>
@@ -259,6 +275,10 @@ console.log(total);</pre>
             <section id="node-install">
                 <h2>6. Node.js Installation — Windows</h2>
                 <h3>Pehle check karein</h3>
+                <p class="syntax-label">Installed versions check karne ke terminal commands:</p>
+                <pre class="syntax-example"><code>node <span class="syntax-value">--version</span>
+npm <span class="syntax-value">--version</span></code></pre>
+                <p><code>node</code> aur <code>npm</code> command ke baad <code>--version</code> flag version number dikhata hai.</p>
                 <pre>node --version
 npm --version</pre>
                 <p>Version numbers aayein to Node/npm installed hain.</p>
@@ -302,6 +322,9 @@ Hi</pre>
                     <li>Terminal → New Terminal (Ctrl+` commonly).</li>
                     <li>File run karein:</li>
                 </ol>
+                <p class="syntax-label">JavaScript file chalane ke liye command ka syntax:</p>
+                <pre class="syntax-example"><code>node <span class="syntax-value">file-name.js</span></code></pre>
+                <p>Terminal ko us folder mein kholen jahan file hai; phir actual filename dekar command chalayein.</p>
                 <pre>node main.js</pre>
                 <h3 id="runner">Code Runner extension</h3>
                 <ol>
@@ -327,6 +350,9 @@ Hi</pre>
                 <h2>8. HTML se JavaScript link</h2>
                 <p>Do files same folder mein banayein: <code>index.html</code> aur <code>main.js</code>.</p>
                 <h3>index.html</h3>
+                <p class="syntax-label">HTML mein external JavaScript file connect karne ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">&lt;script</span> <span class="syntax-property">src</span>=<span class="syntax-string">"./main.js"</span><span class="syntax-keyword">&gt;&lt;/script&gt;</span></code></pre>
+                <p><code>src</code> mein JS file ka path dein. <code>./</code> ka matlab current folder hai.</p>
                 <pre>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
@@ -349,6 +375,7 @@ Hi</pre>
                 <pre>&lt;head&gt;
  &lt;script src="./main.js" defer&gt;&lt;/script&gt;
 &lt;/head&gt;</pre>
+                <p>Alternative syntax: <code>defer</code> script ko HTML parse hone ke baad chalata hai.</p>
                 <p><code>defer</code> external JS download ko HTML parsing ke saath allow karta hai aur document parse
                     hone ke baad execute karta hai.</p>
                 <div class="topic-review">
@@ -369,6 +396,13 @@ Hi</pre>
                 <h3 id="syntax">Syntax</h3>
                 <p>Syntax code likhne ke language rules hote hain. JS statements, identifiers, operators, punctuation
                     aur expressions ke rules follow karta hai.</p>
+                <p class="syntax-label">JavaScript statement ka basic syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-function">console.log</span>(<span class="syntax-value">value</span>)<span class="syntax-punctuation">;</span></code></pre>
+                <ul class="syntax-guide">
+                    <li><span class="syntax-function">console.log</span> output dikhane wala method hai.</li>
+                    <li><span class="syntax-value">value</span> ki jagah string, number ya variable likh sakte hain.</li>
+                    <li><span class="syntax-punctuation">;</span> statement ko end karta hai.</li>
+                </ul>
                 <h3 id="console">console.log()</h3>
                 <p><code>console</code> console object, dot property/method access, <code>log()</code> output method.
                     Iska use console mein values, messages, debugging information dikhane ke liye hota hai.</p>
@@ -403,6 +437,11 @@ console.log("Name:", "Sakir", "Age:", 24);</pre>
 /* Multi-line
  comment */</pre>
                 <p>VS Code line comment toggle: Windows/Linux Ctrl + /; Mac Cmd + / (keyboard layout par depend).</p>
+                <p class="syntax-label">Comment likhne ke do syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-comment">// Ek line ka comment</span>
+<span class="syntax-comment">/* Multiple
+   lines ka comment */</span></code></pre>
+                <p>Comment ka text run nahi hota; yeh code ko explain karne ke liye hota hai.</p>
                 <div class="topic-review">
                     <h3>Practice (2)</h3>
                     <ol>
@@ -425,6 +464,9 @@ console.log("Name:", "Sakir", "Age:", 24);</pre>
                 <p>Variable ek named binding hai jiske through program value ko refer kar sakta hai. Analogy: label wale
                     box mein value rakhi hui samajh sakte hain.</p>
                 <h3>Syntax</h3>
+                <p class="syntax-label">Variable declare karke value dene ka general syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">let</span> <span class="syntax-variable">variableName</span> <span class="syntax-operator">=</span> <span class="syntax-value">value</span><span class="syntax-punctuation">;</span></code></pre>
+                <p>Example: <code>let age = 24;</code></p>
                 <pre data-language="javascript">let age = 24;</pre>
                 <p><code>let</code> binding declare karta hai; <code>age</code> identifier; <code>=</code> assignment
                     operator; <code>24</code> value.</p>
@@ -469,17 +511,19 @@ console.log(NAME);</pre>
             <section id="keywords">
                 <h2>12. var, let & const</h2>
                 <h3 id="declaration">Declaration</h3>
-                <p>Binding ka naam define karna.</p>
+                <p>Binding ka naam define karna. Syntax: <code>let variableName;</code></p>
                 <pre data-language="javascript">let city;</pre>
                 <h3 id="initialization">Initialization</h3>
-                <p>Binding ko initial value dena.</p>
+                <p>Binding ko initial value dena. Syntax: <code>let variableName = value;</code></p>
                 <pre data-language="javascript">let city = "Delhi";</pre>
                 <h3 id="updation">Updation</h3>
-                <p>Baad mein nayi value assign karna.</p>
+                <p>Baad mein nayi value assign karna. Syntax: <code>variableName = newValue;</code></p>
                 <pre data-language="javascript">city = "Patna";</pre>
                 <h3 id="var">var</h3>
                 <p>Function-scoped, block scoped nahi. Redeclare aur reassign ho sakta hai; declaration scope mein hoist
                     hokar undefined se initialize hota hai.</p>
+                <p class="syntax-label">var declaration ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">var</span> <span class="syntax-variable">variableName</span> <span class="syntax-operator">=</span> <span class="syntax-value">value</span><span class="syntax-punctuation">;</span></code></pre>
                 <pre data-language="javascript">var score = 10;
 var score = 15; // allowed redeclaration
 score = 20; // reassignment
@@ -491,6 +535,9 @@ console.log(test);</pre>
                     hain.</p>
                 <h3 id="let">let</h3>
                 <p>Block-scoped; reassign allowed, same scope mein redeclare nahi.</p>
+                <p class="syntax-label">let declaration aur baad mein value update karne ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">let</span> <span class="syntax-variable">variableName</span> <span class="syntax-operator">=</span> <span class="syntax-value">value</span><span class="syntax-punctuation">;</span>
+<span class="syntax-variable">variableName</span> <span class="syntax-operator">=</span> <span class="syntax-value">newValue</span><span class="syntax-punctuation">;</span></code></pre>
                 <pre data-language="javascript">let age = 24;
 age = 25; // valid
 // let age = 26; // SyntaxError in same scope</pre>
@@ -498,6 +545,8 @@ age = 25; // valid
                 <h3 id="const">const</h3>
                 <p>Block-scoped; declaration ke waqt initialize karna zaroori, binding reassign nahi. Objects/arrays ki
                     contents mutate ho sakti hain.</p>
+                <p class="syntax-label">const ko declaration ke waqt value dena zaroori hai:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">const</span> <span class="syntax-variable">variableName</span> <span class="syntax-operator">=</span> <span class="syntax-value">value</span><span class="syntax-punctuation">;</span></code></pre>
                 <pre data-language="javascript">const country = "India";
 // country = "Nepal"; // TypeError
 const skills = ["HTML", "CSS"];
@@ -529,6 +578,9 @@ skills.push("JavaScript"); // valid</pre>
             </section>
             <section id="naming">
                 <h2>13. Naming Rules</h2>
+                <p class="syntax-label">Identifier ko variable ke naam ki tarah use karne ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">let</span> <span class="syntax-variable">validName</span> <span class="syntax-operator">=</span> <span class="syntax-value">value</span><span class="syntax-punctuation">;</span></code></pre>
+                <p>Naam letter, <code>_</code> ya <code>$</code> se shuru karein; digit se start, spaces aur hyphens avoid karein.</p>
                 <ul>
                     <li>Letters, underscore _ ya dollar $ se start.</li>
                     <li>Digit se start nahi kar sakte.</li>
@@ -572,6 +624,12 @@ let score2 = 5;
             <section id="conventions">
                 <h2>14. Naming Conventions</h2>
                 <p>Conventions style guidelines hain, strict syntax rules nahi.</p>
+                <p class="syntax-label">Ek hi naam ko alag naming conventions mein likhne ke examples:</p>
+                <pre class="syntax-example"><code><span class="syntax-variable">firstName</span>       <span class="syntax-comment">// camelCase</span>
+<span class="syntax-variable">first_name</span>      <span class="syntax-comment">// snake_case</span>
+<span class="syntax-variable">FirstName</span>       <span class="syntax-comment">// PascalCase</span>
+<span class="syntax-variable">FIRST_NAME</span>      <span class="syntax-comment">// SCREAMING_SNAKE_CASE</span></code></pre>
+                <p>Yeh naam likhne ke style hain; JavaScript ke declaration rules ko replace nahi karte.</p>
                 <h3 id="camel">camelCase</h3>
                 <p>Words ke beech space nahi, next word ka first letter uppercase. Variables/functions mein common.</p>
                 <pre data-language="javascript">let firstName = "Sakir";</pre>
@@ -605,6 +663,11 @@ let score2 = 5;
                 <h2>15. Data Types</h2>
                 <p>Data type value ki category batata hai aur kaunse operations meaningful hain.</p>
                 <h3 id="primitive">Primitive Types (7)</h3>
+                <p class="syntax-label">Variable ke saath alag type ki values rakhne ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">let</span> <span class="syntax-variable">numberValue</span> <span class="syntax-operator">=</span> <span class="syntax-value">42</span><span class="syntax-punctuation">;</span>
+<span class="syntax-keyword">let</span> <span class="syntax-variable">textValue</span> <span class="syntax-operator">=</span> <span class="syntax-string">"Hello"</span><span class="syntax-punctuation">;</span>
+<span class="syntax-keyword">let</span> <span class="syntax-variable">booleanValue</span> <span class="syntax-operator">=</span> <span class="syntax-value">true</span><span class="syntax-punctuation">;</span></code></pre>
+                <p>Number quotes ke bina, string quotes ke andar, aur boolean <code>true</code>/<code>false</code> se likha jata hai.</p>
                 <table>
                     <tr>
                         <th>Type</th>
@@ -666,6 +729,9 @@ const colors = ["red", "blue", "green"];
 function greet() { console.log("Hello!"); }
 greet();</pre>
                 <h3 id="typeof">typeof operator</h3>
+                <p class="syntax-label">Kisi value ka type check karne ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">typeof</span> <span class="syntax-variable">value</span>
+<span class="syntax-function">console.log</span>(<span class="syntax-keyword">typeof</span> <span class="syntax-variable">value</span>)<span class="syntax-punctuation">;</span></code></pre>
                 <pre data-language="javascript">console.log(typeof 42); // number
 console.log(typeof "Hello"); // string
 console.log(typeof true); // boolean
@@ -697,6 +763,11 @@ console.log(typeof null); // object (quirk)</pre>
                 <h2>16. Type Conversion</h2>
                 <p>Ek type ki value ko doosre type mein convert karna. Explicit conversion programmer karta hai;
                     implicit conversion JS operations ke dauran.</p>
+                <p class="syntax-label">Explicit type conversion ke syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-function">Number</span>(<span class="syntax-variable">value</span>)
+<span class="syntax-function">String</span>(<span class="syntax-variable">value</span>)
+<span class="syntax-function">Boolean</span>(<span class="syntax-variable">value</span>)</code></pre>
+                <p>Conversion function ke parentheses ke andar woh value dein jiska type badalna hai.</p>
                 <pre data-language="javascript">// Explicit
 console.log(Number("25")); // 25
 console.log(String(25)); // "25"
@@ -729,6 +800,9 @@ console.log("5" - 2); // 3</pre>
                 <h2>17. Template Literals</h2>
                 <p>Backticks <code>`</code> se string banate hain. <code>${...}</code> interpolation se
                     variable/expression embed kar sakte hain, multiline strings bhi.</p>
+                <p class="syntax-label">Template literal aur value interpolation ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">const</span> <span class="syntax-variable">message</span> <span class="syntax-operator">=</span> <span class="syntax-string">`Text yahan ${<span class="syntax-variable">variable</span>}`</span><span class="syntax-punctuation">;</span></code></pre>
+                <p>Backticks string ko wrap karte hain; <code>${ }</code> ke andar variable ya expression likhein.</p>
                 <pre data-language="javascript">const name = "Sakir";
 const age = 24;
 console.log(`My name is ${name} and my age is ${age}.`);
@@ -757,6 +831,9 @@ console.log(`Next year age: ${age + 1}`);</pre>
                     <code>-</code> subtraction, <code>*</code> multiplication, <code>/</code> division,
                     <code>%</code> remainder (modulus), aur <code>**</code> exponentiation ke liye use hote hain.
                 </p>
+                <p class="syntax-label">Calculation ka basic syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-variable">result</span> <span class="syntax-operator">=</span> <span class="syntax-value">firstNumber</span> <span class="syntax-operator">+</span> <span class="syntax-value">secondNumber</span><span class="syntax-punctuation">;</span></code></pre>
+                <p><code>+</code> ko zaroorat ke hisaab se <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> ya <code>**</code> se badlein.</p>
                 <pre data-language="javascript">const a = 10;
 const b = 3;
 
@@ -794,6 +871,9 @@ console.log(number % 2); // 0, even number</pre>
                     Aam taur par <code>===</code> aur <code>!==</code> use karein: ye value ke saath type bhi compare
                     karte hain. <code>==</code> type conversion kar sakta hai, isliye beginners ko ise avoid karna
                     chahiye.</p>
+                <p class="syntax-label">Do values compare karke result print karne ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-variable">firstValue</span> <span class="syntax-operator">===</span> <span class="syntax-variable">secondValue</span>
+<span class="syntax-function">console.log</span>(<span class="syntax-variable">firstValue</span> <span class="syntax-operator">&gt;=</span> <span class="syntax-variable">secondValue</span>)<span class="syntax-punctuation">;</span></code></pre>
                 <pre data-language="javascript">console.log(5 > 3);        // true
 console.log(5 <= 5);       // true
 console.log(5 === "5");    // false: type bhi different hai
@@ -802,6 +882,10 @@ console.log(5 !== 4);      // true</pre>
                 <h3 id="logical">Logical operators</h3>
                 <p>Logical operators conditions ko combine ya reverse karte hain. Neeche <code>true</code> ka matlab
                     condition sahi hai aur <code>false</code> ka matlab condition galat hai.</p>
+                <p class="syntax-label">Conditions combine ya reverse karne ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-variable">conditionA</span> <span class="syntax-operator">&amp;&amp;</span> <span class="syntax-variable">conditionB</span>  <span class="syntax-comment">// dono true hone chahiye</span>
+<span class="syntax-variable">conditionA</span> <span class="syntax-operator">||</span> <span class="syntax-variable">conditionB</span>  <span class="syntax-comment">// koi ek true ho</span>
+<span class="syntax-operator">!</span><span class="syntax-variable">conditionA</span>                  <span class="syntax-comment">// result ko reverse kare</span></code></pre>
                 <h4>AND (<code>&amp;&amp;</code>) — dono conditions true honi chahiye</h4>
                 <p>AND ka result sirf tab <code>true</code> hota hai jab A aur B dono <code>true</code> hon.
                     Jaise movie entry ke liye age 18+ <em>aur</em> valid ID dono zaroori hon.</p>
@@ -851,6 +935,9 @@ console.log(!true);         // false: true ulta hokar false hua</pre>
                 <h3 id="assignment">Assignment & compound assignment operators</h3>
                 <p><code>=</code> variable ko value assign karta hai. Compound assignment mein pehle current value ke
                     saath operation hota hai, phir result usi variable mein assign hota hai:</p>
+                <p class="syntax-label">Assignment ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-variable">variable</span> <span class="syntax-operator">=</span> <span class="syntax-value">value</span><span class="syntax-punctuation">;</span>
+<span class="syntax-variable">variable</span> <span class="syntax-operator">+=</span> <span class="syntax-value">amount</span><span class="syntax-punctuation">;</span></code></pre>
                 <ul>
                     <li><code>x += y</code>: <code>x = x + y</code> (addition)</li>
                     <li><code>x -= y</code>: <code>x = x - y</code> (subtraction)</li>
@@ -1009,6 +1096,19 @@ console.log(copy);</pre>
                 <p>Condition ke basis par alag code chalane ke liye <code>if</code>, <code>else if</code> aur
                     <code>else</code> use hote hain. Condition <code>true</code> ho to uska block chalta hai.
                     Pehli matching condition ke baad baaki branches skip hoti hain.</p>
+                <p class="syntax-label">if / else if / else ka basic syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">if</span> (<span class="syntax-condition">condition</span>) {
+  <span class="syntax-comment">// condition true ho to yeh code chalega</span>
+} <span class="syntax-keyword">else if</span> (<span class="syntax-condition">anotherCondition</span>) {
+  <span class="syntax-comment">// pehli condition false aur yeh true ho to chalega</span>
+} <span class="syntax-keyword">else</span> {
+  <span class="syntax-comment">// koi condition true na ho to yeh chalega</span>
+}</code></pre>
+                <ul class="syntax-guide">
+                    <li><span class="syntax-keyword">if</span> ke baad parentheses mein condition likhein.</li>
+                    <li>Curly braces <code>{ }</code> ke andar us condition ke liye chalne wala code likhein.</li>
+                    <li><span class="syntax-keyword">else if</span> aur <span class="syntax-keyword">else</span> optional hain; order upar se neeche check hota hai.</li>
+                </ul>
                 <h3 id="truthy-falsy">Truthy & Falsy values</h3>
                 <p><code>if</code> condition mein JavaScript value ko boolean ke roop mein check karta hai. <code>0</code>
                     <strong>falsy</strong> hai aur <code>1</code> <strong>truthy</strong> hai—yaani
@@ -1113,6 +1213,15 @@ if (!isLoggedIn) {
                 <p>Ek expression ki value ko kai exact cases ke saath compare karna ho to <code>switch</code> use
                     kar sakte hain. Har case ke baad <code>break</code> aam taur par zaroori hai, warna agla case bhi
                     chal sakta hai.</p>
+                <p class="syntax-label">switch statement ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">switch</span> (<span class="syntax-variable">value</span>) {
+  <span class="syntax-keyword">case</span> <span class="syntax-value">matchValue</span>:
+    <span class="syntax-comment">// match hone par code</span>
+    <span class="syntax-keyword">break</span><span class="syntax-punctuation">;</span>
+  <span class="syntax-keyword">default</span>:
+    <span class="syntax-comment">// match na mile to code</span>
+}</code></pre>
+                <p>Har <code>case</code> ke baad colon <code>:</code> hota hai. <code>break</code> current switch se bahar nikalta hai.</p>
                 <pre data-language="javascript">const day = "Saturday";
 
 switch (day) {
@@ -1136,6 +1245,9 @@ switch (day) {
                 <p>Simple condition ke basis par value choose karne ka short form:
                     <code>condition ? valueIfTrue : valueIfFalse</code>. Complex logic ke liye normal
                     <code>if/else</code> zyada readable hai.</p>
+                <p class="syntax-label">Ternary operator ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-variable">condition</span> <span class="syntax-operator">?</span> <span class="syntax-value">valueIfTrue</span> <span class="syntax-punctuation">:</span> <span class="syntax-value">valueIfFalse</span></code></pre>
+                <p>Question mark ke baad true wala result aur colon ke baad false wala result likhein.</p>
                 <pre data-language="javascript">const age = 17;
 const message = age >= 18 ? "Adult" : "Minor";
 console.log(message);</pre>
@@ -1161,29 +1273,81 @@ console.log(message);</pre>
                 <p>Loop ek block of code ko baar-baar chalata hai. Loop ki condition aur update dhyan se likhein,
                     warna loop rukega nahi.</p>
                 <h3 id="for-loop">for loop</h3>
-                <p><code>for</code> loop tab useful hai jab repetitions/count ka idea ho. Ismein starting value,
-                    condition aur har round ka update ek hi line mein hota hai.</p>
-                <pre data-language="javascript">for (let i = 1; i <= 5; i++) {
+                <p><strong>Definition:</strong> <code>for</code> loop ek code block ko baar-baar execute karta hai.
+                    Jab repetitions ya counting ka idea ho, tab yeh useful hota hai.</p>
+                <p><strong>Syntax:</strong> initialization ek baar hoti hai; phir condition check hoti hai. Condition
+                    true ho to loop body chalti hai, uske baad update hota hai aur condition dobara check hoti hai.
+                    Condition false hone par loop stop ho jata hai.</p>
+                <p class="syntax-label">Yeh <strong>for loop ka syntax</strong> hai — code likhne ka basic format:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">for</span> (<span class="syntax-init">initialization</span><span class="syntax-punctuation">;</span> <span class="syntax-condition">condition</span><span class="syntax-punctuation">;</span> <span class="syntax-update">update</span>) {
+  <span class="syntax-comment">// yahan baar-baar chalne wala code likhein</span>
+}</code></pre>
+                <ul class="syntax-guide">
+                    <li><span class="syntax-keyword">for</span> loop shuru karta hai.</li>
+                    <li><span class="syntax-init">initialization</span> counter ki starting value set karta hai; yeh ek baar hota hai.</li>
+                    <li><span class="syntax-condition">condition</span> har round se pehle check hoti hai; false hote hi loop rukta hai.</li>
+                    <li><span class="syntax-update">update</span> har round ke baad counter ko badalta hai, jaise <code>i++</code>.</li>
+                </ul>
+                <p>Is example mein <code>let i = 1</code> counter set karta hai, <code>i &lt;= 10</code> loop ki
+                    condition hai aur <code>i++</code> har round ke baad counter ko 1 se badhata hai.</p>
+                <pre data-language="javascript">for (let i = 1; i <= 10; i++) {
   console.log("Count:", i);
 }</pre>
-                <h3 id="while-loop">while aur do...while loops</h3>
-                <p><code>while</code> condition true rehne tak chalta hai. <code>do...while</code> pehle code
-                    chalata hai, isliye condition false ho tab bhi ek baar zaroor run hota hai.</p>
+                <h3 id="while-loop">while loop</h3>
+                <p><strong>Definition:</strong> <code>while</code> loop condition true rehne tak code block ko
+                    baar-baar chalata hai. Ismein initialization loop se pehle aur update loop body ke andar hota hai.</p>
+                <p class="syntax-label">Yeh <strong>while loop ka syntax</strong> hai:</p>
+                <pre class="syntax-example"><code><span class="syntax-init">initialization</span><span class="syntax-punctuation">;</span>
+<span class="syntax-keyword">while</span> (<span class="syntax-condition">condition</span>) {
+  <span class="syntax-comment">// yahan baar-baar chalne wala code likhein</span>
+  <span class="syntax-update">update</span><span class="syntax-punctuation">;</span>
+}</code></pre>
+                <ul class="syntax-guide">
+                    <li><span class="syntax-init">initialization</span> loop se pehle counter set karta hai.</li>
+                    <li><span class="syntax-condition">condition</span> true ho to loop body chalti hai.</li>
+                    <li><span class="syntax-update">update</span> body ke andar counter badalta hai, taaki condition aakhir mein false ho sake.</li>
+                </ul>
+                <p><code>count++</code> har iteration mein count ko badhata hai. Update bhoolne par condition hamesha
+                    true reh sakti hai aur infinite loop ban sakta hai.</p>
                 <pre data-language="javascript">let count = 1;
 while (count <= 3) {
   console.log("while:", count);
   count++;
-}
+}</pre>
 
-let number = 1;
+                <h3 id="do-while-loop">do...while loop</h3>
+                <p><strong>Definition:</strong> <code>do...while</code> loop pehle code block execute karta hai aur
+                    uske baad condition check karta hai. Isliye condition pehli baar false ho tab bhi body kam se kam
+                    ek baar zaroor chalti hai.</p>
+                <p class="syntax-label">Yeh <strong>do...while loop ka syntax</strong> hai:</p>
+                <pre class="syntax-example"><code><span class="syntax-init">initialization</span><span class="syntax-punctuation">;</span>
+<span class="syntax-keyword">do</span> {
+  <span class="syntax-comment">// yahan chalne wala code likhein</span>
+  <span class="syntax-update">update</span><span class="syntax-punctuation">;</span>
+} <span class="syntax-keyword">while</span> (<span class="syntax-condition">condition</span>)<span class="syntax-punctuation">;</span></code></pre>
+                <ul class="syntax-guide">
+                    <li><span class="syntax-keyword">do</span> ke andar ka code pehle chalta hai.</li>
+                    <li>Phir <span class="syntax-keyword">while</span> wali <span class="syntax-condition">condition</span> check hoti hai.</li>
+                    <li>Condition true ho to loop phir chalta hai; false ho to rukta hai. Isliye body kam se kam ek baar chalti hai.</li>
+                </ul>
+                <pre data-language="javascript">let number = 1;
 do {
   console.log("do...while:", number);
   number++;
 } while (number <= 2);</pre>
-                <div class="tip">Loop ke andar counter update karein, jaise <code>count++</code>, taaki condition
-                    aakhir mein false ho aur loop ruk jaaye.</div>
+                <p>False condition ke saath bhi ek baar run hota hai:</p>
+                <pre data-language="javascript">let value = 0;
+do {
+  console.log("Ek baar chala:", value);
+  value++;
+} while (value < 0);</pre>
                <h3 id="for-of">for...of Loop</h3>
                <p><code>for...of</code> kisi iterable ke har value par ek baar execute hota hai. Arrays aur strings jaise iterables ke values nikalne ke liye ise use karte hain.</p>
+                <p class="syntax-label">Iterable ki values par loop chalane ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">for</span> (<span class="syntax-keyword">const</span> <span class="syntax-variable">value</span> <span class="syntax-keyword">of</span> <span class="syntax-variable">iterable</span>) {
+  <span class="syntax-function">console.log</span>(<span class="syntax-variable">value</span>)<span class="syntax-punctuation">;</span>
+}</code></pre>
+                <p>Har round mein <code>value</code> ko iterable ka agla item milta hai.</p>
                 <pre data-language="javascript">const colors = ["red", "green", "blue"];
 for (const color of colors) {
   console.log(color);
@@ -1196,6 +1360,11 @@ for (const character of word) {
 
                <h3 id="for-in">for...in Loop</h3>
                <p><code>for...in</code> object ki enumerable property keys par iterate karta hai. Object ki value access karne ke liye bracket notation <code>object[key]</code> use hota hai.</p>
+                <p class="syntax-label">Object ki keys par loop chalane ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">for</span> (<span class="syntax-keyword">const</span> <span class="syntax-variable">key</span> <span class="syntax-keyword">in</span> <span class="syntax-variable">object</span>) {
+  <span class="syntax-function">console.log</span>(<span class="syntax-variable">key</span>, <span class="syntax-variable">object</span>[<span class="syntax-variable">key</span>])<span class="syntax-punctuation">;</span>
+}</code></pre>
+                <p><code>object[key]</code> se us key ki value milti hai.</p>
                <pre data-language="javascript">const user = { name: "Sakir", age: 24 };
 for (const key in user) {
  console.log(key, user[key]);
@@ -1207,10 +1376,24 @@ for (const key in user) {
 
                <h3 id="break">break Statement</h3>
                <p><code>break</code> loop ko turant poora band kar deta hai. Jaise hi desired value mil jaati hai, remaining iterations execute nahi hoti.</p>
+               <p class="syntax-label">Condition true hone par loop rokne ka syntax:</p>
+               <pre class="syntax-example"><code><span class="syntax-keyword">if</span> (<span class="syntax-condition">stopCondition</span>) {
+  <span class="syntax-keyword">break</span><span class="syntax-punctuation">;</span>
+}</code></pre>
+               <p><code>break</code> loop ke andar chalne par loop se bahar nikalta hai; uske baad ki iterations nahi hoti.</p>
+               <pre data-language="javascript">for (let i = 0; i <= 5; i++) {
+  if (i === 3) {
+    break;
+  }
+  console.log(`items ${i} = ${i}`);
+}</pre>
+               <p>Array mein desired value milte hi loop rokne ka example:</p>
                <pre data-language="javascript">const numbers = [10, 20, 30, 40];
 for (const number of numbers) {
- if (number === 30) break;
- console.log(number);
+  if (number === 30) {
+    break;
+  }
+  console.log(number);
 }
 
 // 10
@@ -1218,15 +1401,46 @@ for (const number of numbers) {
 
                <h3 id="continue">continue Statement</h3>
                <p><code>continue</code> sirf current iteration skip karta hai aur next iteration par immediately jaata hai. Loop poora band nahi hota.</p>
-               <pre data-language="javascript">for (let i = 1; i <= 5; i++) {
- if (i === 3) continue;
- console.log(i);
+               <p class="syntax-label">Current iteration skip karne ka syntax:</p>
+               <pre class="syntax-example"><code><span class="syntax-keyword">if</span> (<span class="syntax-condition">skipCondition</span>) {
+  <span class="syntax-keyword">continue</span><span class="syntax-punctuation">;</span>
+}</code></pre>
+               <p>Isse agle statements current round mein skip hote hain; loop agle round se continue karta hai.</p>
+               <p>Ek specific value skip karna:</p>
+               <pre data-language="javascript">for (let i = 0; i <= 5; i++) {
+  if (i === 3) {
+    continue;
+  }
+  console.log(`items ${i} = ${i}`);
 }
 
-// 1
-// 2
-// 4
-// 5</pre>
+// 3 skip hoga</pre>
+               <p>Multiple values skip karna:</p>
+               <pre data-language="javascript">for (let i = 0; i <= 10; i++) {
+  if (i === 3 || i === 7 || i === 9) {
+    continue;
+  }
+  console.log(`items ${i} = ${i}`);
+}</pre>
+               <p>Odd numbers skip karke sirf even numbers print karna:</p>
+               <pre data-language="javascript">for (let i = 0; i <= 10; i++) {
+  if (i % 2 !== 0) {
+    continue;
+  }
+  console.log(`items ${i} = ${i}`);
+}</pre>
+               <h3 id="multiplication-table">5 ka multiplication table</h3>
+               <p>Is example mein <code>for</code> loop 1 se 10 tak chalta hai. Har iteration mein 5 ko current
+                   number se multiply karke result print hota hai.</p>
+               <ul>
+                   <li><code>let j = 1</code>: counter ko 1 se start karta hai.</li>
+                   <li><code>j &lt;= 10</code>: counter 10 tak hone par loop chalata hai.</li>
+                   <li><code>j++</code>: har round ke baad counter ko 1 se badhata hai.</li>
+                   <li><code>5 * j</code>: 5 aur counter ka product nikalta hai.</li>
+               </ul>
+               <pre data-language="javascript">for (let j = 1; j <= 10; j++) {
+  console.log(`5 * ${j} = ${5 * j}`);
+}</pre>
                <div class="topic-review">
                    <h3>Practice (4)</h3>
                    <ol>
@@ -1254,6 +1468,16 @@ for (const number of numbers) {
                 <p>Definition mein diye names <em>parameters</em>, call karte waqt di hui values <em>arguments</em>
                     hoti hain. <code>return</code> function se value bahar bhejta hai aur function execution end karta
                     hai.</p>
+                <p class="syntax-label">Function define, value return aur call karne ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">function</span> <span class="syntax-function">functionName</span>(<span class="syntax-variable">parameter</span>) {
+  <span class="syntax-keyword">return</span> <span class="syntax-variable">value</span><span class="syntax-punctuation">;</span>
+}
+<span class="syntax-function">functionName</span>(<span class="syntax-value">argument</span>)<span class="syntax-punctuation">;</span></code></pre>
+                <ul class="syntax-guide">
+                    <li>Function declaration mein <span class="syntax-keyword">function</span> keyword ke baad naam aur parameters aate hain.</li>
+                    <li>Call karte waqt parentheses mein actual argument dete hain.</li>
+                    <li><span class="syntax-keyword">return</span> result deta hai aur function ka execution rokta hai.</li>
+                </ul>
                 <pre data-language="javascript">function add(a, b) {
   return a + b;
 }
@@ -1268,6 +1492,13 @@ console.log(greet());</pre>
                 <h3 id="arrow-functions">Function expressions & arrow functions</h3>
                 <p>Function ko variable mein store bhi kar sakte hain. Arrow function iska concise form hai; ek
                     expression return karna ho to braces aur <code>return</code> omit kar sakte hain.</p>
+                <p class="syntax-label">Function expression aur arrow function ke syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">const</span> <span class="syntax-variable">name</span> <span class="syntax-operator">=</span> <span class="syntax-keyword">function</span> (<span class="syntax-variable">parameter</span>) {
+  <span class="syntax-keyword">return</span> <span class="syntax-variable">value</span><span class="syntax-punctuation">;</span>
+}<span class="syntax-punctuation">;</span>
+
+<span class="syntax-keyword">const</span> <span class="syntax-variable">name</span> <span class="syntax-operator">=</span> (<span class="syntax-variable">parameter</span>) <span class="syntax-operator">=&gt;</span> <span class="syntax-variable">value</span><span class="syntax-punctuation">;</span></code></pre>
+                <p>Arrow function mein <code>=&gt;</code> parameters ko function body se jodta hai.</p>
                 <pre data-language="javascript">const multiply = function (a, b) {
   return a * b;
 };
@@ -1311,6 +1542,10 @@ showMessage();</pre>
                 <h2>23. Strings</h2>
                 <p>String text data hai. Single quotes, double quotes, ya backticks use kar sakte hain. Strings
                     immutable hoti hain: methods nayi string return karte hain, original ko change nahi karte.</p>
+                <p class="syntax-label">String banana aur uske methods use karne ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">const</span> <span class="syntax-variable">text</span> <span class="syntax-operator">=</span> <span class="syntax-string">"some text"</span><span class="syntax-punctuation">;</span>
+<span class="syntax-variable">text</span>.<span class="syntax-function">methodName</span>(<span class="syntax-value">optionalArgument</span>)</code></pre>
+                <p>Method original string ko mutate nahi karta; badla hua result use karne ke liye usse variable mein store karein.</p>
                 <pre data-language="javascript">const text = "  JavaScript Basics  ";
 console.log(text.length);                 // spaces bhi count hote hain
 console.log(text.trim());                 // start/end spaces remove
@@ -1339,6 +1574,11 @@ console.log(text.slice(2, 12));            // "JavaScript"</pre>
                 <p>Array ek ordered list hai. Index <code>0</code> se start hota hai; <code>length</code> item count
                     deta hai. <code>const</code> array ko reassign nahi kar sakte, lekin uske items update kar sakte
                     hain.</p>
+                <p class="syntax-label">Array create, item read aur item add karne ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">const</span> <span class="syntax-variable">items</span> <span class="syntax-operator">=</span> [<span class="syntax-value">item1</span>, <span class="syntax-value">item2</span>]<span class="syntax-punctuation">;</span>
+<span class="syntax-variable">items</span>[<span class="syntax-value">index</span>]
+<span class="syntax-variable">items</span>.<span class="syntax-function">push</span>(<span class="syntax-value">newItem</span>)<span class="syntax-punctuation">;</span></code></pre>
+                <p>Index zero se shuru hota hai, aur <code>push()</code> array ke end mein naya item add karta hai.</p>
                 <pre data-language="javascript">const fruits = ["apple", "banana", "orange"];
 console.log(fruits[0]);       // apple
 console.log(fruits.length);   // 3
@@ -1366,6 +1606,11 @@ console.log(doubled, even, total);</pre>
                     pass karne wale items ka naya array deta hai; <code>forEach</code> har item par action chalata
                     hai; <code>reduce</code> items ko combine karke ek value banata hai. In methods ko function
                     callback diya jata hai.</p>
+                <p class="syntax-label">Array ke common callback methods ke syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-variable">array</span>.<span class="syntax-function">map</span>(<span class="syntax-variable">item</span> <span class="syntax-operator">=&gt;</span> <span class="syntax-comment">/* transformed item */</span>)
+<span class="syntax-variable">array</span>.<span class="syntax-function">filter</span>(<span class="syntax-variable">item</span> <span class="syntax-operator">=&gt;</span> <span class="syntax-comment">/* true ya false condition */</span>)
+<span class="syntax-variable">array</span>.<span class="syntax-function">reduce</span>((<span class="syntax-variable">total</span>, <span class="syntax-variable">item</span>) <span class="syntax-operator">=&gt;</span> <span class="syntax-comment">/* next total */</span>, <span class="syntax-value">initialValue</span>)</code></pre>
+                <p><code>map</code> aur <code>filter</code> naya array return karte hain; <code>reduce</code> accumulated value return karta hai.</p>
                 <div class="topic-review">
                     <h3>Practice (2)</h3>
                     <ol>
@@ -1387,6 +1632,13 @@ console.log(doubled, even, total);</pre>
                 <h2>25. Objects</h2>
                 <p>Object related data ko key-value properties mein rakhta hai. Property dot notation ya bracket
                     notation se read/update kar sakte hain; bracket notation dynamic keys ke liye useful hai.</p>
+                <p class="syntax-label">Object create, property read aur property update karne ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">const</span> <span class="syntax-variable">object</span> <span class="syntax-operator">=</span> {
+  <span class="syntax-property">propertyName</span>: <span class="syntax-value">value</span>
+}<span class="syntax-punctuation">;</span>
+<span class="syntax-variable">object</span>.<span class="syntax-property">propertyName</span>
+<span class="syntax-variable">object</span>[<span class="syntax-variable">key</span>]</code></pre>
+                <p>Dot notation mein property ka naam seedha likhein; bracket notation dynamic key ke liye use hota hai.</p>
                 <pre data-language="javascript">const student = {
   name: "Sakir",
   age: 24,
@@ -1402,6 +1654,9 @@ student.age = 25;       // update property
 console.log(student.greet());
 console.log(Object.keys(student));</pre>
                 <p>Object destructuring se properties ko variables mein nikaal sakte hain.</p>
+                <p class="syntax-label">Object destructuring ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">const</span> { <span class="syntax-property">propertyName</span> } <span class="syntax-operator">=</span> <span class="syntax-variable">object</span><span class="syntax-punctuation">;</span></code></pre>
+                <p>Curly braces mein property ka naam likhein; usi naam ka variable property ki value receive karta hai.</p>
                 <pre data-language="javascript">const product = { title: "Book", price: 250 };
 const { title, price } = product;
 console.log(title, price);</pre>
@@ -1429,6 +1684,15 @@ console.log(title, price);</pre>
                     values aur execution inspect kar sakte hain.</p>
                 <p><code>try...catch</code> runtime error ko handle karta hai. <code>finally</code> optional hai aur
                     success ya error dono cases mein chalta hai. <code>throw</code> se apni error raise kar sakte hain.</p>
+                <p class="syntax-label">Error throw, catch aur cleanup karne ka syntax:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">try</span> {
+  <span class="syntax-comment">// aisa code jahan error aa sakta hai</span>
+} <span class="syntax-keyword">catch</span> (<span class="syntax-variable">error</span>) {
+  <span class="syntax-function">console.log</span>(<span class="syntax-variable">error</span>.<span class="syntax-property">message</span>)<span class="syntax-punctuation">;</span>
+} <span class="syntax-keyword">finally</span> {
+  <span class="syntax-comment">// optional cleanup code</span>
+}</code></pre>
+                <p><code>catch</code> error object receive karta hai; <code>finally</code> success aur error dono cases mein chalta hai.</p>
                 <pre data-language="javascript">try {
   throw new Error("Something went wrong");
 } catch (error) {

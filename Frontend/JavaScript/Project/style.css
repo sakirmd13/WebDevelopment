@@ -246,6 +246,64 @@ pre {
   overflow: auto;
   margin: 0.8rem 0;
 }
+.syntax-label {
+  margin-bottom: -0.35rem;
+  font-size: 0.9rem;
+}
+.syntax-example {
+  border: 1px solid #334155;
+  background: #0f172a;
+}
+.syntax-keyword {
+  color: #c4b5fd;
+  font-weight: 700;
+}
+.syntax-init {
+  color: #7dd3fc;
+}
+.syntax-condition {
+  color: #fcd34d;
+}
+.syntax-update {
+  color: #86efac;
+}
+.syntax-variable {
+  color: #7dd3fc;
+}
+.syntax-value {
+  color: #fdba74;
+}
+.syntax-operator {
+  color: #f9a8d4;
+  font-weight: 700;
+}
+.syntax-function {
+  color: #67e8f9;
+}
+.syntax-string {
+  color: #bef264;
+}
+.syntax-property {
+  color: #93c5fd;
+}
+.syntax-punctuation {
+  color: #f9a8d4;
+  font-weight: 700;
+}
+.syntax-comment {
+  color: #94a3b8;
+  font-style: italic;
+}
+.syntax-guide {
+  margin: 0.4rem 0 0.9rem;
+  padding-left: 1.5rem;
+}
+.syntax-guide li {
+  margin: 0.3rem 0;
+}
+.syntax-guide code {
+  overflow-wrap: anywhere;
+}
 .example-code {
   position: relative;
 }
