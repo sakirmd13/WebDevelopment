@@ -51,18 +51,36 @@
 
 // break and continue
 // break ko use karte hai stop and exit
-for (let i=0 ; i<=5; i++){
-    if (i===3){
-        break;
-    }
-    console.log(`items ${i} = ${i}`);
-}
+// for (let i=0 ; i<=5; i++){
+//     if (i===3){
+//         break;
+//     }
+//     console.log(`items ${i} = ${i}`);
+// }
 
 
-// continue ko use karte hai break and continue
-for (let i=0 ; i<=5; i++){
-    if (i===3){
-        continue;
-    }
-    console.log(`items ${i} = ${i}`);
+// // continue ko use karte hai break and continue
+// for (let i=0 ; i<=5; i++){
+//     if (i===3){
+//         continue;
+//     }
+//     console.log(`items ${i} = ${i}`);
+// }
+// for (let i=0 ; i<=10; i++){
+//     if (i===3 || i===7 || i===9){
+//         continue;
+//     }
+//     console.log(`items ${i} = ${i}`);
+// }
+// for (let i=0 ; i<=10; i++){
+//     if (i%2 !==0){
+//         continue;
+//     }
+//     console.log(`items ${i} = ${i}`);
+// }
+
+
+// 5 ka table
+for (let j =1 ; j<=10; j++){
+    console.log(`5 * ${j}= ${5*j}`)
 }
