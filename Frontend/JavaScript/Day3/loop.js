@@ -31,20 +31,38 @@
 // do while
 
 // conditon true
-let i=0
+// let i=0
 
-do{
+// do{
+//     console.log(`items ${i} = ${i}`);
+//     i++
+// }
+// while(i<=5)
+
+// // condition false me ek bar chalega hi loop
+// let j=0
+
+// do{
+//     console.log(`items ${j} = ${j}`);
+//     j++
+// }
+// while(j<=-5)
+
+
+// break and continue
+// break ko use karte hai stop and exit
+for (let i=0 ; i<=5; i++){
+    if (i===3){
+        break;
+    }
     console.log(`items ${i} = ${i}`);
-    i++
 }
-while(i<=5)
 
-// condition false me ek bar chalega hi loop
-let j=0
 
-do{
-    console.log(`items ${j} = ${j}`);
-    j++
+// continue ko use karte hai break and continue
+for (let i=0 ; i<=5; i++){
+    if (i===3){
+        continue;
+    }
+    console.log(`items ${i} = ${i}`);
 }
-while(j<=-5)
-    
