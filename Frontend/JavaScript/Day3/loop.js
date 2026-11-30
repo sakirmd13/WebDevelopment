@@ -29,3 +29,22 @@
 
 
 // do while
+
+// conditon true
+let i=0
+
+do{
+    console.log(`items ${i} = ${i}`);
+    i++
+}
+while(i<=5)
+
+// condition false me ek bar chalega hi loop
+let j=0
+
+do{
+    console.log(`items ${j} = ${j}`);
+    j++
+}
+while(j<=-5)
+    
