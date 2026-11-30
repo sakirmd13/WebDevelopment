@@ -415,15 +415,43 @@ code {
 .practice-feedback.wrong {
   color: #b91c1c;
 }
+.practice-output-container {
+  position: relative;
+  margin: 0.65rem 0 0;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  background: #0f172a;
+}
+.practice-output-container[hidden] {
+  display: none;
+}
 .practice-output {
   min-height: 0;
   max-height: 180px;
-  margin: 0.65rem 0 0;
+  margin: 0;
+  padding: 0.75rem 2.25rem 0.75rem 0.75rem;
   white-space: pre-wrap;
   color: #86efac;
 }
-.practice-output[hidden] {
-  display: none;
+.practice-output-close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.practice-output-close:hover,
+.practice-output-close:focus-visible {
+  background: #334155;
+  color: white;
 }
 .practice-output.error {
   color: #fca5a5;

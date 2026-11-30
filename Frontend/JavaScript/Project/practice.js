@@ -350,11 +350,31 @@ function createPracticeAnswer(question, definition, questionNumber) {
 
   let output;
   if (definition.type === "code") {
+    const outputContainer = document.createElement("div");
+    outputContainer.className = "practice-output-container";
+    outputContainer.hidden = true;
+
     output = document.createElement("pre");
     output.className = "practice-output";
-    output.hidden = true;
     output.setAttribute("aria-live", "polite");
-    answerBox.appendChild(output);
+    outputContainer.appendChild(output);
+
+    const closeOutputButton = document.createElement("button");
+    closeOutputButton.type = "button";
+    closeOutputButton.className = "practice-output-close";
+    closeOutputButton.textContent = "×";
+    closeOutputButton.setAttribute("aria-label", "Clear and close output");
+    closeOutputButton.title = "Clear and close output";
+    closeOutputButton.addEventListener("click", () => {
+      output.textContent = "";
+      output.classList.remove("error");
+      outputContainer.hidden = true;
+      feedback.textContent = "";
+      feedback.className = "practice-feedback";
+      checkButton.focus();
+    });
+    outputContainer.appendChild(closeOutputButton);
+    answerBox.appendChild(outputContainer);
 
     checkButton.addEventListener("click", () => {
       const options = definition.useMockDocument
@@ -362,7 +382,7 @@ function createPracticeAnswer(question, definition, questionNumber) {
         : undefined;
       const result = executeJavaScript(input.value, options);
       output.textContent = result.text;
-      output.hidden = false;
+      outputContainer.hidden = false;
       output.classList.toggle("error", !result.ok);
 
       const expected = normalizeCodeOutput(definition.expectedOutput);
