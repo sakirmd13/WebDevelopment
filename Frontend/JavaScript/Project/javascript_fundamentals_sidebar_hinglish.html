@@ -798,16 +798,47 @@ console.log("5" - 2); // 3</pre>
             </section>
             <section id="template">
                 <h2>17. Template Literals</h2>
-                <p>Backticks <code>`</code> se string banate hain. <code>${...}</code> interpolation se
-                    variable/expression embed kar sakte hain, multiline strings bhi.</p>
-                <p class="syntax-label">Template literal aur value interpolation ka syntax:</p>
-                <pre class="syntax-example"><code><span class="syntax-keyword">const</span> <span class="syntax-variable">message</span> <span class="syntax-operator">=</span> <span class="syntax-string">`Text yahan ${<span class="syntax-variable">variable</span>}`</span><span class="syntax-punctuation">;</span></code></pre>
-                <p>Backticks string ko wrap karte hain; <code>${ }</code> ke andar variable ya expression likhein.</p>
+                <p>Template literal ek string banane ka tareeka hai. Ismein normal text ke saath variables ya
+                    JavaScript expressions directly jod sakte hain, aur string ko multiple lines mein bhi likh sakte hain.</p>
+                <p class="syntax-label">Yeh template literal ka syntax hai:</p>
+                <pre class="syntax-example"><code><span class="syntax-keyword">const</span> <span class="syntax-variable">message</span> <span class="syntax-operator">=</span> <span class="syntax-backtick">`</span><span class="syntax-string">Hello, </span><span class="syntax-interpolation">${</span><span class="syntax-variable">name</span><span class="syntax-interpolation">}</span><span class="syntax-string">!</span><span class="syntax-backtick">`</span><span class="syntax-punctuation">;</span></code></pre>
+                <p><strong>Visual key — colors ka matlab:</strong></p>
+                <div class="template-visual-key" aria-label="Template literal color key">
+                    <span><code class="syntax-backtick">` `</code> String ki shuruaat aur end</span>
+                    <span><code class="syntax-string">Hello, !</code> Normal text</span>
+                    <span><code class="syntax-interpolation">${ }</code> Value insert karne ka marker</span>
+                    <span><code class="syntax-variable">name</code> Insert hone wala variable</span>
+                </div>
+                <p class="template-result"><strong>Example:</strong> <code>name = "Sakir"</code> ho, to
+                    <code>`Hello, ${name}!`</code> ka result <code>Hello, Sakir!</code> hota hai.</p>
+                <div class="template-keyboard-hint">
+                    <strong>Keyboard par ye keys kahan hain? (Common English/US layout)</strong>
+                    <ul>
+                        <li><kbd>`</kbd> Backtick: <kbd>Esc</kbd> ke neeche aur <kbd>1</kbd> ke left mein; ise bina Shift dabayein.</li>
+                        <li><kbd>$</kbd> Dollar sign: <kbd>Shift</kbd> + <kbd>4</kbd>.</li>
+                        <li><kbd>{</kbd> Opening brace: <kbd>Shift</kbd> + <kbd>[</kbd>.</li>
+                        <li><kbd>}</kbd> Closing brace: <kbd>Shift</kbd> + <kbd>]</kbd>.</li>
+                    </ul>
+                    <span>Isliye <code>${name}</code> type karne ke liye <kbd>$</kbd>, phir <kbd>{</kbd>, variable ka naam, aur <kbd>}</kbd> likhein. Keyboard layout ke hisaab se keys ki jagah ya shortcut badal sakta hai.</span>
+                </div>
+                <ul class="syntax-guide">
+                    <li><span class="syntax-backtick">Backticks (` `)</span> string ko start aur end karte hain; single/double quotes ki jagah inka use hota hai.</li>
+                    <li><span class="syntax-interpolation">${...}</span> ke andar variable ya valid JavaScript expression likhte hain.</li>
+                    <li>`${...}` ke bahar ka text jaisa likha hai waisa hi string mein aata hai.</li>
+                    <li>Backticks ke andar line break dene par output string mein bhi line break aata hai.</li>
+                </ul>
                 <pre data-language="javascript">const name = "Sakir";
 const age = 24;
 console.log(`My name is ${name} and my age is ${age}.`);
 console.log(`4 * 2 = ${4 * 2}`);
-console.log(`Next year age: ${age + 1}`);</pre>
+console.log(`Next year age: ${age + 1}`);
+
+const item = "Book";
+const price = 10;
+const quantity = 3;
+console.log(`Receipt
+Item: ${item}
+Total: ${price * quantity}`);</pre>
                 <div class="topic-review">
                     <h3>Practice (2)</h3>
                     <ol>

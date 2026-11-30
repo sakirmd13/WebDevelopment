@@ -283,6 +283,14 @@ pre {
 .syntax-string {
   color: #bef264;
 }
+.syntax-backtick {
+  color: #f0abfc;
+  font-weight: 700;
+}
+.syntax-interpolation {
+  color: #fb923c;
+  font-weight: 700;
+}
 .syntax-property {
   color: #93c5fd;
 }
@@ -303,6 +311,54 @@ pre {
 }
 .syntax-guide code {
   overflow-wrap: anywhere;
+}
+.template-visual-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.9rem;
+}
+.template-visual-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #f8fafc;
+  font-size: 0.85rem;
+}
+.template-visual-key code {
+  font-weight: 700;
+}
+.template-result {
+  padding: 0.65rem 0.8rem;
+  border-left: 4px solid #8b5cf6;
+  border-radius: 6px;
+  background: #f5f3ff;
+}
+.template-keyboard-hint {
+  margin: 0.7rem 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: #eff6ff;
+}
+.template-keyboard-hint ul {
+  margin: 0.4rem 0;
+  padding-left: 1.4rem;
+}
+.template-keyboard-hint kbd {
+  display: inline-block;
+  min-width: 1.5rem;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid #94a3b8;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: white;
+  color: #0f172a;
+  font: 0.85rem Consolas, monospace;
+  text-align: center;
 }
 .example-code {
   position: relative;
