@@ -1,203 +1,324 @@
-/*
-  JavaScript Variables - complete Hinglish guide
-  ==============================================
 
-  Variable ek named container hai jo data store karta hai.
-  JavaScript mein variable banane ke 3 tarike hain:
-  var, let aur const.
-*/
+// ======================================================
+// 8. DECLARATION, INITIALIZATION AND ASSIGNMENT
+// ======================================================
 
+// Declaration:
+// Variable create karna declaration kehlata hai.
 
-// ---------------------------------------------------------------------
-// 1. var - OLD / LEGACY JavaScript variable
-// ---------------------------------------------------------------------
+let studentAge;
 
-/*
-  Rules:
-  - var se variable declare aur initialize kar sakte hain.
-  - var ko dobara declare kar sakte hain.
-  - var ki value dobara assign kar sakte hain.
-  - var function-scoped hota hai.
-  - var ko block ke bahar bhi access karne ki galti common hai.
-  - var automatically undefined se initialize ho sakta hai.
-  - Modern JavaScript mein var ki jagah let ya const use karo.
-*/
+// Initialization:
+// Variable ko pehli baar value dena initialization hai.
 
-var studentName = "Sakir";
-console.log("var studentName:", studentName);
+studentAge = 24;
 
-studentName = "Rahul"; // var ki value change ho sakti hai
-console.log("var updated studentName:", studentName);
+// Assignment:
+// Variable ko value dena ya uski existing value update karna
+// assignment kehlata hai.
 
-var studentName = "Aman"; // var ko dobara declare kar sakte hain
-console.log("var redeclared studentName:", studentName);
+studentAge = 25;
 
-var age; // declaration ke baad default value undefined hoti hai
-console.log("var age:", age);
+console.log(studentAge); // 25
 
 
-// ---------------------------------------------------------------------
-// 2. let - Recommended variable
-// ---------------------------------------------------------------------
+// Declaration + Initialization ek saath:
 
-/*
-  Rules:
-  - let block-scoped hota hai: { } ke andar hi available hota hai.
-  - let ko dobara declare nahi kar sakte, same scope mein.
-  - let ki value dobara assign kar sakte hain.
-  - let ko declare kiye bina value assign nahi karni chahiye.
-  - let ko declare hone se pehle use karoge to ReferenceError milega
-    (Temporal Dead Zone).
-*/
+let course = "JavaScript";
 
-let courseName = "Web Development";
-console.log("let courseName:", courseName);
 
-courseName = "Full Stack Development";
-console.log("let updated courseName:", courseName);
+// ======================================================
+// 9. GLOBAL SCOPE
+// ======================================================
 
-// courseName = "React";                        // same scope mein allowed hai
-// let courseName = "JavaScript";               // ERROR: dobara declare allowed nahi
+// Global variable ko uske accessible scope ke andar
+// multiple functions aur blocks se access kar sakte hain.
+
+const websiteName = "Indixpert";
+
+function showWebsite() {
+  console.log(websiteName);
+}
+
+function showCourse() {
+  console.log(websiteName);
+}
+
+showWebsite();
+showCourse();
+
+
+// ======================================================
+// 10. FUNCTION SCOPE
+// ======================================================
+
+// Function ke andar declare kiya gaya var
+// sirf us function ke andar accessible hota hai.
+
+function showFunctionScope() {
+  var message = "Hello JavaScript";
+
+  console.log(message);
+}
+
+showFunctionScope();
+
+// console.log(message); // ReferenceError
+
+
+// ======================================================
+// 11. BLOCK SCOPE
+// ======================================================
+
+// Curly braces { } ke andar let aur const declare karne par
+// ye variables sirf us block mein accessible hote hain.
 
 if (true) {
-  let blockMessage = "Main sirf is block ke andar hoon";
-  console.log("Block ke andar let:", blockMessage);
+  let firstName = "Sakir";
+  const lastName = "Md";
+
+  console.log(firstName);
+  console.log(lastName);
 }
 
-// console.log(blockMessage); // ERROR: let block ke bahar available nahi hai
+// console.log(firstName); // ReferenceError
+// console.log(lastName);  // ReferenceError
 
 
-// ---------------------------------------------------------------------
-// 3. const - Constant reference / value
-// ---------------------------------------------------------------------
+// ======================================================
+// 12. LEXICAL SCOPE
+// ======================================================
 
-/*
-  Rules:
-  - const block-scoped hota hai.
-  - const ko declare karte waqt value dena zaroori hai.
-  - const ko dobara declare ya reassignment nahi kar sakte.
-  - Primitive value ke liye value change nahi hoti.
-  - Object ya array ko const se declare karo, tab bhi uski andar ki
-    properties ya items change ho sakti hain.
-*/
+// Inner function apne outer function ke variables ko
+// access kar sakta hai.
 
-const country = "India";
-console.log("const country:", country);
+function outerFunction() {
+  const outerMessage = "I am from outer function";
 
-// country = "USA"; // ERROR: const ki primitive value reassignment allowed nahi
-
-const student = {
-  name: "Sakir",
-  marks: 85
-};
-
-student.marks = 92; // object ke andar ki property change ho sakti hai
-console.log("const object updated:", student);
-
-const subjects = ["HTML", "CSS"];
-subjects.push("JavaScript"); // array ke elements change ho sakte hain
-console.log("const array updated:", subjects);
-
-
-// ---------------------------------------------------------------------
-// 4. Variable Scope
-// ---------------------------------------------------------------------
-
-/*
-  Scope batata hai ki variable kahan accessible hai.
-
-  1. Global Scope: file ke bahar kisi function/block ke andar na declare ho.
-  2. Function Scope: var ya function ke andar declare kiya gaya variable.
-  3. Block Scope: let aur const ke liye { } ke andar limited scope.
-*/
-
-const globalVariable = "Global scope";
-
-function showScope() {
-  var functionVariable = "Function scope";
-  let blockCheck = "Only in function";
-
-  if (true) {
-    const blockVariable = "Block scope";
-    console.log("Andar se:", globalVariable, functionVariable, blockCheck, blockVariable);
+  function innerFunction() {
+    console.log(outerMessage);
   }
 
-  // console.log(blockVariable); // ERROR: block scope ke bahar nahi milega
-  console.log("Function ke andar:", functionVariable);
+  innerFunction();
 }
 
-showScope();
-
-// console.log(functionVariable); // ERROR: function ke bahar nahi milega
+outerFunction();
 
 
-// ---------------------------------------------------------------------
-// 5. Hoisting aur Temporal Dead Zone
-// ---------------------------------------------------------------------
+// ======================================================
+// 13. SCOPE CHAIN
+// ======================================================
 
-/*
-  Hoisting:
-  JavaScript declaration ko scope ke top par move hua maan leti hai.
+// JavaScript variable ko current scope mein search karti hai.
+// Nahi milne par outer scope mein search karti hai.
+// Is process ko scope chain kehte hain.
 
-  - var: declaration hoist hoti hai, value undefined milti hai.
-  - let aur const: hoist hoti hain, lekin initialization se pehle use
-    karne par Temporal Dead Zone (TDZ) ke kaaran ReferenceError milta hai.
-*/
+const country = "India";
 
-console.log("var hoisting value:", hoistedVar); // undefined
-var hoistedVar = "Var hoisted";
+function firstFunction() {
+  const state = "Bihar";
 
-// console.log(hoistedLet); // ERROR: Temporal Dead Zone
-let hoistedLet = "Let hoisted";
-console.log("let hoisted value:", hoistedLet);
+  function secondFunction() {
+    const city = "Samastipur";
 
+    console.log(city);
+    console.log(state);
+    console.log(country);
+  }
 
-// ---------------------------------------------------------------------
-// 6. Variable Naming Rules
-// ---------------------------------------------------------------------
+  secondFunction();
+}
 
-/*
-  Naming Rules:
-  - Variable ka naam letter, underscore (_) ya dollar sign ($) se start ho sakta hai.
-  - Variable ke naam mein numbers use ho sakte hain, lekin start mein nahi.
-  - Variable ke naam mein spaces aur hyphen (-) allowed nahi hain.
-  - JavaScript variable names case-sensitive hain.
-  - Reserved keywords jaise let, const, if, function variable name mein nahi use karni chahiye.
-
-  Best Practices:
-  - Naam meaningful aur camelCase mein rakho.
-  - Bad names: a, x, temp, data
-  - Good names: studentName, courseDuration, totalMarks
-  - Ek variable ke liye ek clear naam use karo.
-  - Reassign nahi karni ho to let ki jagah const use karo.
-*/
-
-let studentFirstName = "Md";
-let studentLastName = "Sakir";
-let totalMarks = 450;
-let isEnrolled = true;
-
-console.log({ studentFirstName, studentLastName, totalMarks, isEnrolled });
+firstFunction();
 
 
-// ---------------------------------------------------------------------
-// 7. Data Type ke saath variable
-// ---------------------------------------------------------------------
+// ======================================================
+// 14. VARIABLE SHADOWING
+// ======================================================
 
-/*
-  JavaScript dynamically typed hai.
-  Ek variable different type ki values hold kar sakta hai.
-  typeof operator se current data type check kar sakte hain.
-*/
+// Jab inner scope mein same naam ka variable declare hota hai
+// jo outer scope ke variable ko temporarily shadow karta hai,
+// use variable shadowing kehte hain.
 
-let sample = "Hello";
-console.log("String:", sample, typeof sample);
+let userName = "Sakir";
 
-sample = 100;
-console.log("Number:", sample, typeof sample);
+function showUser() {
+  let userName = "Rahul";
 
-sample = true;
-console.log("Boolean:", sample, typeof sample);
+  console.log("Inner:", userName);
+}
 
-sample = null;
-console.log("Null:", sample, typeof sample);
+showUser();
+
+console.log("Outer:", userName);
+
+// Output:
+// Inner: Rahul
+// Outer: Sakir
+
+
+// ======================================================
+// 15. ILLEGAL SHADOWING
+// ======================================================
+
+// let ya const ko same scope mein dobara declare nahi kar sakte.
+// var aur let/const ke kuch cross-scope combinations bhi illegal hain.
+
+// Example:
+
+// let value = 10;
+// {
+//   var value = 20; // SyntaxError: illegal shadowing
+// }
+
+// var outerValue = 10;
+// {
+//   let outerValue = 20; // Allowed: block scope shadowing
+// }
+
+
+// ======================================================
+// 16. HOISTING WITH VAR
+// ======================================================
+
+// var declaration hoist hoti hai.
+// Initialization apni original position par hoti hai.
+
+console.log(hoistedName); // undefined
+
+var hoistedName = "Sakir";
+
+console.log(hoistedName); // Sakir
+
+
+// ======================================================
+// 17. HOISTING WITH LET AND CONST
+// ======================================================
+
+// let aur const bhi hoist hote hain,
+// lekin initialization se pehle access nahi kar sakte.
+
+// Temporal Dead Zone (TDZ) mein access karne par ReferenceError aata hai.
+
+// console.log(courseName); // ReferenceError
+
+let courseName = "Frontend Development";
+
+console.log(courseName);
+
+
+// ======================================================
+// 18. VAR VS LET VS CONST
+// ======================================================
+
+// VAR:
+// - Function scoped
+// - Redeclaration allowed
+// - Reassignment allowed
+// - Hoisted and initialized with undefined
+
+// LET:
+// - Block scoped
+// - Same scope mein redeclaration not allowed
+// - Reassignment allowed
+// - Hoisted but inaccessible before initialization
+
+// CONST:
+// - Block scoped
+// - Same scope mein redeclaration not allowed
+// - Reassignment not allowed
+// - Declaration ke waqt initialization required
+
+
+// ======================================================
+// 19. DYNAMIC TYPING
+// ======================================================
+
+// JavaScript dynamically typed language hai.
+// Ek variable different data types ki values store kar sakta hai.
+
+let dynamicValue = "Hello";
+
+console.log(dynamicValue, typeof dynamicValue);
+
+dynamicValue = 100;
+
+console.log(dynamicValue, typeof dynamicValue);
+
+dynamicValue = true;
+
+console.log(dynamicValue, typeof dynamicValue);
+
+
+// ======================================================
+// 20. STRICT MODE
+// ======================================================
+
+// Strict mode JavaScript ke kuch unsafe behaviors ko prevent karta hai.
+// Classic scripts mein "use strict" se enable kar sakte hain.
+// ES modules aur class bodies automatically strict mode mein hote hain.
+
+// Is example ko separate JavaScript file mein test karna.
+
+"use strict";
+
+// undeclaredVariable = "Sakir";
+// ReferenceError: variable declare nahi kiya gaya.
+
+let declaredVariable = "Sakir";
+
+console.log(declaredVariable);
+
+
+// ======================================================
+// 21. GLOBAL OBJECT
+// ======================================================
+
+// Browser ke classic script environment mein
+// window global object hota hai.
+
+// Top-level var classic script mein window property ban sakta hai.
+// Top-level let aur const window property nahi bante.
+
+// var browserVariable = "Hello";
+// let browserLet = "World";
+
+// console.log(window.browserVariable); // Hello
+// console.log(window.browserLet);      // undefined
+
+// Note:
+// Modules aur Node.js mein top-level behavior alag ho sakta hai.
+
+
+// ======================================================
+// 22. CONST WITH ARRAY AND OBJECT
+// ======================================================
+
+// const ka reference change nahi kar sakte.
+// Lekin array ke elements aur object ki properties modify kar sakte hain.
+
+const skills = ["HTML", "CSS"];
+
+skills.push("JavaScript");
+
+console.log(skills);
+
+// Reassignment allowed nahi:
+// skills = ["React"]; // TypeError
+
+
+const developer = {
+  name: "Sakir",
+  role: "Frontend Developer"
+};
+
+developer.role = "Full Stack Developer";
+
+console.log(developer);
+
+// developer = {}; // TypeError
+
+
+// ======================================================
+// END OF JAVASCRIPT VARIABLES
+// ======================================================

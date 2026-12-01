@@ -1,332 +1,311 @@
-/*
-  JavaScript Data Types - complete Hinglish guide
-  ==============================================
 
-  JavaScript mein data ke multiple types hote hain.
-  Data type batata hai ki variable kis category ki value store karta hai.
+// ======================================================
+// 14. TYPE CONVERSION
+// ======================================================
 
-  JavaScript mein do main categories hain:
-  1. Primitive / Primitive data types
-  2. Non-Primitive / Object data types
-*/
+// Type conversion ka matlab ek data type ko doosre data type
+// mein convert karna hota hai.
 
+// A. STRING CONVERSION
 
-// ---------------------------------------------------------------------
-// 1. String
-// ---------------------------------------------------------------------
+let number = 100;
 
-/*
-  String text data ko represent karta hai.
-  Single quotes, double quotes ya backticks ke andar likhte hain.
+let stringValue = String(number);
 
-  Rules:
-  - Text ko quotes ke andar likhna zaroori hai.
-  - String ki length length property se milti hai.
-  - String ka type typeof operator se check hota hai.
-  - Template literals mein ${ } ke andar variable insert hota hai.
-*/
-
-const studentName = "Sakir";
-const course = 'JavaScript';
-const message = `Welcome ${studentName}, you are learning ${course}`;
-
-console.log("String:", studentName);
-console.log("String length:", studentName.length);
-console.log("Template Literal:", message);
-console.log("typeof studentName:", typeof studentName);
+console.log(stringValue);        // "100"
+console.log(typeof stringValue); // string
 
 
-// ---------------------------------------------------------------------
-// 2. Number
-// ---------------------------------------------------------------------
+// B. NUMBER CONVERSION
 
-/*
-  Number integers aur decimal/double values dono ko represent karta hai.
+let ageString = "25";
 
-  Examples:
-  - 42 -> integer
-  - 3.14 -> decimal
-  - Infinity -> special positive number
-  - NaN -> Not a Number
+let ageNumber = Number(ageString);
 
-  Rules:
-  - Number mein quotes nahi lagte.
-  - Number calculations ke liye arithmetic operators use hoti hain.
-  - isNaN() check karta hai ki value NaN hai ya nahi.
-*/
+console.log(ageNumber);        // 25
+console.log(typeof ageNumber); // number
 
-const age = 20;
-const price = 499.99;
-const result = age + 5;
-const invalidNumber = Number("abc");
+// Invalid numeric string ko Number mein convert karne par NaN milta hai.
 
-console.log("Number age:", age);
-console.log("Number price:", price);
-console.log("Number addition:", result);
-console.log("typeof age:", typeof age);
-console.log("Infinity:", Infinity);
-console.log("NaN:", invalidNumber);
-console.log("isNaN:", isNaN(invalidNumber));
+console.log(Number("Hello")); // NaN
+console.log(Number(""));      // 0
+console.log(Number(true));    // 1
+console.log(Number(false));   // 0
+console.log(Number(null));    // 0
+console.log(Number(undefined)); // NaN
 
 
-// ---------------------------------------------------------------------
-// 3. BigInt
-// ---------------------------------------------------------------------
+// C. BOOLEAN CONVERSION
 
-/*
-  BigInt bahut bade integer values ke liye use hota hai.
-
-  Rules:
-  - Number ke end mein n lagta hai.
-  - Example: 9007199254740991n
-  - BigInt ko direct Number ke saath mathematically add nahi kar sakte.
-*/
-
-const bigNumber = 9007199254740991n;
-
-console.log("BigInt:", bigNumber);
-console.log("typeof bigNumber:", typeof bigNumber);
+console.log(Boolean(1));       // true
+console.log(Boolean(0));       // false
+console.log(Boolean("Sakir")); // true
+console.log(Boolean(""));      // false
 
 
-// ---------------------------------------------------------------------
-// 4. Boolean
-// ---------------------------------------------------------------------
+// ======================================================
+// 15. IMPLICIT TYPE CONVERSION (TYPE COERCION)
+// ======================================================
 
-/*
-  Boolean mein sirf do values hoti hain:
-  - true
-  - false
+// JavaScript automatically ek type ko doosre type mein convert
+// kar sakta hai. Isse type coercion kehte hain.
 
-  Rules:
-  - Boolean decision aur condition checking ke liye use hota hai.
-  - true/false ko quotes ke andar mat likho.
-*/
+console.log("5" + 2); // "52" (string concatenation)
+console.log("5" - 2); // 3 (number conversion)
+console.log("5" * 2); // 10
+console.log("10" / 2); // 5
 
-const isStudent = true;
-const isPassed = false;
-const isEligible = age >= 18;
-
-console.log("Boolean isStudent:", isStudent);
-console.log("Boolean isPassed:", isPassed);
-console.log("Boolean condition:", isEligible);
-console.log("typeof isStudent:", typeof isStudent);
+console.log(true + 1); // 2
+console.log(false + 1); // 1
 
 
-// ---------------------------------------------------------------------
-// 5. Undefined
-// ---------------------------------------------------------------------
+// ======================================================
+// 16. NaN (NOT A NUMBER)
+// ======================================================
 
-/*
-  Undefined ka matlab hai ki variable declare hua hai,
-  lekin abhi usmein koi value assign nahi hui.
+// NaN ek special numeric value hai.
+// Invalid mathematical/numeric operation mein mil sakta hai.
 
-  Rules:
-  - let se bina value diye variable declare karne par undefined milta hai.
-  - undefined ek data type aur ek value dono hai.
-*/
+let invalidValue = Number("Hello");
 
-let selectedCourse;
+console.log(invalidValue); // NaN
+console.log(typeof invalidValue); // number
 
-console.log("Undefined selectedCourse:", selectedCourse);
-console.log("typeof selectedCourse:", typeof selectedCourse);
+// Number.isNaN() strictly check karta hai ki value NaN hai ya nahi.
 
+console.log(Number.isNaN(NaN));       // true
+console.log(Number.isNaN("Hello"));   // false
+console.log(Number.isNaN(100));       // false
 
-// ---------------------------------------------------------------------
-// 6. Null
-// ---------------------------------------------------------------------
+// Global isNaN() pehle value ko number mein convert kar sakta hai.
 
-/*
-  Null ka matlab intentionally koi value nahi hai.
-
-  Rules:
-  - Null developer ya API dwara explicitly assign kiya jaata hai.
-  - typeof null ka result object hota hai.
-  - Yeh JavaScript ka historical behavior hai.
-*/
-
-let middleName = null;
-
-console.log("Null middleName:", middleName);
-console.log("typeof middleName:", typeof middleName);
+console.log(isNaN("Hello")); // true
+console.log(isNaN("100"));   // false
 
 
-// ---------------------------------------------------------------------
-// 7. Symbol
-// ---------------------------------------------------------------------
+// ======================================================
+// 17. INFINITY
+// ======================================================
 
-/*
-  Symbol unique aur immutable identifier banata hai.
+// Infinity ek special numeric value hai.
 
-  Rules:
-  - Same description wale do Symbol hamesha alag maane jaate hain.
-  - Mostly object keys aur advanced JavaScript mein use hota hai.
-*/
+console.log(Infinity);
+console.log(-Infinity);
+console.log(1 / 0);  // Infinity
+console.log(-1 / 0); // -Infinity
 
-const symbolOne = Symbol("id");
-const symbolTwo = Symbol("id");
-
-console.log("Symbol:", symbolOne);
-console.log("typeof symbolOne:", typeof symbolOne);
-console.log("Symbols are unique:", symbolOne === symbolTwo);
+console.log(Number.isFinite(100));      // true
+console.log(Number.isFinite(Infinity)); // false
 
 
-// ---------------------------------------------------------------------
-// 8. Object
-// ---------------------------------------------------------------------
+// ======================================================
+// 18. ARRAY
+// ======================================================
 
-/*
-  Object key-value pairs ka collection hota hai.
+// Array ordered collection hai.
+// Array mein multiple values store kar sakte hain.
 
-  Rules:
-  - Property ka naam string/symbol ho sakta hai.
-  - Property ko dot notation ya bracket notation se access karte hain.
-  - Object ke andar function bhi ho sakta hai.
-*/
+const subjects = ["HTML", "CSS", "JavaScript"];
 
-const student = {
+console.log(subjects[0]); // HTML
+console.log(subjects[1]); // CSS
+console.log(subjects[2]); // JavaScript
+
+// Array ke andar different data types bhi store ho sakte hain.
+
+const mixedArray = [
+  "Sakir",
+  24,
+  true,
+  null,
+  undefined,
+  { city: "Samastipur" },
+  [10, 20, 30]
+];
+
+console.log(mixedArray);
+
+
+// ======================================================
+// 19. OBJECT
+// ======================================================
+
+// Object key-value pairs ka collection hota hai.
+
+const user = {
   name: "Sakir",
-  age: 20,
-  isEnrolled: true,
-  subjects: ["HTML", "CSS", "JavaScript"]
+  age: 24,
+  isDeveloper: true,
+  skills: ["HTML", "CSS", "JavaScript"]
 };
 
-console.log("Object:", student);
-console.log("Dot notation:", student.name);
-console.log("Bracket notation:", student["age"]);
-console.log("Object subject:", student.subjects[2]);
-console.log("typeof student:", typeof student);
+console.log(user.name);
+console.log(user["age"]);
+console.log(user.skills[2]);
+
+// Object ki property update kar sakte hain.
+
+user.age = 25;
+
+console.log(user.age);
 
 
-// ---------------------------------------------------------------------
-// 9. Array
-// ---------------------------------------------------------------------
+// ======================================================
+// 20. DESTRUCTURING
+// ======================================================
 
-/*
-  Array ordered list of values hota hai.
-  Array ek special type ka object hota hai.
+// Destructuring se array ya object ki values ko
+// alag variables mein extract kar sakte hain.
 
-  Rules:
-  - Array ke elements 0 se index start karte hain.
-  - length property elements ki count batati hai.
-  - Array ke data type ke liye Array.isArray() use hota hai.
-*/
+// Array destructuring
 
-const technologies = ["HTML", "CSS", "JavaScript", "React"];
+const colors = ["Red", "Green", "Blue"];
 
-console.log("Array:", technologies);
-console.log("First array item:", technologies[0]);
-console.log("Array length:", technologies.length);
-console.log("typeof technologies:", typeof technologies);
-console.log("Array check:", Array.isArray(technologies));
+const [firstColor, secondColor, thirdColor] = colors;
+
+console.log(firstColor);
+console.log(secondColor);
+console.log(thirdColor);
 
 
-// ---------------------------------------------------------------------
-// 10. Function
-// ---------------------------------------------------------------------
+// Object destructuring
 
-/*
-  Function reusable block of code hota hai.
-
-  Rules:
-  - Function ko call karne par code execute hota hai.
-  - Function parameters input accept karte hain.
-  - return se function value wapas karta hai.
-  - JavaScript mein function bhi object-like first-class value hai.
-*/
-
-function addNumbers(numberOne, numberTwo) {
-  return numberOne + numberTwo;
-}
-
-const subtraction = function (numberOne, numberTwo) {
-  return numberOne - numberTwo;
+const developer = {
+  developerName: "Sakir",
+  experience: 2
 };
 
-const multiplication = (numberOne, numberTwo) => numberOne * numberTwo;
+const { developerName, experience } = developer;
 
-console.log("Function result:", addNumbers(10, 20));
-console.log("Function expression:", subtraction(20, 5));
-console.log("Arrow function:", multiplication(4, 5));
-console.log("typeof addNumbers:", typeof addNumbers);
+console.log(developerName);
+console.log(experience);
 
 
-// ---------------------------------------------------------------------
-// 11. Date
-// ---------------------------------------------------------------------
+// ======================================================
+// 21. MAP AND SET
+// ======================================================
 
-/*
-  Date object date aur time ko represent karta hai.
-*/
+// Map key-value pairs store karta hai.
+// Map mein kisi bhi data type ko key bana sakte hain.
+
+const userMap = new Map();
+
+userMap.set("name", "Sakir");
+userMap.set("age", 24);
+
+console.log(userMap.get("name"));
+console.log(userMap.has("age"));
+console.log(userMap.size);
+
+
+// Set unique values store karta hai.
+// Duplicate values automatically ignore ho jaati hain.
+
+const uniqueNumbers = new Set([10, 20, 10, 30, 20]);
+
+console.log(uniqueNumbers); 
+console.log(uniqueNumbers.size); // 3
+
+
+// ======================================================
+// 22. DATE OBJECT
+// ======================================================
+
+// Date object date aur time handle karta hai.
 
 const currentDate = new Date();
 
-console.log("Date:", currentDate);
-console.log("typeof currentDate:", typeof currentDate);
+console.log(currentDate);
+console.log(currentDate.getFullYear());
+console.log(currentDate.getMonth()); // January = 0
+console.log(currentDate.getDate());
 
 
-// ---------------------------------------------------------------------
-// 12. Primitive aur Reference data types ka farak
-// ---------------------------------------------------------------------
+// ======================================================
+// 23. REGULAR EXPRESSION (REGEXP)
+// ======================================================
 
-/*
-  Primitive types value by value copy hoti hain:
-  String, Number, BigInt, Boolean, Undefined, Null aur Symbol.
+// RegExp pattern matching ke liye use hota hai.
+// Example: email, phone ya text validation.
 
-  Reference types reference/address share karte hain:
-  Object, Array aur Function.
+const pattern = /javascript/i;
 
-  Primitive example:
-  a ki value b ko copy hoti hai.
-  b change karne par a change nahi hota.
-
-  Reference example:
-  Object ko kisi doosre variable mein assign karne par same object
-  share hota hai.
-*/
-
-let firstName = "Sakir";
-let secondName = firstName;
-secondName = "Rahul";
-
-console.log("Primitive copy firstName:", firstName);
-console.log("Primitive copy secondName:", secondName);
-
-const originalStudent = { name: "Aman", marks: 80 };
-const copiedStudent = originalStudent;
-
-copiedStudent.marks = 95;
-
-console.log("Reference copy originalStudent:", originalStudent);
-console.log("Reference copy copiedStudent:", copiedStudent);
+console.log(pattern.test("I am learning JavaScript")); // true
 
 
-// ---------------------------------------------------------------------
-// 13. typeof operator
-// ---------------------------------------------------------------------
+// ======================================================
+// 24. REFERENCE COPYING VS SHALLOW COPYING
+// ======================================================
 
-/*
-  typeof operator variable ki current data type batata hai.
+// Direct assignment same object ko share karta hai.
 
-  Important outputs:
-  typeof "Hi"       -> "string"
-  typeof 10         -> "number"
-  typeof 10n        -> "bigint"
-  typeof true       -> "boolean"
-  typeof undefined  -> "undefined"
-  typeof null       -> "object"
-  typeof Symbol()   -> "symbol"
-  typeof {}         -> "object"
-  typeof []         -> "object"
-  typeof function(){} -> "function"
-*/
+const original = {
+  name: "Sakir",
+  address: {
+    city: "Samastipur"
+  }
+};
 
-console.log("String type:", typeof "Hello");
-console.log("Number type:", typeof 100);
-console.log("BigInt type:", typeof 100n);
-console.log("Boolean type:", typeof false);
-console.log("Undefined type:", typeof unknownValue);
-console.log("Null type:", typeof null);
-console.log("Symbol type:", typeof Symbol("key"));
-console.log("Object type:", typeof {});
-console.log("Array type:", typeof []);
-console.log("Function type:", typeof (() => {}));
+const copied = original;
+
+copied.name = "Rahul";
+
+console.log(original.name); // Rahul
+
+// Shallow copy ek naya outer object banata hai.
+// Object.assign() aur spread syntax shallow copy karte hain.
+
+const shallowCopied = { ...original };
+
+shallowCopied.name = "Aman";
+
+console.log(original.name);       // Rahul
+console.log(shallowCopied.name);  // Aman
+
+// Lekin nested object abhi bhi shared hai.
+
+shallowCopied.address.city = "Patna";
+
+console.log(original.address.city); // Patna
+
+
+// ======================================================
+// 25. DEEP COPYING
+// ======================================================
+
+// StructuredClone nested data ka independent copy bana sakta hai.
+// Supported values aur environments ke liye use hota hai.
+
+const originalData = {
+  name: "Sakir",
+  address: {
+    city: "Samastipur"
+  }
+};
+
+const deepCopied = structuredClone(originalData);
+
+deepCopied.address.city = "Patna";
+
+console.log(originalData.address.city); // Samastipur
+console.log(deepCopied.address.city);   // Patna
+
+
+// ======================================================
+// 26. ARRAY CHECK VS OBJECT CHECK
+// ======================================================
+
+// typeof array aur object dono ke liye object return karta hai.
+
+console.log(typeof []); // object
+console.log(typeof {}); // object
+
+// Array identify karne ke liye Array.isArray() use karo.
+
+console.log(Array.isArray([])); // true
+console.log(Array.isArray({})); // false
+
+
+// ======================================================
+// END OF ADDITIONAL DATA TYPES TOPICS
+// ======================================================
