@@ -1,67 +1,422 @@
-// // Function to convert a number to its positive equivalent using a simple multiplication by -1
-// function convertToPositiveNumber(num){
-//     return num * -1;
-// }
-// console.log(convertToPositiveNumber(-5)); // Output: 5
-// console.log(convertToPositiveNumber(10)); // Output: -10
+
+// ======================================================
+// JAVASCRIPT MATH OBJECT - COMPLETE HINGLISH NOTES
+// ======================================================
 
 
+// ======================================================
+// 1. Math.abs()
+// ======================================================
 
-// // Using Math.abs() to get the absolute value of a number using built-in JavaScript function
-// let positiveNumber = Math.abs(-15);
-// console.log(positiveNumber); // Output: 15
+// abs ka matlab Absolute Value hota hai.
 
+// Absolute value kisi number ka zero se distance hota hai,
+// bina positive ya negative sign ko consider kiye.
 
-// // abs kya hota hai ?
-// // abs ka matlab hota hai absolute value. Absolute value kisi bhi number ka distance hota hai zero se, bina sign ke. Yani agar number negative hai to uska absolute value positive hoga aur agar number positive hai to uska absolute value wahi rahega.
+// Negative number ko positive banata hai.
+// Positive number ko same rakhta hai.
 
-// // Math.PI ka use karte hai pi value ko get karne ke liye. Pi ka value approximately 3.14159 hota hai aur ye circle ke circumference aur diameter ke ratio ko represent karta hai.
-// console.log(Math.PI);   // Output: 3.141592653589793
+console.log(Math.abs(-15)); // 15
+console.log(Math.abs(15));  // 15
+console.log(Math.abs(-5.5)); // 5.5
 
-// // Math.pow() ka use karte hai kisi number ko power me raise karne ke liye. Yani agar aapko 2 ka power 4 chahiye to aap Math.pow(2,4) likh sakte hai. Ye function do arguments leta hai: base aur exponent.
-// console.log(Math.pow(2,4)); // Output: 16
+// Important:
+// Multiplication by -1 sign reverse karta hai,
+// jabki Math.abs() absolute value return karta hai.
 
-// // Math.sqrt() ka use karte hai kisi number ka square root nikalne ke liye. Yani agar aapko 16 ka square root chahiye to aap Math.sqrt(16) likh sakte hai. Ye function ek argument leta hai: number jiska square root nikalna hai.
-// console.log(Math.sqrt(16)); // Output: 4
-
-// // Math.min() ka use karte hai kisi set of numbers me se minimum value nikalne ke liye. Yani agar aapko 2, 4, 5, 1-6, -7 me se minimum value chahiye to aap Math.min(2,4,5,1-6,-7) likh sakte hai. Ye function multiple arguments leta hai aur unme se minimum value return karta hai.
-// console.log(Math.min(2,4,5,1-6,-7)); // Output: -7
-
-// // Math.max() ka use karte hai kisi set of numbers me se maximum value nikalne ke liye. Yani agar aapko 2, 4, 5, 1-6, -7 me se maximum value chahiye to aap Math.max(2,4,5,1-6,-7) likh sakte hai. Ye function multiple arguments leta hai aur unme se maximum value return karta hai.
-// console.log(Math.max(2,4,5,1-6,-7)); // Output: 5
-
-
-// // Math.random() ka use karte hai random number generate karne ke liye. Ye function 0 (inclusive) aur 1 (exclusive) ke beech me ek random decimal number return karta hai. Yani agar aapko 0 aur 1 ke beech me random number chahiye to aap Math.random() likh sakte hai.
-// console.log(Math.random()); // Output: Random number between 0 and 1 (e.g., 0.123456789)
-
-// // jab aapko 1 aur 2 ke beech me random number chahiye to aap Math.random()+1 likh sakte hai. Ye function 1 (inclusive) aur 2 (exclusive) ke beech me ek random decimal number return karega.
-// console.log(Math.random()+1);// Output: Random number between 1 and 2 (e.g., 1.123456789)
-
-// // Math.floor() ka use karte hai kisi decimal number ko nearest lower integer me convert karne ke liye. Yani agar aapko 4.7 ko nearest lower integer me convert karna hai to aap Math.floor(4.7) likh sakte hai. Ye function ek argument leta hai: number jisko floor karna hai.
-// console.log(Math.floor(4.7)); // Output: 4
-
-// // Math.ceil() ka use karte hai kisi decimal number ko nearest higher integer me convert karne ke liye. Yani agar aapko 4.3 ko nearest higher integer me convert karna hai to aap Math.ceil(4.3) likh sakte hai. Ye function ek argument leta hai: number jisko ceil karna hai.
-// console.log(Math.ceil(4.3)); // Output: 5
-
-// // Math.round() ka use karte hai kisi decimal number ko nearest integer me round karne ke liye. Yani agar aapko 4.5 ko nearest integer me round karna hai to aap Math.round(4.5) likh sakte hai. Ye function ek argument leta hai: number jisko round karna hai.
-// console.log(Math.round(4.5)); // Output: 5
-// console.log(Math.round(4.2)); // Output: 4
+console.log(-5 * -1); // 5
+console.log(10 * -1); // -10
 
 
+// ======================================================
+// 2. Math.PI
+// ======================================================
 
-// // Math.floor() ka use karte hai kisi decimal number ko nearest lower integer me convert karne ke liye. Yani agar aapko 4.7 ko nearest lower integer me convert karna hai to aap Math.floor(4.7) likh sakte hai. Ye function ek argument leta hai: number jisko floor karna hai.
-// let results=Math.floor(Math.random()+1);
-// console.log(results); // Output: Random number between 1 and 2 (e.g., 1)
+// PI ek mathematical constant hai.
+// Iski approximate value 3.141592653589793 hai.
 
-// Range ki baat kare to agar aapko 1 aur 10 ke beech me random number chahiye to aap Math.random()*(max-min+1)+min likh sakte hai. Yani agar aapko 1 aur 10 ke beech me random number chahiye to aap Math.random()*(10-1+1)+1 likh sakte hai. Ye function 1 (inclusive) aur 10 (inclusive) ke beech me ek random decimal number return karega. Aur agar aapko isko integer me convert karna hai to aap Math.floor() ka use kar sakte hai.
+// Circle ke circumference aur diameter ka ratio PI hota hai.
 
-//Math.floor(Math.random()*(max-min+1))+min; isko samjhaye to ye formula kaam karta hai is tarah se:
-// 1. Math.random() ek random decimal number generate karta hai between 0 (inclusive) and 1 (exclusive).
-// 2. (max-min+1) is range ka size calculate karta hai. Yani agar aapko 1 aur 10 ke beech me random number chahiye to ye 10-1+1=10 hoga.
-// 3. Math.random()*(max-min+1) is random decimal number ko range ke size se multiply karta hai. Yani agar aapko 1 aur 10 ke beech me random number chahiye to ye 0 se 10 ke beech me ek random decimal number generate karega.
-// 4. +min is random decimal number ko minimum value se add karta hai. Yani agar aapko 1 aur 10 ke beech me random number chahiye to ye 0 se 10 ke beech me ek random decimal number generate karega aur usme 1 add karega jisse ye 1 se 10 ke beech me ek random decimal number generate karega.
+console.log(Math.PI);
 
-let min=1;
-let max=10;
-let randomNumber=Math.floor(Math.random()*(max-min+1))+min;
-console.log(randomNumber); // Output: Random number between 1 and 10 (inclusive)
+// Circle circumference formula:
+// C = 2 * PI * radius
+
+let radius = 5;
+
+let circumference = 2 * Math.PI * radius;
+
+console.log(circumference);
+
+// Circle area formula:
+// Area = PI * radius * radius
+
+let area = Math.PI * radius ** 2;
+
+console.log(area);
+
+
+// ======================================================
+// 3. Math.pow()
+// ======================================================
+
+// Kisi number ki power calculate karta hai.
+
+// Syntax:
+// Math.pow(base, exponent)
+
+// Base = jis number ki power nikalni hai.
+// Exponent = kitni power nikalni hai.
+
+console.log(Math.pow(2, 4)); // 16
+console.log(Math.pow(3, 3)); // 27
+console.log(Math.pow(5, 2)); // 25
+
+// Modern JavaScript mein ** operator bhi use kar sakte hain.
+
+console.log(2 ** 4); // 16
+console.log(3 ** 3); // 27
+
+
+// ======================================================
+// 4. Math.sqrt()
+// ======================================================
+
+// Square root calculate karta hai.
+
+// Square root ka matlab:
+// Aisa number jiska square original number ke equal ho.
+
+console.log(Math.sqrt(16)); // 4
+console.log(Math.sqrt(25)); // 5
+console.log(Math.sqrt(81)); // 9
+
+// Negative number ka square root real number nahi hota.
+// Isliye JavaScript NaN return karta hai.
+
+console.log(Math.sqrt(-16)); // NaN
+
+
+// ======================================================
+// 5. Math.cbrt()
+// ======================================================
+
+// Cube root calculate karta hai.
+
+console.log(Math.cbrt(8));   // 2
+console.log(Math.cbrt(27));  // 3
+console.log(Math.cbrt(64));  // 4
+console.log(Math.cbrt(-8));  // -2
+
+
+// ======================================================
+// 6. Math.min()
+// ======================================================
+
+// Multiple numbers mein se minimum yani sabse chhota number return karta hai.
+
+console.log(Math.min(10, 20, 5, 40)); // 5
+console.log(Math.min(-2, -5, 10));    // -5
+
+// Array ke numbers mein minimum find karna.
+
+let numbers = [10, 20, 5, 40, 2];
+
+console.log(Math.min(...numbers)); // 2
+
+// Spread operator (...) array ke elements ko arguments mein convert karta hai.
+
+
+// ======================================================
+// 7. Math.max()
+// ======================================================
+
+// Multiple numbers mein se maximum yani sabse bada number return karta hai.
+
+console.log(Math.max(10, 20, 5, 40)); // 40
+console.log(Math.max(-2, -5, 10));    // 10
+
+// Array ke numbers mein maximum find karna.
+
+console.log(Math.max(...numbers)); // 40
+
+
+// ======================================================
+// 8. Math.random()
+// ======================================================
+
+// Random decimal number generate karta hai.
+
+// Output range:
+// 0 inclusive aur 1 exclusive.
+
+// 0 aa sakta hai.
+// Lekin 1 kabhi nahi aata.
+
+console.log(Math.random());
+
+// Example output: 0.456789
+
+
+// ======================================================
+// 9. Math.floor()
+// ======================================================
+
+// Decimal number ko nearest lower integer ki taraf round karta hai.
+
+console.log(Math.floor(4.7));  // 4
+console.log(Math.floor(4.2));  // 4
+console.log(Math.floor(-4.2)); // -5
+
+// Important:
+// Negative numbers mein floor zero se door bhi ja sakta hai.
+
+
+// ======================================================
+// 10. Math.ceil()
+// ======================================================
+
+// Decimal number ko nearest higher integer ki taraf round karta hai.
+
+console.log(Math.ceil(4.2));  // 5
+console.log(Math.ceil(4.7));  // 5
+console.log(Math.ceil(-4.2)); // -4
+
+
+// ======================================================
+// 11. Math.round()
+// ======================================================
+
+// Nearest integer return karta hai.
+
+console.log(Math.round(4.2));  // 4
+console.log(Math.round(4.5));  // 5
+console.log(Math.round(4.8));  // 5
+
+// Negative number ke examples.
+
+console.log(Math.round(-4.5)); // -4
+console.log(Math.round(-4.8)); // -5
+
+
+// ======================================================
+// 12. Math.trunc()
+// ======================================================
+
+// Decimal part remove karta hai.
+// Ye number ko zero ki taraf truncate karta hai.
+
+console.log(Math.trunc(4.9));  // 4
+console.log(Math.trunc(4.1));  // 4
+console.log(Math.trunc(-4.9)); // -4
+
+
+// ======================================================
+// 13. Math.sign()
+// ======================================================
+
+// Number ka sign check karta hai.
+
+// Positive number = 1
+// Negative number = -1
+// Zero = 0
+
+console.log(Math.sign(10));  // 1
+console.log(Math.sign(-10)); // -1
+console.log(Math.sign(0));   // 0
+
+
+// ======================================================
+// 14. Math.hypot()
+// ======================================================
+
+// Multiple numbers ke squares ke sum ka square root return karta hai.
+
+// Formula:
+// sqrt(a² + b²)
+
+console.log(Math.hypot(3, 4)); // 5
+
+// Right-angle triangle mein hypotenuse calculate karne ke kaam aata hai.
+
+
+// ======================================================
+// 15. Math.log()
+// ======================================================
+
+// Natural logarithm calculate karta hai.
+// Natural logarithm ka base e hota hai.
+
+console.log(Math.log(1)); // 0
+console.log(Math.log(Math.E)); // 1
+
+
+// ======================================================
+// 16. Math.log10()
+// ======================================================
+
+// Base 10 logarithm calculate karta hai.
+
+console.log(Math.log10(100));  // 2
+console.log(Math.log10(1000)); // 3
+
+
+// ======================================================
+// 17. Math.log2()
+// ======================================================
+
+// Base 2 logarithm calculate karta hai.
+
+console.log(Math.log2(8));  // 3
+console.log(Math.log2(16)); // 4
+
+
+// ======================================================
+// 18. Math.exp()
+// ======================================================
+
+// e ki power calculate karta hai.
+
+console.log(Math.exp(1)); // Approximately 2.71828
+console.log(Math.exp(2)); // Approximately 7.389
+
+
+// ======================================================
+// 19. Math.random() WITH RANGE
+// ======================================================
+
+// Random integer generate karne ka formula:
+
+// Math.floor(Math.random() * (max - min + 1)) + min
+
+// Example: 1 se 10 tak random integer.
+
+let min = 1;
+let max = 10;
+
+let randomNumber = Math.floor(
+  Math.random() * (max - min + 1)
+) + min;
+
+console.log(randomNumber);
+
+// Example: 50 se 100 tak random integer.
+
+let randomValue = Math.floor(
+  Math.random() * (100 - 50 + 1)
+) + 50;
+
+console.log(randomValue);
+
+
+// ======================================================
+// 20. RANDOM DECIMAL NUMBER IN RANGE
+// ======================================================
+
+// Min aur max ke beech random decimal generate karna.
+
+let minValue = 10;
+let maxValue = 20;
+
+let randomDecimal =
+  Math.random() * (maxValue - minValue) + minValue;
+
+console.log(randomDecimal);
+
+
+// ======================================================
+// 21. Math.sin(), Math.cos(), Math.tan()
+// ======================================================
+
+// Trigonometry calculations ke liye use hote hain.
+// In methods mein angle radians mein dena hota hai.
+
+// Degree ko radians mein convert karna:
+// radians = degrees * (PI / 180)
+
+let degree = 30;
+
+let radians = degree * (Math.PI / 180);
+
+console.log(Math.sin(radians));
+console.log(Math.cos(radians));
+console.log(Math.tan(radians));
+
+
+// ======================================================
+// 22. Math constants
+// ======================================================
+
+// PI constant.
+
+console.log(Math.PI);
+
+// Euler's number.
+
+console.log(Math.E);
+
+// Natural logarithm of 2.
+
+console.log(Math.LN2);
+
+// Natural logarithm of 10.
+
+console.log(Math.LN10);
+
+// Base 2 logarithm of E.
+
+console.log(Math.LOG2E);
+
+// Base 10 logarithm of E.
+
+console.log(Math.LOG10E);
+
+// Square root of 2.
+
+console.log(Math.SQRT2);
+
+// Square root of 1/2.
+
+console.log(Math.SQRT1_2);
+
+
+// ======================================================
+// 23. Math.random() - Dice Game
+// ======================================================
+
+// Dice mein 1 se 6 tak random number aata hai.
+
+let dice = Math.floor(Math.random() * 6) + 1;
+
+console.log("Dice:", dice);
+
+
+// ======================================================
+// 24. Math.random() - OTP Generator
+// ======================================================
+
+// 6 digit random numeric OTP generate karna.
+// Ye demo purpose ke liye hai.
+// Real authentication OTP ke liye Math.random() secure nahi hai.
+
+let otp = Math.floor(100000 + Math.random() * 900000);
+
+console.log("OTP:", otp);
+
+
+// ======================================================
+// 25. Math.random() - Random Array Element
+// ======================================================
+
+// Array mein se random element select karna.
+
+let fruits = ["Apple", "Mango", "Banana", "Orange"];
+
+let randomIndex = Math.floor(Math.random() * fruits.length);
+
+console.log(fruits[randomIndex]);
+
+
+// ======================================================
+// END OF MATH OBJECT
+// ======================================================
