@@ -490,3 +490,676 @@ function debugPractice() {
 }
 
 debugPractice();
+
+
+
+// ============================================================
+// 14. CLOSURE
+// ============================================================
+
+// Closure kya hota hai?
+// Closure ka matlab hai:
+// A function remembers variables from its outer/parent scope,
+// even after the outer function has finished executing.
+//
+// Simple example:
+// Ek child apne parent ki baatein yaad rakhta hai.
+// Waise hi inner function apne outer function ke variables
+// ko yaad rakh sakta hai.
+//
+// Closure ka use:
+// 1. Data Privacy
+// 2. Counter
+// 3. Event Handling
+// 4. Callbacks
+// 5. Function Factories
+
+
+// ============================================================
+// 14.1 BASIC CLOSURE
+// ============================================================
+
+function outer() {
+
+    // Outer function ka variable.
+    let name = "Sakir";
+
+    function inner() {
+
+        // Inner function outer function ke variable ko access kar raha hai.
+        console.log(name);
+    }
+
+    // Inner function ko return kar rahe hain.
+    // Yahan inner() nahi likha hai.
+    // Isliye function execute nahi hoga, return hoga.
+    return inner;
+}
+
+// outer() call hua.
+// Outer function execute hua.
+// Inner function return hua.
+// Outer function ka execution complete ho gaya.
+
+// const result = outer();
+
+// Ab outer() finish hone ke baad bhi
+// inner function apne outer variable name ko access kar sakta hai.
+result(); // Sakir
+
+
+// ============================================================
+// 14.2 CLOSURE KA STEP-BY-STEP FLOW
+// ============================================================
+
+// Step 1: outer() call hota hai.
+// Step 2: name = "Sakir" create hota hai.
+// Step 3: inner() function create hota hai.
+// Step 4: return inner execute hota hai.
+// Step 5: inner function outer() se return ho jata hai.
+// Step 6: outer() ka execution complete ho jata hai.
+// Step 7: result() se inner function call hota hai.
+// Step 8: inner function apne outer lexical environment se name access karta hai.
+// Step 9: Output "Sakir" aata hai.
+//
+// Important:
+// Closure mein JavaScript required outer variables ko accessible rakhti hai.
+// Outer function finish hone ke baad bhi inner function unhe use kar sakta hai.
+
+
+// ============================================================
+// 14.3 CLOSURE WITH COUNTER
+// ============================================================
+
+function counter() {
+
+    // Outer function ka local variable.
+    let count = 0;
+
+    function increment() {
+
+        // Outer variable ki value increase kar rahe hain.
+        count = count + 1;
+
+        console.log(count);
+    }
+
+    // Inner function return kar rahe hain.
+    return increment;
+}
+
+// Counter function call kiya.
+const add = counter();
+
+// add mein increment function return hua hai.
+
+// Har baar add() call karne par same count variable update hoga.
+add(); // 1
+add(); // 2
+add(); // 3
+add(); // 4
+
+
+// ============================================================
+// 14.4 CLOSURE WITH MULTIPLE COUNTERS
+// ============================================================
+
+// Har baar createCounter() call karne par
+// ek naya independent count variable create hoga.
+
+function createCounter() {
+
+    let count = 0;
+
+    function increment() {
+
+        count++;
+
+        console.log("Count:", count);
+    }
+
+    return increment;
+}
+
+// Do independent counters create kiye.
+const counterOne = createCounter();
+const counterTwo = createCounter();
+
+// Counter One
+counterOne(); // Count: 1
+counterOne(); // Count: 2
+counterOne(); // Count: 3
+
+// Counter Two
+counterTwo(); // Count: 1
+counterTwo(); // Count: 2
+
+// Counter One ki value alag maintain ho rahi hai.
+counterOne(); // Count: 4
+
+
+// ============================================================
+// 14.5 CLOSURE WITH DATA PRIVACY
+// ============================================================
+
+// Closure ki help se private data create kar sakte hain.
+// Directly balance ko function ke bahar access nahi kar sakte.
+
+function bankAccount() {
+
+    // Private variable.
+    let balance = 1000;
+
+    function deposit(amount) {
+
+        // Balance mein amount add kar rahe hain.
+        balance = balance + amount;
+
+        console.log("Deposit successful");
+        console.log("New Balance:", balance);
+    }
+
+    function withdraw(amount) {
+
+        // Check kar rahe hain ki sufficient balance hai ya nahi.
+        if (amount <= balance) {
+
+            balance = balance - amount;
+
+            console.log("Withdrawal successful");
+            console.log("Remaining Balance:", balance);
+
+        } else {
+
+            console.log("Insufficient Balance");
+        }
+    }
+
+    function checkBalance() {
+
+        console.log("Current Balance:", balance);
+    }
+
+    // Teen functions return kar rahe hain.
+    return {
+        deposit: deposit,
+        withdraw: withdraw,
+        checkBalance: checkBalance
+    };
+}
+
+// Bank account create kiya.
+const account = bankAccount();
+
+account.checkBalance(); // 1000
+
+account.deposit(500); // 1500
+
+account.withdraw(200); // 1300
+
+account.checkBalance(); // 1300
+
+// Directly balance access nahi kar sakte.
+// console.log(account.balance); // undefined
+
+// Kyunki balance function ke andar private variable hai.
+
+
+// ============================================================
+// 14.6 CLOSURE WITH FUNCTION FACTORY
+// ============================================================
+
+// Function Factory kya hota hai?
+// Aisa function jo doosra function create karke return karta hai.
+
+function multiplier(number) {
+
+    // Outer function ka variable.
+    let value = number;
+
+    function multiply(input) {
+
+        // Inner function outer variable value ko use kar raha hai.
+        return input * value;
+    }
+
+    return multiply;
+}
+
+// Double function create kiya.
+const double = multiplier(2);
+
+// Triple function create kiya.
+const triple = multiplier(3);
+
+console.log(double(5)); // 10
+console.log(double(10)); // 20
+
+console.log(triple(5)); // 15
+console.log(triple(10)); // 30
+
+
+// ============================================================
+// 14.7 CLOSURE WITH setTimeout
+// ============================================================
+
+// setTimeout ek callback function ko kuch time baad execute karta hai.
+// Callback apne outer scope ke variables access kar sakta hai.
+
+function greeting() {
+
+    let message = "Hello Sakir";
+
+    setTimeout(function () {
+
+        // Callback outer function ke message variable ko access kar raha hai.
+        console.log(message);
+
+    }, 1000);
+}
+
+greeting();
+
+// Output lagbhag 1 second baad:
+// Hello Sakir
+
+
+// ============================================================
+// 15. REFERENCE
+// ============================================================
+
+// Reference kya hota hai?
+//
+// JavaScript mein primitive values aur objects/arrays ko assign
+// karne ka behaviour alag hota hai.
+//
+// Primitive:
+// Number, String, Boolean, Undefined, Null, BigInt, Symbol.
+//
+// Object:
+// Normal object, array, function, etc.
+//
+// Primitive value assign karne par value copy hoti hai.
+// Object/array assign karne par same object ka reference copy hota hai.
+//
+// Simple analogy:
+// Ek ghar hai.
+// Do logon ke paas us ghar ka same address hai.
+// Ek person ghar mein change karega to doosre ko bhi wahi change dikhega.
+
+
+// ============================================================
+// 15.1 PRIMITIVE VALUE COPY
+// ============================================================
+
+let a = 10;
+
+// b mein a ki primitive value copy hui.
+let b = a;
+
+console.log("a:", a); // 10
+console.log("b:", b); // 10
+
+// b ki value change kar rahe hain.
+b = 20;
+
+console.log("a:", a); // 10
+console.log("b:", b); // 20
+
+// Dono variables independent values rakhte hain.
+// b change karne se a change nahi hua.
+
+
+// ============================================================
+// 15.2 OBJECT REFERENCE
+// ============================================================
+
+let student1 = {
+
+    name: "Sakir",
+    age: 24
+};
+
+// student2 mein student1 ke object ka reference copy hua.
+let student2 = student1;
+
+console.log(student1);
+console.log(student2);
+
+// student2 ke through name change kar rahe hain.
+student2.name = "Wasid";
+
+// Dono variables same object ko refer karte hain.
+console.log(student1.name); // Wasid
+console.log(student2.name); // Wasid
+
+// student1 aur student2 alag variables hain,
+// lekin dono same object ko access kar rahe hain.
+
+
+// ============================================================
+// 15.3 ARRAY REFERENCE
+// ============================================================
+
+let fruits1 = ["Apple", "Mango", "Banana"];
+
+// fruits2 mein same array ka reference copy hua.
+let fruits2 = fruits1;
+
+// fruits2 ke through new element add kiya.
+fruits2.push("Orange");
+
+// Dono variables same array ko refer kar rahe hain.
+console.log(fruits1);
+// ["Apple", "Mango", "Banana", "Orange"]
+
+console.log(fruits2);
+// ["Apple", "Mango", "Banana", "Orange"]
+
+
+// ============================================================
+// 15.4 REFERENCE COMPARISON
+// ============================================================
+
+// Do objects ke andar same properties hone ka matlab
+// ye nahi ki dono same object hain.
+
+let objectOne = {
+    name: "Sakir"
+};
+
+let objectTwo = {
+    name: "Sakir"
+};
+
+// Dono alag-alag objects hain.
+console.log(objectOne === objectTwo); // false
+
+// Ab same reference assign karte hain.
+let objectThree = objectOne;
+
+// Dono same object ko refer karte hain.
+console.log(objectOne === objectThree); // true
+
+
+// ============================================================
+// 15.5 ARRAY REFERENCE COMPARISON
+// ============================================================
+
+let arrayOne = [10, 20, 30];
+
+let arrayTwo = [10, 20, 30];
+
+// Dono alag arrays hain.
+console.log(arrayOne === arrayTwo); // false
+
+// Same array ka reference assign kar rahe hain.
+let arrayThree = arrayOne;
+
+// Ab dono same array ko refer karte hain.
+console.log(arrayOne === arrayThree); // true
+
+
+// ============================================================
+// 15.6 SHALLOW COPY USING SPREAD OPERATOR
+// ============================================================
+
+// Shallow Copy kya hoti hai?
+// Shallow copy ek naya outer object banati hai.
+// Lekin nested objects ke references shared reh sakte hain.
+
+let originalStudent = {
+
+    name: "Sakir",
+    age: 24
+};
+
+// Spread operator se naya object create kiya.
+let copiedStudent = { ...originalStudent };
+
+console.log(originalStudent);
+console.log(copiedStudent);
+
+// copiedStudent ki top-level property change ki.
+copiedStudent.name = "Wasid";
+
+console.log(originalStudent.name); // Sakir
+console.log(copiedStudent.name);   // Wasid
+
+// Dono alag outer objects hain.
+// Isliye top-level property change independent hai.
+
+
+// ============================================================
+// 15.7 SHALLOW COPY WITH NESTED OBJECT
+// ============================================================
+
+let original = {
+
+    name: "Sakir",
+
+    address: {
+        city: "Samastipur",
+        state: "Bihar"
+    }
+};
+
+// Shallow copy create ki.
+let copied = { ...original };
+
+// Top-level property change ki.
+copied.name = "Wasid";
+
+console.log(original.name); // Sakir
+console.log(copied.name);   // Wasid
+
+// Nested object ki property change ki.
+copied.address.city = "Patna";
+
+// Nested address object ka reference shared hai.
+console.log(original.address.city); // Patna
+console.log(copied.address.city);   // Patna
+
+// Important:
+// Spread operator sirf shallow copy banata hai.
+// Nested objects automatically independent copy nahi hote.
+
+
+// ============================================================
+// 15.8 SHALLOW COPY USING Object.assign()
+// ============================================================
+
+// Object.assign() bhi shallow copy bana sakta hai.
+
+let productOriginal = {
+    name: "Laptop",
+    price: 50000
+};
+
+let productCopy = Object.assign({}, productOriginal);
+
+// Top-level property change.
+productCopy.price = 60000;
+
+console.log(productOriginal.price); // 50000
+console.log(productCopy.price);     // 60000
+
+
+// ============================================================
+// 15.9 DEEP COPY USING structuredClone()
+// ============================================================
+
+// Deep Copy kya hoti hai?
+// Deep copy mein nested supported objects bhi independently clone hote hain.
+//
+// structuredClone() modern JavaScript environments mein available hai.
+
+let originalData = {
+
+    name: "Sakir",
+
+    address: {
+        city: "Samastipur"
+    }
+};
+
+// Deep copy create ki.
+let copiedData = structuredClone(originalData);
+
+// Nested property change ki.
+copiedData.address.city = "Patna";
+
+// Original nested object change nahi hua.
+console.log(originalData.address.city); // Samastipur
+
+console.log(copiedData.address.city); // Patna
+
+// Dono objects independent hain.
+
+
+// ============================================================
+// 15.10 REFERENCE WITH FUNCTION ARGUMENTS
+// ============================================================
+
+// Object ko function mein pass karne par function
+// usi object ko modify kar sakta hai.
+
+let user = {
+    name: "Sakir",
+    age: 24
+};
+
+function updateUser(person) {
+
+    // person same object ko refer karta hai.
+    person.name = "Wasid";
+    person.age = 26;
+}
+
+updateUser(user);
+
+console.log(user);
+// { name: "Wasid", age: 26 }
+
+
+// ============================================================
+// 15.11 PRIMITIVE WITH FUNCTION ARGUMENTS
+// ============================================================
+
+// Primitive value function mein pass karne par
+// function ko value milti hai.
+// Function ke andar reassignment se original variable change nahi hota.
+
+let marks = 80;
+
+function updateMarks(value) {
+
+    value = 100;
+
+    console.log("Inside function:", value); // 100
+}
+
+updateMarks(marks);
+
+console.log("Outside function:", marks); // 80
+
+
+// ============================================================
+// 15.12 OBJECT REFERENCE REASSIGNMENT
+// ============================================================
+
+// Object ko modify karna aur parameter ko reassign karna alag hai.
+
+let firstUser = {
+    name: "Sakir"
+};
+
+function changeUser(person) {
+
+    // Original object ki property modify ho rahi hai.
+    person.name = "Wasid";
+}
+
+changeUser(firstUser);
+
+console.log(firstUser.name); // Wasid
+
+
+// Ab parameter ko ek naye object se reassign karte hain.
+
+function replaceUser(person) {
+
+    // Sirf local parameter ko naye object se assign kar rahe hain.
+    person = {
+        name: "Adil"
+    };
+
+    console.log(person.name); // Adil
+}
+
+replaceUser(firstUser);
+
+// Original variable abhi bhi purane object ko refer karta hai.
+console.log(firstUser.name); // Wasid
+
+
+// ============================================================
+// 15.13 DESTRUCTURING DOES NOT CREATE A DEEP COPY
+// ============================================================
+
+let employee = {
+
+    name: "Sakir",
+
+    address: {
+        city: "Samastipur"
+    }
+};
+
+// Destructuring se address ka reference mila.
+let { address } = employee;
+
+// Nested property modify ki.
+address.city = "Patna";
+
+// Dono mein same nested object ka reference hai.
+console.log(employee.address.city); // Patna
+console.log(address.city); // Patna
+
+
+// ============================================================
+// 15.14 CLOSURE VS REFERENCE
+// ============================================================
+
+// Closure:
+// Inner function apne outer lexical scope ke variables ko remember karta hai.
+//
+// Reference:
+// Object/array ka reference kisi doosre variable ko assign ho sakta hai.
+//
+// Dono alag concepts hain.
+// Closure functions aur lexical environment se related hai.
+// Reference objects aur identity se related hai.
+
+
+// ============================================================
+// 15.15 IMPORTANT REVISION
+// ============================================================
+
+// CLOSURE:
+//
+// 1. Inner function outer scope ke variables access kar sakta hai.
+// 2. Outer function finish hone ke baad bhi closure kaam kar sakta hai.
+// 3. Closure se private variables bana sakte hain.
+// 4. Counter closure ka common example hai.
+// 5. Har outer function call apna independent lexical environment bana sakta hai.
+//
+// REFERENCE:
+//
+// 1. Primitive assignment value copy karta hai.
+// 2. Object assignment same object ka reference copy karta hai.
+// 3. Array assignment bhi same array ka reference copy karta hai.
+// 4. Spread operator shallow copy banata hai.
+// 5. Object.assign() shallow copy banata hai.
+// 6. structuredClone() supported values ka deep copy bana sakta hai.
+// 7. === objects ki values nahi, unki identity/reference compare karta hai.
