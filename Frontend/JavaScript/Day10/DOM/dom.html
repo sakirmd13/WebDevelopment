@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JavaScript DOM and Parsing</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        .card {
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #eeeeee;
+            border-radius: 8px;
+        }
+
+        .active {
+            background-color: lightgreen;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ================================================= -->
+        <!-- 1. HTML ELEMENTS -->
+        <!-- ================================================= -->
+
+        <h1 id="mainTitle">Hello Sakir</h1>
+
+        <p id="description">
+            Learning JavaScript DOM
+        </p>
+
+        <div class="card">
+            First Card
+        </div>
+
+        <div class="card">
+            Second Card
+        </div>
+
+        <div class="card">
+            Third Card
+        </div>
+
+        <button id="changeText">
+            Change Heading
+        </button>
+
+        <button id="changeColor">
+            Change Color
+        </button>
+
+        <button id="addCard">
+            Add Card
+        </button>
+
+        <button id="removeCard">
+            Remove Last Card
+        </button>
+
+        <hr>
+
+        <!-- ================================================= -->
+        <!-- 2. FORM -->
+        <!-- ================================================= -->
+
+        <h2>Student Form</h2>
+
+        <form id="studentForm">
+
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter your name"
+            >
+
+            <button type="submit">
+                Submit
+            </button>
+
+        </form>
+
+        <p id="result"></p>
+
+        <hr>
+
+        <!-- ================================================= -->
+        <!-- 3. DOM ELEMENT -->
+        <!-- ================================================= -->
+
+        <h2 id="parentTitle">Parent Element</h2>
+
+        <div id="parent">
+
+            <p class="child">Child One</p>
+
+            <p class="child">Child Two</p>
+
+            <p class="child">Child Three</p>
+
+        </div>
+
+    </div>
+<script src="./dom.js"></script>
+
+</body>
+
+</html>
