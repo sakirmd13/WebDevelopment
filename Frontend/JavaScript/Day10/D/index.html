@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM - Easy Learning</title>
+
+    <style>
+
+        /* Sabhi elements ka box size sahi rakhne ke liye */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        /* Ye class kisi element ko red background degi */
+        .random {
+            background-color: red;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Ye hamare saare product cards ka parent hai */
+        #product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        /* Ye ek product ka card design hai */
+        .singleProduct {
+            display: flex;
+            flex-direction: column;
+            width: 220px;
+            min-height: 260px;
+            background-color: yellow;
+            justify-content: space-between;
+            padding: 12px;
+            border: 1px solid black;
+        }
+
+        /* Card ke andar image ka size */
+        .singleProduct img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        /* Product ka naam aur price ek line mein dikhane ke liye */
+        .productDetail {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1 id="heading">DOM Practice</h1>
+
+    <p id="para">
+        Hello DOSTO
+        <b style="display: none;">Kaha se ho</b>
+    </p>
+
+    <button id="btn">Add to Cart</button>
+
+    <p id="randomP">
+        Main ek paragraph hoon. Mujhe JavaScript se style karenge.
+    </p>
+
+    <hr>
+
+    <h2>Products</h2>
+
+    <!-- JavaScript isi div ke andar products banakar dalega -->
+    <div id="product-list"></div>
+
+    <h4 id="remove-me">Remove me</h4>
+
+
+    <script>
+
+        // =====================================================
+        // 1. getElementById()
+        // =====================================================
+
+        // HTML mein har element ko uski ID se pehchan sakte hain.
+        // Jaise school mein har student ka alag roll number hota hai.
+        // Waise hi HTML element ki ID uski pehchan hoti hai.
+
+        // getElementById() ka kaam hai ID ke through element dhoondhna.
+
+        const heading = document.getElementById("heading");
+
+        console.log(heading);
+
+        // Output: h1 element console mein dikhega.
+
+
+        // =====================================================
+        // 2. querySelector()
+        // =====================================================
+
+        // querySelector() bhi HTML element dhoondhne ke kaam aata hai.
+        // Ismein hum CSS selector likhte hain.
+
+        // "h1"  = h1 tag ko dhoondho.
+        // ".h2" = h2 class wale element ko dhoondho.
+        // "#para" = para ID wale element ko dhoondho.
+
+        const headingByTag = document.querySelector("h1");
+        const paragraphById = document.querySelector("#para");
+        const buttonById = document.querySelector("#btn");
+
+        console.log(headingByTag);
+        console.log(paragraphById);
+        console.log(buttonById);
+
+        // Yaad rakho:
+        // querySelector() ko agar 5 matching elements milenge,
+        // tab bhi ye sirf pehla matching element dega.
+
+
+        // =====================================================
+        // 3. querySelectorAll()
+        // =====================================================
+
+        // querySelectorAll() sabhi matching elements ko dhoondhta hai.
+        // Jaise class mein jitne bhi students hain, sabki list mil jaye.
+
+        const allParagraphs = document.querySelectorAll("p");
+
+        console.log(allParagraphs);
+
+        // length se pata chalega ki kitne paragraph mile.
+        console.log(allParagraphs.length);
+
+        // Iska result NodeList hota hai.
+        // NodeList Array jaisi dikhti hai, lekin normal Array nahi hoti.
+
+        // Isliye pop() jaise Array method ko directly use nahi kar sakte.
+
+        // allParagraphs.pop(); // Isse error aayega.
+
+
+        // NodeList par forEach() chala sakte hain.
+        // forEach() list ke har element par ek-ek karke kaam karta hai.
+
+        allParagraphs.forEach((paragraph) => {
+            console.log(paragraph);
+        });
+
+
+        // Agar humein ise normal Array banana hai:
+        const paragraphArray = Array.from(allParagraphs);
+
+        console.log(paragraphArray);
+
+        // Ab hum Array ke methods use kar sakte hain.
+
+
+        // =====================================================
+        // 4. textContent
+        // =====================================================
+
+        // textContent ka kaam hai element ke andar ka text
+        // dekhna ya us text ko change karna.
+
+        const para = document.querySelector("#para");
+
+        // Example:
+        // para.textContent = "Hello Baccho";
+
+        // Isse paragraph ka purana text hat jayega
+        // aur naya text "Hello Baccho" aa jayega.
+
+
+        // Ek important example:
+
+        // para.textContent = "<h2>Hello Baccho</h2>";
+
+        // Dhyan do:
+        // Humne h2 tag likha hai, lekin textContent ise HTML nahi samjhega.
+        // Ye poori line ko normal text ki tarah dikhayega.
+
+        // Matlab page par <h2>Hello Baccho</h2> text dikhega.
+
+
+        // =====================================================
+        // 5. innerHTML
+        // =====================================================
+
+        // innerHTML ka kaam hai element ke andar HTML likhna ya padhna.
+
+        // para.innerHTML = "<h2>Hello Baccho</h2>";
+
+        // Is baar browser h2 ko HTML tag samjhega.
+        // Aur page par actual heading ban jayegi.
+
+        // Difference yaad rakho:
+        // textContent = sirf text samajhta hai.
+        // innerHTML = HTML tags ko bhi samajhta hai.
+
+        // Safety:
+        // Kisi unknown user ka data directly innerHTML mein mat dalo.
+        // Isse website mein security problem (XSS) ho sakti hai.
+        // Normal text dikhana ho to textContent use karo.
+
+
+        // =====================================================
+        // 6. innerText
+        // =====================================================
+
+        // innerText page par dikhne wale text ko batata hai.
+        // Jo text CSS ki wajah se hidden hai, wo generally ismein nahi aata.
+
+        console.log("textContent:", para.textContent);
+        console.log("innerHTML:", para.innerHTML);
+        console.log("innerText:", para.innerText);
+
+        // textContent = hidden text bhi mil sakta hai.
+        // innerHTML = HTML code milega.
+        // innerText = visible text milega.
+
+
+        // =====================================================
+        // 7. setAttribute()
+        // =====================================================
+
+        // Attribute HTML element ki extra information hoti hai.
+        // Jaise id, class, src, alt, title, disabled.
+
+        // setAttribute() se hum kisi element mein
+        // naya attribute add kar sakte hain ya purana change kar sakte hain.
+
+        // Example:
+        // para.setAttribute("title", "My Paragraph");
+
+        // Ab paragraph par mouse le jaoge to title dikh sakta hai.
+
+        // Style bhi attribute hai.
+        // Is tarah inline CSS add kar sakte hain:
+
+        // para.setAttribute("style", "background-color: yellow;");
+
+        // Dhyan rahe:
+        // Style attribute ko is tarah set karne par
+        // purani inline styles replace ho sakti hain.
+
+
+        // =====================================================
+        // 8. getAttribute()
+        // =====================================================
+
+        // getAttribute() se pata karte hain ki
+        // kisi element ke attribute mein kya value hai.
+
+        const btn = document.querySelector("#btn");
+
+        console.log(btn.getAttribute("id"));
+
+        // Output: btn
+
+        // Agar wo attribute element mein nahi hai,
+        // to null return hota hai.
+
+
+        // =====================================================
+        // 9. removeAttribute()
+        // =====================================================
+
+        // removeAttribute() ka kaam hai HTML element se
+        // kisi attribute ko hata dena.
+
+        // Button ko disable karna:
+        // btn.setAttribute("disabled", "");
+
+        // Button ko dobara enable karna:
+        // btn.removeAttribute("disabled");
+
+        // Yaad rakho:
+        // removeAttribute("disabled") = sirf attribute hatata hai.
+        // btn.remove() = poore button ko HTML page se hata deta hai.
+
+
+        // =====================================================
+        // 10. classList
+        // =====================================================
+
+        // classList ki help se hum JavaScript se
+        // HTML element ki CSS classes ko manage kar sakte hain.
+
+        const randomP = document.querySelector("#randomP");
+
+
+        // add() = element mein nayi class lagana.
+        // Isse paragraph ka background red ho jayega.
+
+        randomP.classList.add("random");
+
+
+        // remove() = element se class hata dena.
+        // randomP.classList.remove("random");
+
+
+        // toggle() = class ko on/off karna.
+        // Class lagi hai to hata dega.
+        // Class nahi lagi hai to laga dega.
+
+        // randomP.classList.toggle("random");
+
+
+        // contains() = check karna ki class lagi hui hai ya nahi.
+        // Result true ya false mein milega.
+
+        console.log(randomP.classList.contains("random"));
+
+
+        // Important:
+        // Class ka naam hamesha string mein likho.
+        // "random" sahi hai.
+        // random likhne par JavaScript variable samjhega.
+
+
+        // =====================================================
+        // 11. style
+        // =====================================================
+
+        // JavaScript se hum directly CSS bhi change kar sakte hain.
+
+        randomP.style.backgroundColor = "yellow";
+        randomP.style.color = "black";
+        randomP.style.padding = "10px";
+
+        // CSS mein hum background-color likhte hain.
+        // JavaScript mein ise backgroundColor likhna hota hai.
+        // Is tarah likhne ko camelCase kehte hain.
+
+
+        // =====================================================
+        // 12. dataset
+        // =====================================================
+
+        // Kabhi-kabhi humein HTML element ke saath
+        // apni extra information rakhni hoti hai.
+        // Uske liye data-* attributes use hote hain.
+
+        randomP.dataset.userName = "Sakir";
+
+        // Isse HTML mein data-user-name="Sakir" banega.
+
+        // Ab hum is information ko read kar sakte hain.
+
+        console.log(randomP.dataset.userName);
+
+        // Output: Sakir
+
+        // Yaad rakho:
+        // dataset se milne wali values string hoti hain.
+
+
+        // =====================================================
+        // 13. createElement()
+        // =====================================================
+
+        // createElement() ka kaam hai JavaScript se
+        // naya HTML element banana.
+
+        // Jaise hum HTML mein <div> likhte hain,
+        // waise hi JavaScript se div bana sakte hain.
+
+        const newDiv = document.createElement("div");
+
+        // Abhi humne ek khaali div banaya hai.
+
+        // Us div ke andar text daal rahe hain.
+        newDiv.textContent = "Hello Bhai";
+
+        console.log(newDiv);
+
+        // Important:
+        // Abhi ye div sirf JavaScript mein bana hai.
+        // Page par dikhane ke liye ise HTML ke andar add karna hoga.
+
+
+        // =====================================================
+        // 14. appendChild(), append(), prepend()
+        // =====================================================
+
+        // Ye teeno methods HTML element ko
+        // kisi doosre element ke andar add karne ke kaam aate hain.
+
+        const body = document.querySelector("body");
+
+
+        // appendChild():
+        // Element ko parent ke sabse last mein add karta hai.
+        // Ismein ek Node add kar sakte hain.
+
+        // body.appendChild(newDiv);
+
+
+        // append():
+        // Isse ek saath multiple elements ya text add kar sakte hain.
+
+        // body.append(newDiv, "Hello Again");
+
+
+        // prepend():
+        // Element ko parent ke sabse shuru mein add karta hai.
+
+        // body.prepend(newDiv);
+
+
+        // Example samjho:
+        // append() = line ke end mein lagana.
+        // prepend() = line ke start mein lagana.
+
+        // Ek hi element ko dobara add karoge,
+        // to wo purani jagah se hatkar nayi jagah chala jayega.
+        // Naya duplicate element nahi banega.
+
+
+        // =====================================================
+        // 15. Product data
+        // =====================================================
+
+        // Maan lo hamari ek online shopping website hai.
+        // Humein 4 products dikhane hain.
+
+        // Real website mein ye information backend/API se aa sakti hai.
+        // Abhi practice ke liye humne khud data banaya hai.
+
+        const products = [
+            {
+                name: "Apple",
+                price: 44,
+                product_url: "https://placehold.co/300x180?text=Apple"
+            },
+            {
+                name: "Banana",
+                price: 34,
+                product_url: "https://placehold.co/300x180?text=Banana"
+            },
+            {
+                name: "Papaya",
+                price: 56,
+                product_url: "https://placehold.co/300x180?text=Papaya"
+            },
+            {
+                name: "Guava",
+                price: 99,
+                product_url: "https://placehold.co/300x180?text=Guava"
+            }
+        ];
+
+        // Har product ek object hai.
+        // Har object mein product ka naam, price aur image URL hai.
+
+
+        // =====================================================
+        // 16. Multiple product cards banana
+        // =====================================================
+
+        // Sabse pehle HTML mein product-list naam ka div select karenge.
+        // Saare product cards isi div ke andar aayenge.
+
+        const productList = document.querySelector("#product-list");
+
+
+        // forEach() products ki list mein ek-ek product par chalega.
+        // Agar 4 products hain to ye 4 baar chalega.
+
+        products.forEach((product) => {
+
+            // STEP 1:
+            // Ek naya div bana rahe hain.
+            // Ye hamare ek product ka card hoga.
+
+            const card = document.createElement("div");
+
+
+            // STEP 2:
+            // Card ko CSS class de rahe hain.
+            // Isse card par hamari CSS design apply hogi.
+
+            card.classList.add("singleProduct");
+
+
+            // STEP 3:
+            // Image rakhne ke liye ek div bana rahe hain.
+
+            const upperDiv = document.createElement("div");
+
+
+            // STEP 4:
+            // Image dikhane ke liye img element bana rahe hain.
+
+            const img = document.createElement("img");
+
+
+            // STEP 5:
+            // Product object se image ka URL lekar
+            // img ke src attribute mein set kar rahe hain.
+
+            img.setAttribute("src", product.product_url);
+
+            // Image load na ho to alt mein product ka naam rahega.
+            img.setAttribute("alt", product.name);
+
+
+            // STEP 6:
+            // Product ka naam aur price rakhne ke liye div bana rahe hain.
+
+            const lowerDiv = document.createElement("div");
+
+            // Is div ko CSS class de rahe hain.
+            lowerDiv.classList.add("productDetail");
+
+
+            // STEP 7:
+            // Product ka naam dikhane ke liye paragraph bana rahe hain.
+
+            const namePara = document.createElement("p");
+
+            // Product object se naam lekar paragraph mein daal rahe hain.
+
+            namePara.textContent = product.name;
+
+
+            // STEP 8:
+            // Product ki price dikhane ke liye ek paragraph bana rahe hain.
+
+            const pricePara = document.createElement("p");
+
+            // Product object se price lekar paragraph mein daal rahe hain.
+
+            pricePara.textContent = `₹${product.price}`;
+
+
+            // STEP 9:
+            // Image ko upperDiv ke andar daal rahe hain.
+
+            upperDiv.append(img);
+
+
+            // STEP 10:
+            // Product ka naam aur price lowerDiv ke andar daal rahe hain.
+
+            lowerDiv.append(namePara, pricePara);
+
+
+            // STEP 11:
+            // Image wala div aur details wala div
+            // dono ko card ke andar daal rahe hain.
+
+            card.append(upperDiv, lowerDiv);
+
+
+            // STEP 12:
+            // Ab poore card ko productList ke andar daal rahe hain.
+            // Isse card browser ke page par dikhne lagega.
+
+            productList.append(card);
+
+        });
+
+        // Result:
+        // Hamare paas 4 products hain.
+        // forEach() 4 baar chalega.
+        // Isliye 4 product cards banenge.
+
+
+        // =====================================================
+        // 17. remove()
+        // =====================================================
+
+        // remove() ka kaam hai kisi HTML element ko
+        // page se hata dena.
+
+        const h4 = document.querySelector("#remove-me");
+
+        // h4.remove();
+
+        // Upar wali line chalaoge to h4 page se hat jayega.
+
+
+        // removeChild():
+        // Ismein pehle parent ko select karna hota hai.
+        // Phir uske andar ke child ko remove karte hain.
+
+        // productList.removeChild(h4);
+
+        // Dhyan rahe:
+        // removeChild() mein wahi element dena hai
+        // jo us parent ke andar present ho.
+
+
+        // =====================================================
+        // 18. cloneNode()
+        // =====================================================
+
+        // clone ka matlab hota hai copy banana.
+
+        // cloneNode() se kisi HTML element ki copy bana sakte hain.
+
+        // const clonedList = productList.cloneNode(true);
+
+        // true ka matlab:
+        // Parent ke saath uske andar ke saare child elements bhi copy karo.
+
+        // false ka matlab:
+        // Sirf parent element copy karo, andar ke elements nahi.
+
+        // Copy ko page par dikhane ke liye append karna hoga.
+
+        // document.body.append(clonedList);
+
+        // Important:
+        // cloneNode() HTML structure copy karta hai.
+        // addEventListener() se lagaye gaye event listeners copy nahi hote.
+
+
+        // =====================================================
+        // 19. children
+        // =====================================================
+
+        // children se kisi parent ke andar ke saare
+        // HTML elements ki list milti hai.
+
+        const items = productList.children;
+
+        console.log(items);
+
+        // Kitne child elements hain?
+        console.log(items.length);
+
+        // Pehla product card:
+        console.log(items[0]);
+
+        // Doosra product card:
+        console.log(items[1]);
+
+
+        // Important:
+        // children ek HTMLCollection return karta hai.
+        // Ye normal Array nahi hai.
+        // Lekin hum index se elements nikal sakte hain.
+
+        // items[0] = pehla child
+        // items[1] = doosra child
+
+
+        // =====================================================
+        // 20. insertBefore()
+        // =====================================================
+
+        // insertBefore() ka kaam hai ek element ko
+        // kisi doosre element ke pehle rakhna.
+
+        // Iska syntax:
+        // parent.insertBefore(nayaElement, kisElementSePehle);
+
+        // Ab h4 ko second product card se pehle rakh rahe hain.
+
+        productList.insertBefore(h4, items[1]);
+
+        // Result:
+        // h4 ab second product card se pehle aa jayega.
+
+
+        // =====================================================
+        // 21. before() aur after()
+        // =====================================================
+
+        // before() = selected element ke just pehle lagana.
+        // after()  = selected element ke just baad lagana.
+
+        // Example:
+
+        // items[2].before(h4);
+
+        // Isse h4 third product card ke pehle chala jayega.
+
+
+        // items[2].after(h4);
+
+        // Isse h4 third product card ke baad chala jayega.
+
+
+        // Important:
+        // h4 ek hi element hai.
+        // Jab bhi hum ise kisi doosri jagah lagayenge,
+        // ye purani jagah se hatkar nayi jagah chala jayega.
+        // Ek hi element ki baar-baar copy nahi banti.
+
+
+        // =====================================================
+        // 22. DOM Traversal
+        // =====================================================
+
+        // Traversal ka matlab hota hai HTML elements ke beech
+        // idhar-udhar jaana aur unke relation ko samajhna.
+
+        // Jaise ek family mein:
+        // Parent = mata-pita
+        // Child = beta/beti
+        // Sibling = bhai/behen
+
+        // HTML mein bhi parent, child aur sibling hote hain.
+
+
+        // Parent element kaun hai?
+        console.log(productList.parentElement);
+
+
+        // Iske andar ke saare HTML elements:
+        console.log(productList.children);
+
+
+        // Pehla child element:
+        console.log(productList.firstElementChild);
+
+
+        // Aakhri child element:
+        console.log(productList.lastElementChild);
+
+
+        // Saare child nodes:
+        console.log(productList.childNodes);
+
+
+        // Difference:
+        // children = sirf HTML elements dikhata hai.
+        // childNodes = HTML elements ke saath text aur comments bhi dikhata hai.
+
+
+    </script>
+
+</body>
+
+</html>

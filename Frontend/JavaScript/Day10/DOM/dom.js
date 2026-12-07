@@ -21,7 +21,10 @@
 // 2. DOCUMENT OBJECT
 // ====================================================
 
-console.log(document);
+console.log(document); //Document html ke parent hota hai our ye pura html code hota hai document ek object hota hai jiske under sara properties hota hai 
+
+
+console.log(window);//window document ke parent hota hai our ye pura document code hota hai window ek object hota hai jiske under sara properties hota hai 
 
 // document current HTML document ko represent karta hai.
 
