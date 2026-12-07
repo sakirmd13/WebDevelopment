@@ -54,6 +54,13 @@ let stringDate = new Date("2024-01-01T10:30:00Z");
 
 console.log(stringDate);
 
+// Date string ke liye ISO format use karna sabse bharosemand aadat hai.
+// ISO date-only string, jaise "2024-01-01", UTC ke roop mein parse hoti hai.
+// ISO date-time mein Z ho to waqt UTC hota hai; +05:30 jaisa offset bhi likh sakte ho.
+// Date-time string mein Z/offset na ho to waqt aam taur par device ke local timezone ka hota hai.
+// Isi wajah se ek hi Date ko alag timezone mein print karne par ghadi ya calendar date badal sakti hai.
+// Non-standard date strings har browser mein ek jaise parse hon, iski guarantee nahi.
+
 
 // D. Individual values se date create karna.
 // Format: year, monthIndex, day, hours, minutes, seconds, milliseconds.
@@ -144,6 +151,11 @@ console.log(currentDate.getTime());
 
 // Local getter methods local timezone ke according values dete hain.
 // UTC getter methods UTC timezone ke according values dete hain.
+
+// Practical farq: 2024-01-01T00:00:00Z ek fixed UTC waqt hai.
+// Asia/Kolkata mein local getters 05:30 dikhayenge, UTC getters 00:00.
+// Local getter device ki setting follow karta hai; UTC getter timezone shift nahi karta.
+// Date compare karte waqt zaroorat ho to getTime() ke timestamp compare karo.
 
 // getUTCFullYear()
 
@@ -381,6 +393,11 @@ console.log(new Date(parsedTimestamp));
 
 console.log(Date.parse("invalid-date"));
 
+// Galat aadat: "01/02/2024" jaisa ambiguous format bhejna;
+// alag jagah par din aur mahina alag samjha ja sakta hai.
+// Sahi: "2024-02-01T00:00:00Z" jaisa ISO format aur saaf timezone use karo.
+// Date.parse() ka nateeja timestamp hai; invalid string ke liye NaN check karo.
+
 
 // ======================================================
 // 12. DATE COMPARISON
@@ -506,6 +523,9 @@ console.log(isLeapYear(2025)); // false
 console.log(isLeapYear(2000)); // true
 console.log(isLeapYear(1900)); // false
 
+// 4 se divisible hona akela kaafi nahi: century year 400 se bhi divisible hona chahiye.
+// Isliye 2000 leap year hai, lekin 1900 nahi.
+
 
 // ======================================================
 // 18. INVALID DATE CHECK
@@ -549,6 +569,12 @@ function calculateAge(birthDate) {
   return age;
 
 }
+
+// February 29 ko janme vyakti ke liye aam saalon mein birthday kab maana jaye,
+// ye rule alag ho sakta hai: kuch jagah Feb 28 aur kuch jagah Mar 1.
+// Is function ka month/day comparison non-leap year mein Mar 1 se pehle birthday ko baaki maanta hai;
+// isliye age Mar 1 ko badhegi. Agar tumhare app ko Feb 28 ka niyam chahiye,
+// to us policy ke liye alag edge-case logic banana hoga.
 
 let birthDate = new Date(2002, 5, 15);
 

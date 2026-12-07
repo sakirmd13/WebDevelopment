@@ -56,6 +56,26 @@ console.log("map result:", discountPriceMap);
 // originalPrice ab bhi same hai.
 console.log("Original array is unchanged:", originalPrice);
 
+// Aam galti: block body { } likhkar return bhool jaana.
+// Galat udaharan (sirf comment hai, chalne wala code nahi):
+// const wrongPrices = originalPrice.map((value) => {
+//   value * 0.9;
+// });
+// Nateeja: block body se value apne aap return nahi hoti.
+// Callback har item ke liye undefined deta hai, isliye result mein
+// [undefined, undefined, undefined] aata hai.
+//
+// Sahi udaharan (sirf comment hai):
+// const rightPrices = originalPrice.map((value) => {
+//   return value * 0.9;
+// });
+// Ek expression ho to braces hata kar implicit return bhi milta hai:
+// const shortPrices = originalPrice.map((value) => value * 0.9);
+
+// map() transformed values wala naya array return karta hai.
+// forEach() callback chalata hai, lekin uska apna return value undefined hota hai;
+// side effect, jaise pehle se bane array mein push karna, uska aam use hai.
+
 
 // ======================================================
 // 4. ARRAY OF OBJECTS

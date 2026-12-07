@@ -55,16 +55,22 @@
 
     <div class="container">
 
+        <!-- Container sabhi practice elements ka parent hai; iske andar ke elements iske children hain. -->
+
         <!-- ================================================= -->
         <!-- 1. HTML ELEMENTS -->
         <!-- ================================================= -->
 
+        <!-- mainTitle ID ko dom.js getElementById() se dhoondhkar heading ka text badalta hai. -->
+
         <h1 id="mainTitle">Hello Sakir</h1>
 
+        <!-- description ID se paragraph milta hai; dom.js iske text aur HTML badalne ke examples dikhata hai. -->
         <p id="description">
             Learning JavaScript DOM
         </p>
 
+        <!-- card class wale ye teen div alag cards hain; JavaScript class selector se inhe dhoondh sakta hai. -->
         <div class="card">
             First Card
         </div>
@@ -77,6 +83,7 @@
             Third Card
         </div>
 
+        <!-- In buttons ke IDs dom.js ke click listeners se milte hain: text/color badalna, card jodna ya aakhri card hatana. -->
         <button id="changeText">
             Change Heading
         </button>
@@ -99,10 +106,13 @@
         <!-- 2. FORM -->
         <!-- ================================================= -->
 
+        <!-- Form input jama karke submit karta hai; dom.js submit event sambhalta aur browser ka default reload rokta hai. -->
+
         <h2>Student Form</h2>
 
         <form id="studentForm">
 
+            <!-- studentName ID se JavaScript input ki value padhta hai; placeholder sirf user ko dikhne wala sanket hai. -->
             <input
                 type="text"
                 id="studentName"
@@ -115,6 +125,7 @@
 
         </form>
 
+        <!-- result ID wala paragraph JavaScript ka nateeja ya validation sandesh dikhane ke liye khaali hai. -->
         <p id="result"></p>
 
         <hr>
@@ -122,6 +133,8 @@
         <!-- ================================================= -->
         <!-- 3. DOM ELEMENT -->
         <!-- ================================================= -->
+
+        <!-- parent div parent element hai; andar ke child class wale p elements uske children hain. -->
 
         <h2 id="parentTitle">Parent Element</h2>
 
@@ -136,6 +149,8 @@
         </div>
 
     </div>
+<!-- Ye script file upar ke HTML se judi hai; body ke aakhir par hone se elements pehle parse ho jaate hain. -->
+<!-- JavaScript selectors mein likhe IDs aur classes yahan ke naam se bilkul milne chahiye. -->
 <script src="./dom.js"></script>
 
 </body>

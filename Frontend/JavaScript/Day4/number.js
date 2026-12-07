@@ -123,6 +123,12 @@ let message2 = "Hello World World";
 console.log(message2.replace("World", "JS"));
 // Hello JS World
 
+// replace() string ko badal kar nayi string deta hai; message2 khud nahi badalta.
+// String se dhoondhne par pehli exact, case-sensitive match hi badalti hai.
+// Doosri "World" bhi badalni ho to replaceAll() chahiye.
+// Galat umeed: replace("world", "JS") se "World" badal jayega.
+// Sahi: matching letters ka case bilkul milao, ya case-insensitive RegExp samjho.
+
 
 // ======================================================
 // 10. replaceAll()
@@ -139,6 +145,10 @@ console.log(message3.replaceAll("World", "JavaScript"));
 
 console.log(message3.replaceAll("world", "JS"));
 // Original string return hogi kyunki exact match nahi mila.
+
+// replaceAll() sabhi exact matches badalta hai, lekin ye bhi nayi string deta hai.
+// message3 ko khud update karna ho to result ko wapas assign karo
+// (sirf let variable ke liye); const ko reassign nahi kar sakte.
 
 
 // ======================================================
@@ -169,6 +179,11 @@ console.log(userName.trimStart()); // "Sakir   "
 
 console.log(userName.trimEnd()); // "   Sakir"
 
+// trim() shuru aur aakhir ka whitespace hatata hai, beech ke spaces nahi.
+// Ye userName ko mutate nahi karta; nateeja use karna ho to variable mein rakho.
+// Galat umeed: userName.trim() chalaane ke baad userName khud "Sakir" ban jayega.
+// Sahi soch: const cleanName = userName.trim(); // udaharan sirf comment hai.
+
 
 // ======================================================
 // 14. slice()
@@ -190,6 +205,12 @@ console.log(word.slice(4, 10)); // Script
 // Negative index bhi use kar sakte hain.
 
 console.log(word.slice(-6)); // Script
+
+// slice() mein end index include nahi hota; slice(0, 4) index 0 se 3 tak deta hai.
+// Negative index string ke aakhir se gina jaata hai; -1 aakhri character hai.
+// Hadd se baahar index ko string ki boundary tak maana jaata hai;
+// start index end se aage ho to nayi khaali string milti hai.
+// slice() nayi string deta hai; word apni purani value par rehta hai.
 
 
 // ======================================================

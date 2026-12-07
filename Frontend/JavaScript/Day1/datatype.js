@@ -42,6 +42,24 @@ console.log(Boolean(0));       // false
 console.log(Boolean("Sakir")); // true
 console.log(Boolean(""));      // false
 
+// Boolean conversion ka aam rule:
+// false, 0, -0, 0n, "", null, undefined aur NaN falsy hote hain.
+// Inke alawa aam JavaScript values truthy hoti hain.
+// Dhyan rahe: "0", "false", khaali array [] aur khaali object {} bhi truthy hain.
+// String mein ek space ho, jaise " ", to woh khaali string nahi aur truthy hai.
+//
+// Galat soch:
+// if (userInput) { // "0" input ko bhi true samjhega.
+//   // Aage ka kaam
+// }
+//
+// Sahi tareeka:
+// Agar text mein number chahiye, pehle Number(userInput) karo,
+// phir Number.isNaN() ya apni zaroori condition se validate karo.
+// Khaali input ko alag check karo, kyunki Number("") bhi 0 deta hai;
+// aur yaad rakho ki "0" ek valid number ho sakta hai.
+// Boolean conversion sirf true/false banata hai; ye text ko number nahi banata.
+
 
 // ======================================================
 // 15. IMPLICIT TYPE CONVERSION (TYPE COERCION)
@@ -267,6 +285,17 @@ console.log(shallowCopied.name);  // Aman
 shallowCopied.address.city = "Patna";
 
 console.log(original.address.city); // Patna
+
+// Kadam-dar-kadam samjho:
+// 1. { ...original } ne naya outer object banaya, isliye name alag hai.
+// 2. address ke andar ek aur object hai; shallow copy ne uski nayi copy nahi banayi.
+// 3. Dono outer objects ke address ek hi nested object ko point karte hain.
+// 4. shallowCopied.address.city badalne par original.address.city bhi "Patna" dikhta hai.
+//
+// Galat umeed:
+// shallowCopied.address.city badalne se original par koi asar nahi hoga.
+// Sahi samajh: spread sirf pehli layer copy karta hai; nested data ke liye
+// supported data par structuredClone() jaise deep-copy tareeke chahiye.
 
 
 // ======================================================

@@ -21,10 +21,10 @@
 // 2. DOCUMENT OBJECT
 // ====================================================
 
-console.log(document); //Document html ke parent hota hai our ye pura html code hota hai document ek object hota hai jiske under sara properties hota hai 
+console.log(document); // document current HTML page ko represent karne wala object hai; iske through page ka DOM access hota hai.
 
 
-console.log(window);//window document ke parent hota hai our ye pura document code hota hai window ek object hota hai jiske under sara properties hota hai 
+console.log(window); // Browser mein window global object hai; document, window.document property ke roop mein milta hai.
 
 // document current HTML document ko represent karta hai.
 

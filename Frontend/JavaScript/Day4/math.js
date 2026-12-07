@@ -168,8 +168,8 @@ console.log(Math.floor(4.7));  // 4
 console.log(Math.floor(4.2));  // 4
 console.log(Math.floor(-4.2)); // -5
 
-// Important:
-// Negative numbers mein floor zero se door bhi ja sakta hai.
+// floor() hamesha neeche ke integer ki taraf jaata hai, zero ki taraf zaroori nahi.
+// Isliye -4.2 ka floor -5 hai; decimal hissa sirf kaatna floor ka matlab nahi.
 
 
 // ======================================================
@@ -181,6 +181,9 @@ console.log(Math.floor(-4.2)); // -5
 console.log(Math.ceil(4.2));  // 5
 console.log(Math.ceil(4.7));  // 5
 console.log(Math.ceil(-4.2)); // -4
+
+// ceil() hamesha upar ke integer ki taraf jaata hai.
+// Negative number -4.2 ke liye upar wala integer -4 hai.
 
 
 // ======================================================
@@ -197,6 +200,15 @@ console.log(Math.round(4.8));  // 5
 
 console.log(Math.round(-4.5)); // -4
 console.log(Math.round(-4.8)); // -5
+
+// Ek hi number par farq dekho:
+// 4.2 par floor=4, ceil=5, round=4.
+// -4.2 par floor=-5, ceil=-4, round=-4.
+// Math.round() mein .5 par barabari ho to nateeja positive direction ki taraf jaata hai,
+// isliye Math.round(-4.5) ka nateeja -4 hota hai, -5 nahi.
+// Aam galti: Math.floor(-4.2) ko decimal hissa kaatne ka tareeka samajhna.
+// Sirf decimal hissa kaatna ho to Math.trunc(-4.2) -4 deta hai;
+// trunc() aur floor() alag kaam karte hain.
 
 
 // ======================================================

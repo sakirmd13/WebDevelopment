@@ -1,6 +1,9 @@
 
 "use strict";
 
+// Is file mein Array Destructuring ka example nahi hai.
+// Yahan Object Destructuring, Object Rest/Spread aur array methods par focus hai.
+
 // ======================================================
 // 1. OBJECT REST: ...rest
 // ======================================================
@@ -41,6 +44,14 @@ console.log("Roll:", Roll);
 // Dhyan do:
 // rollNo: Roll ka matlab rollNo property ko Roll variable mein assign karna hai.
 // Is syntax se rollNo naam ka naya variable create nahi hota.
+//
+// Aam uljhan: rollNo: Roll ko do variables banana samajhna.
+// Asal mein rollNo object ki key hai aur Roll naya variable hai.
+// Property key aur variable ka naam alag rakhna ho to colon ka yehi kaam hai.
+// Sahi matching-key example: const { rollNo } = student;
+// Sahi alias example: const { rollNo: studentRoll } = student;
+// Dono udaharan sirf comment hain; inhe chalane ke liye code mein paste na karo,
+// kyunki is file mein rollNo pehle se declare ho chuka hai.
 
 // ======================================================
 // 3. PROPERTY RENAME + REST
@@ -75,6 +86,13 @@ console.log("All other properties:", all);
 // ya uski value undefined ho.
 // Agar value null ho, to default value use nahi hoti.
 
+// Aam galti:
+// const { fee = 300 } = { fee: null };
+// Nateeja: fee null hi rahegi; default sirf missing ya undefined par lagta hai.
+// Galat umeed: null ko bhi 300 se badal diya jayega.
+// Sahi soch: null ko invalid maana hai to alag se null check karo;
+// destructuring default ko null-check mat samjho.
+
 let studentWithFee = {
   name: "Sakir",
   fee: null,
@@ -108,6 +126,13 @@ console.log("Combined object:", obj3);
 // Same key dono objects mein ho, to baad mein aane wale object
 // ki value pehle wali value ko overwrite kar deti hai.
 // Duplicate key ki do values ek saath store nahi hoti.
+// Object rest (...baaki) pattern mein aakhri jagah aata hai.
+// Galat syntax: const { ...remaining, name } = student;
+// Nateeja: SyntaxError, kyunki rest ke baad aur property nahi likh sakte.
+// Sahi: const { name, ...remaining } = student;
+// Yahan name alag variable mein nikla aur baaki keys remaining object mein gayin.
+// Spread { ...obj } properties ko nayi jagah failata hai;
+// rest { key, ...rest } pehle nikali key ko chhodkar baaki jama karta hai.
 
 let obj5 = {
   name: "Sakir",

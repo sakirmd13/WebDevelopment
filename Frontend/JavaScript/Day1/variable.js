@@ -229,6 +229,26 @@ console.log(courseName);
 // - Reassignment not allowed
 // - Declaration ke waqt initialization required
 
+// Declaration aur initialization ka const rule:
+// let ko pehle declare karke baad mein value de sakte hain.
+// const ko declare karte waqt hi pehli value deni hoti hai.
+//
+// Galat:
+// const schoolName;
+// Nateeja: SyntaxError, kyunki const ki initial value nahi di gayi.
+//
+// Sahi:
+// const schoolName = "Indixpert";
+// Yahan declaration aur initialization ek hi statement mein hue.
+//
+// Reassignment ki galti:
+// const score = 10;
+// score = 20;
+// Nateeja: TypeError, kyunki const binding ko nayi value se nahi jod sakte.
+// Sahi: Nayi value chahiye aur dobara assign karna hai to let use karo.
+// const array/object ke andar ki property badal sakte ho, par const ko
+// kisi doosre array/object se reassign nahi kar sakte; neeche ka example dekho.
+
 
 // ======================================================
 // 19. DYNAMIC TYPING
@@ -259,6 +279,8 @@ console.log(dynamicValue, typeof dynamicValue);
 // ES modules aur class bodies automatically strict mode mein hote hain.
 
 // Is example ko separate JavaScript file mein test karna.
+// Zaroori: "use strict" script ke sabse shuru mein hona chahiye.
+// Is file mein ye pehle ke code ke baad aaya hai, isliye yahan directive ke roop mein lagu nahi hota.
 
 "use strict";
 

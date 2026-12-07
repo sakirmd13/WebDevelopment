@@ -61,6 +61,9 @@ let num3 = 46;
 console.log(num3++); // 46
 console.log(num3);   // 47
 
+// Kadam-dar-kadam: postfix num3++ pehle purani value 46 deta hai,
+// phir num3 ko 47 karta hai. Isliye pehli line 46 aur agli line 47 dikhati hai.
+
 
 // PREFIX INCREMENT
 // Pehle increment hota hai, phir updated value return hoti hai.
@@ -69,6 +72,11 @@ let num4 = 44;
 
 console.log(++num4); // 45
 console.log(num4);   // 45
+
+// Kadam-dar-kadam: prefix ++num4 pehle 44 ko 45 karta hai,
+// phir 45 deta hai. Isliye dono console lines 45 dikhati hain.
+// Ek hi expression mein kai ++/-- rakhne se badlav ka order ulajh sakta hai;
+// beginner ke liye har badlav ko alag statement mein rakhna zyada saaf hai.
 
 
 // POSTFIX DECREMENT
@@ -155,6 +163,18 @@ console.log("5" == 5); // true
 // Value aur data type dono same hone chahiye.
 
 console.log("5" === 5); // false
+
+// Aam galti: = value assign karta hai, == type conversion ke baad compare kar sakta hai,
+// aur === value ke saath type bhi compare karta hai.
+// Galat comparison:
+// if (score = 10) { // Compare nahi; score ko 10 assign karega, phir condition truthy hogi.
+//   // Ye block chalega.
+// }
+// Behtar:
+// if (score === 10) { // Yahan value aur type dono compare hote hain.
+//   // Sirf score number 10 ho to ye block chalega.
+// }
+// "5" == 5 true hai, par "5" === 5 false; aam taur par === chunna aasaan hai.
 
 // Strict inequality (!==)
 
@@ -395,6 +415,13 @@ console.log((2 + 3) * 4); // 20
 
 // Multiplication ki precedence addition se higher hai.
 // Parentheses () se execution order change kar sakte hain.
+
+// Pehli line ka dry run: 2 + 3 * 4
+// 1. * ki precedence + se zyada hai, isliye pehle 3 * 4 = 12.
+// 2. Phir 2 + 12 = 14.
+// Doosri line: parentheses pehle, (2 + 3) = 5; phir 5 * 4 = 20.
+// Aam galti: expression ko sirf baayein se daayein solve karna.
+// Sahi tareeka: precedence yaad rakho, aur doubt ho to parentheses lagao.
 
 
 // ======================================================
