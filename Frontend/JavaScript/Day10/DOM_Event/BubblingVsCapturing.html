@@ -1,10 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bublling Vs Capturing</title>
+    <title>Bubbling Vs Capturing</title>
+
     <style>
         #outer {
             background-color: aqua;
@@ -27,40 +29,528 @@
 </head>
 
 <body>
-    <h1>Bublling Vs Capturing</h1>
+
+    <h1>Bubbling Vs Capturing</h1>
+
+    <!--
+        Yahan humne 3 HTML elements ko ek doosre ke andar rakha hai.
+
+        outer sabse bada parent element hai.
+        inner, outer ke andar hai.
+        btn, inner ke andar hai.
+
+        Is relationship ko Parent-Child relationship kehte hain.
+
+        Is nesting ki wajah se jab button par click hota hai,
+        to event outer aur inner elements tak bhi pahunch sakta hai.
+    -->
+
     <div id="outer">
-        outer
+        Outer
+
         <div id="inner">
-            inner
-            <button id="btn">click me </button>
+            Inner
+
+            <button id="btn">Click Me</button>
+
         </div>
     </div>
 
     <script>
-        let outer = document.querySelector("#outer")
-        let inner = document.querySelector("#inner")
-        let btn = document.querySelector("#btn")
-        // kaise kaam karta hai eventListener Bublling Vs Capturing me  digram bnana ke step b y step samjhana 
+
+        // ============================================================
+        // 1. HTML Elements Ko Select Karna
+        // ============================================================
+
+        // querySelector() ka use HTML element ko select karne ke liye hota hai.
+
+        // #outer ka matlab hai id="outer" wala element.
+        let outer = document.querySelector("#outer");
+
+        // #inner ka matlab hai id="inner" wala element.
+        let inner = document.querySelector("#inner");
+
+        // #btn ka matlab hai id="btn" wala button.
+        let btn = document.querySelector("#btn");
+
+
+        // ============================================================
+        // 2. Event Propagation Kya Hota Hai?
+        // ============================================================
+
+        // Jab hum kisi HTML element par click karte hain,
+        // to browser us event ko related parent elements ke through
+        // ek fixed process mein handle karta hai.
+
+        // Is process ko Event Propagation kehte hain.
+
+        // Event Propagation ke 3 phases hote hain:
+
+        // 1. Capturing Phase
+        // 2. Target Phase
+        // 3. Bubbling Phase
+
+        // In teeno phases ko samajhne ke liye
+        // hum outer, inner aur button ka example use karenge.
+
+
+        // ============================================================
+        // 3. Event Bubbling
+        // ============================================================
+
+        // Bubbling ka matlab hai event ka child element se parent
+        // elements ki taraf jaana.
+
+        // Simple example:
+        // Tumne button par click kiya.
+        // Event pehle button par handle hoga.
+        // Uske baad inner par jayega.
+        // Phir outer par jayega.
+
+        // Direction:
+        // Button -> Inner -> Outer
+
+        // Diagram:
+        //
+        // OUTER
+        //   |
+        //   INNER
+        //     |
+        //     BUTTON
+        //
+        // Bubbling ka flow:
+        //
+        // BUTTON
+        //    |
+        //    v
+        // INNER
+        //    |
+        //    v
+        // OUTER
+
+
         // outer.addEventListener("click", (e) => {
-        //     console.log("Outer")
-        // })
+        //     console.log("Outer");
+        // });
+
         // inner.addEventListener("click", (e) => {
-        //     console.log("Inner")
-        // })
+        //     console.log("Inner");
+        // });
+
         // btn.addEventListener("click", (e) => {
-        //     console.log("Btn")
-        // })
-        outer.addEventListener("click", (e) => {
-            console.log("Outer")
-        },{capture:true})
-        inner.addEventListener("click", (e) => {
-            console.log("Inner")
-        })
-        btn.addEventListener("click", (e) => {
-            console.log("Btn")
-        })
+        //     console.log("Button");
+        // });
+
+
+        // Agar hum button par click karenge to output hoga:
+
+        // Button
+        // Inner
+        // Outer
+
+        // Aisa kyun hua?
+
+        // Step 1:
+        // User ne button par click kiya.
+
+        // Step 2:
+        // Button ka click listener execute hua.
+
+        // Step 3:
+        // Event button se uske parent inner ki taraf gaya.
+
+        // Step 4:
+        // Inner ka click listener execute hua.
+
+        // Step 5:
+        // Event inner se outer ki taraf gaya.
+
+        // Step 6:
+        // Outer ka click listener execute hua.
+
+
+        // IMPORTANT:
+        // addEventListener() mein by default bubbling behavior hota hai.
+        // Isliye agar hum teesra argument ya options nahi dete,
+        // to listener normal bubbling phase mein execute hota hai.
+
+
+        // ============================================================
+        // 4. Event Capturing
+        // ============================================================
+
+        // Capturing bubbling ka opposite direction hai.
+
+        // Capturing ka matlab hai event ka parent element se
+        // child element ki taraf aana.
+
+        // Jab user button par click karta hai,
+        // event sabse pehle outer se guzarta hai.
+        // Phir inner tak pahunchta hai.
+        // Aur aakhir mein button tak pahunchta hai.
+
+        // Direction:
+        // Outer -> Inner -> Button
+
+        // Diagram:
+        //
+        // OUTER
+        //    |
+        //    v
+        // INNER
+        //    |
+        //    v
+        // BUTTON
+
+
+        // outer.addEventListener("click", (e) => {
+        //     console.log("Outer");
+        // }, { capture: true });
+
+        // inner.addEventListener("click", (e) => {
+        //     console.log("Inner");
+        // }, { capture: true });
+
+        // btn.addEventListener("click", (e) => {
+        //     console.log("Button");
+        // }, { capture: true });
+
+
+        // Button par click karne par output:
+
+        // Outer
+        // Inner
+        // Button
+
+
+        // Yahan { capture: true } ka kya matlab hai?
+
+        // Ye addEventListener() ka option hai.
+        // Iska matlab hai ki listener ko capturing phase mein register karo.
+
+        // COMMON MISTAKE:
+        // { capture: true } ko event ka naam mat samajhna.
+        // Ye event listener ka option hai.
+
+
+        // ============================================================
+        // 5. Event Propagation Ke 3 Phases
+        // ============================================================
+
+        // Event propagation sirf bubbling aur capturing nahi hai.
+        // Iske total 3 phases hote hain.
+
+        // PHASE 1: CAPTURING
+        // Event parent se target element ki taraf aata hai.
+        //
+        // Window -> Document -> Outer -> Inner
+
+        // PHASE 2: TARGET
+        // Event actual target element tak pahunchta hai.
+        //
+        // Button
+
+        // PHASE 3: BUBBLING
+        // Event target se wapas parent elements ki taraf jaata hai.
+        //
+        // Inner -> Outer -> Document -> Window
+
+
+        // ============================================================
+        // 6. Capturing Aur Bubbling Ek Saath
+        // ============================================================
+
+        // Ab ek example samajhte hain jisme:
+        // Outer par capturing listener lagega.
+        // Inner par normal bubbling listener lagega.
+        // Button par normal bubbling listener lagega.
+        // Outer par ek aur bubbling listener lagega.
+
+
+        // outer.addEventListener("click", () => {
+        //     console.log("Outer Capturing");
+        // }, { capture: true });
+
+        // inner.addEventListener("click", () => {
+        //     console.log("Inner Bubbling");
+        // });
+
+        // btn.addEventListener("click", () => {
+        //     console.log("Button Bubbling");
+        // });
+
+        // outer.addEventListener("click", () => {
+        //     console.log("Outer Bubbling");
+        // });
+
+
+        // Button par click karne par output:
+
+        // Outer Capturing
+        // Button Bubbling
+        // Inner Bubbling
+        // Outer Bubbling
+
+        // Aisa kyun?
+
+        // Step 1:
+        // Event capturing phase mein outer tak aata hai.
+
+        // Step 2:
+        // Event target button tak pahunchta hai.
+        // Button ka normal listener target phase par execute hota hai.
+
+        // Step 3:
+        // Event bubbling phase mein inner tak wapas jaata hai.
+
+        // Step 4:
+        // Event outer tak pahunchta hai.
+        // Outer ka bubbling listener execute hota hai.
+
+
+        // IMPORTANT:
+        // Target phase par registered listeners ka execution
+        // unke registration options aur order ke according hota hai.
+        // Target par capture listener aur normal listener dono chal sakte hain.
+
+
+        // ============================================================
+        // 7. stopPropagation()
+        // ============================================================
+
+        // stopPropagation() ka use event ko aage propagate hone se rokne ke liye hota hai.
+
+        // Simple example:
+        // Hum chahte hain ki button par click hone par
+        // sirf button ka listener execute ho.
+        // Inner aur outer ke listeners execute na hon.
+
+        // Iske liye event.stopPropagation() use karte hain.
+
+
+        // outer.addEventListener("click", (e) => {
+        //     console.log("Outer");
+        // });
+
+        // inner.addEventListener("click", (e) => {
+        //     console.log("Inner");
+        // });
+
+        // btn.addEventListener("click", (e) => {
+        //     console.log("Button");
+
+        //     // Event ko parent elements tak jaane se rok diya.
+        //     e.stopPropagation();
+        // });
+
+
+        // Button par click karne par output:
+
+        // Button
+
+        // Inner aur Outer execute nahi honge.
+
+
+        // ============================================================
+        // 8. stopPropagation() Ka Important Behavior
+        // ============================================================
+
+        // Maan lo outer par capturing listener laga hua hai.
+        // Agar outer ke capturing listener mein stopPropagation()
+        // call kar diya, to event inner aur button tak nahi pahunch payega.
+
+        // outer.addEventListener("click", (e) => {
+        //     e.stopPropagation();
+
+        //     console.log("Outer");
+        // }, { capture: true });
+
+        // inner.addEventListener("click", (e) => {
+        //     console.log("Inner");
+        // });
+
+        // btn.addEventListener("click", (e) => {
+        //     console.log("Button");
+        // });
+
+
+        // Button par click karne par output:
+
+        // Outer
+
+        // Aisa kyun?
+        // Kyunki capturing phase mein outer sabse pehle execute hua.
+        // Usne event propagation rok diya.
+        // Isliye event aage inner aur button tak nahi pahunch saka.
+
+
+        // ============================================================
+        // 9. stopPropagation() vs stopImmediatePropagation()
+        // ============================================================
+
+        // stopPropagation():
+        // Event ko doosre elements tak propagate hone se rokta hai.
+        // Lekin same element par lage doosre listeners ko automatically
+        // execute hone se nahi rokta.
+
+        // stopImmediatePropagation():
+        // Event ko aage propagate hone se rokta hai.
+        // Saath hi same element par registered baaki listeners ko bhi
+        // execute hone se rok deta hai.
+
+
+        // btn.addEventListener("click", (e) => {
+        //     console.log("First Listener");
+
+        //     e.stopPropagation();
+        // });
+
+        // btn.addEventListener("click", (e) => {
+        //     console.log("Second Listener");
+        // });
+
+
+        // Is example mein output:
+
+        // First Listener
+        // Second Listener
+
+        // Aisa kyun?
+        // stopPropagation() same element ke baaki listeners ko nahi rokta.
+
+
+        // Agar hum stopImmediatePropagation() use karte:
+
+        // btn.addEventListener("click", (e) => {
+        //     console.log("First Listener");
+
+        //     e.stopImmediatePropagation();
+        // });
+
+        // btn.addEventListener("click", (e) => {
+        //     console.log("Second Listener");
+        // });
+
+
+        // Output:
+
+        // First Listener
+
+        // Second Listener execute nahi hoga.
+
+
+        // ============================================================
+        // 10. stopPropagation() Aur preventDefault() Mein Difference
+        // ============================================================
+
+        // stopPropagation():
+        // Event ko parent ya child path par aage propagate hone se rokta hai.
+
+        // preventDefault():
+        // Browser ke kisi default action ko rokta hai.
+
+        // Example:
+        // Form submit hone par page reload hone se rokna ho,
+        // to event.preventDefault() use kar sakte hain.
+
+        // Dono ka kaam alag hai.
+        // Ek doosre ka replacement nahi hain.
+
+
+        // ============================================================
+        // 11. Event Delegation Ka Connection
+        // ============================================================
+
+        // Event Bubbling ki help se hum Event Delegation use kar sakte hain.
+
+        // Maan lo ek parent div ke andar 100 buttons hain.
+        // Har button par alag listener lagane ki jagah,
+        // hum sirf parent div par ek listener laga sakte hain.
+
+        // Jab kisi child button par click hoga,
+        // event bubble hote hue parent tak pahunch jayega.
+
+        // Parent listener event.target se identify kar sakta hai
+        // ki kis button par click hua tha.
+
+        // Ye technique bade frontend projects mein bahut useful hai.
+
+
+        // ============================================================
+        // 12. Common Mistakes
+        // ============================================================
+
+        // Mistake 1:
+        // Bubbling aur capturing ko same samajhna.
+        //
+        // Sahi baat:
+        // Bubbling = Child se Parent.
+        // Capturing = Parent se Child.
+
+
+        // Mistake 2:
+        // Sochna ki har event bubbling karta hai.
+        //
+        // Sahi baat:
+        // Kuch events bubble nahi karte.
+        // Event ke type ke according behavior check karna zaroori hai.
+
+
+        // Mistake 3:
+        // stopPropagation() ko preventDefault() samajhna.
+        //
+        // Sahi baat:
+        // stopPropagation() event propagation rokta hai.
+        // preventDefault() browser ka default action rokta hai.
+
+
+        // Mistake 4:
+        // Sochna ki stopPropagation() same element ke saare listeners rok deta hai.
+        //
+        // Sahi baat:
+        // Same element ke baaki listeners rokne ke liye
+        // stopImmediatePropagation() use hota hai.
+
+
+        // Mistake 5:
+        // Har event ke liye capturing enable karna zaroori samajhna.
+        //
+        // Sahi baat:
+        // Normal situations mein bubbling kaafi hota hai.
+        // Capturing tab use karo jab parent-first event handling ki zaroorat ho.
+
+
+        // ============================================================
+        // 13. Quick Revision
+        // ============================================================
+
+        // Event Propagation:
+        // Event ka related elements ke through travel karna.
+
+        // Capturing:
+        // Parent -> Child
+
+        // Target:
+        // Actual event target element.
+
+        // Bubbling:
+        // Child -> Parent
+
+        // stopPropagation():
+        // Event ko aage propagate hone se rokta hai.
+
+        // stopImmediatePropagation():
+        // Propagation aur same element ke baaki listeners ko rokta hai.
+
+        // preventDefault():
+        // Browser ka default action rokta hai.
+
+        // Event Delegation:
+        // Parent par listener lagakar multiple child elements ke events handle karna.
+
 
     </script>
+
 </body>
 
 </html>
