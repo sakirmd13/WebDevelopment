@@ -51,7 +51,7 @@
    4. HEADING
 ========================================= */
 
-h1 {
+.container h2 {
   font-size: clamp(2rem, 5vw, 4rem);
 }
 
@@ -302,3 +302,38 @@ h1 {
     font-size: 20px;
   }
 }
+
+/*
+  Responsive rule ko browser viewport ke CSS px se match kiya jata hai, physical
+  screen pixels se seedha nahi. 768px min-width ka matlab CSS viewport kam se kam
+  768 CSS px hai. Mobile-first approach mein base rules chhoti screen se shuru
+  hote hain aur min-width rules se enhance hote hain; desktop-first mein max-width
+  rules bade layout ko chhoti screen par adjust karte hain. Breakpoint content
+  jahan tang ho, wahan chunein; har device model ke naam par hardcode zaroori nahi.
+
+  Fluid sizing calc(), min(), max(), clamp() aur container query units se ho
+  sakti hai. calc(100% - 40px): parent content width 1200px ho to 1200-40=1160px;
+  100% yahan containing block ki width ke mutabik resolve hota hai. min(90%,
+  1200px) dono mein chhota lega, max(20px, 2vw) dono mein bada lega. clamp(16px,
+  2vw, 32px) ke liye viewport 600px par 2vw=12px, to 16px; 1200px par 24px;
+  2000px par 40px, to cap 32px. clamp(min, preferred, max) typography ko fluid
+  rakhta hai, lekin user zoom aur accessibility sizing ko test karna zaroori hai.
+
+  Container query units cqw/cqh container ki width/height ke 1% ke hisab se
+  badalte hain; inka istemal karne se pehle ancestor ko query container banana
+  hota hai. Media query viewport ko dekhti hai, container query component ke
+  apne available box ko. Orientation query portrait/landscape state se match hoti
+  hai. Reduced-motion preference ke liye prefers-reduced-motion query animation
+  ko kam/rok sakti hai; print media query print layout ko alag style de sakti hai.
+  Responsive images HTML ke srcset/sizes se bhi select hoti hain; CSS width:100%
+  image ko box mein fit karta hai, lekin download hone wali source ko khud nahi
+  chunta. Container max-width aur centered auto margins se desktop par line length
+  readable reh sakti hai.
+
+  `.container div { flex: 1 }` mein flex shorthand item ko available main-axis
+  space grow aur shrink karne deta hai; one-value positive number aam taur par
+  flex: 1 1 0% ke roop mein expand hota hai. Iska starting basis zero-percent
+  hai, width auto basis nahi. Sab items par flex:1 dene se unki baanti hui jagah
+  barabar ho sakti hai, lekin min-content minimum aur padding/border final sizes
+  ko alag kar sakte hain.
+*/

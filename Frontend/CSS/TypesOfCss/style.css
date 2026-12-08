@@ -1,5 +1,14 @@
 
-/* External CSS */
+/*
+  External CSS ko alag .css file mein rakhkar HTML ke link element se joda jata
+  hai. Isse kai pages ek hi stylesheet share kar sakte hain aur browser cache
+  file ko dobara use kar sakta hai. Internal CSS page ke head ke style element
+  mein hoti hai; inline CSS HTML tag ke style attribute mein hoti hai aur sirf
+  us element par lagti hai. Inline style ka cascade priority aam stylesheet selectors se alag aur aam taur par zyada hota hai,
+  magar cascade origin/importance ke niyam fir bhi lagu rehte hain. Chhote demo
+  mein tino methods samajhna theek hai; bade project mein shared external CSS
+  maintain karna aasaan hota hai.
+*/
 
 h4 {
   color: pink;

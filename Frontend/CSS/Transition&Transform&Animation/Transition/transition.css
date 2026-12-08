@@ -130,3 +130,27 @@
   /* transition-property: all;
   width: 500px; */
 /* } */
+
+/*
+  transition-property batata hai kaunsi property badlegi; duration samay, delay
+  shuru hone se pehle rukne ka samay, aur timing-function beech ke frames ki
+  raftaar batata hai. transition: width 2s ease-in 1s ka matlab width change
+  ko 2 seconds mein ease-in curve se animate karo aur 1 second baad shuru karo.
+  Transition tab shuru hota hai jab computed style badalta hai, jaise hover/focus
+  state se; apne aap repeat nahi hota. all convenient lagta hai par unexpected
+  properties animate ho sakti hain, isliye zaroori properties list karna behtar.
+
+  Is demo ka 300px se 1300px width target ka antar 1300-300=1000px hai. Container
+  ya viewport width kam ho to content overflow ho sakta hai; transition ka smooth
+  hona final layout ko responsive nahi banata. prefers-reduced-motion media
+  preference ke mutabik interaction motion kam karein. Hover ke alawa focus state
+  bhi keyboard se test karein.
+
+  Timing ka hisab: duration 2s aur delay 1s ho to pehle 1s koi transition
+  progress nahi hoti, phir 2s interpolation hoti hai; end tak kul 3s lagte hain.
+  300px se 1300px tak width delta = 1000px; linear easing mein average rate
+  1000/2 = 500px per second hai. ease-in mein instantaneous speed badalti hai,
+  par same duration mein start/end delta 1000px hi rehta hai. Delay ko duration
+  mein jodkar animation progress ka denominator na banayein. Transition tabhi
+  chalega jab state ke beech property ka interpolatable computed value badle.
+*/

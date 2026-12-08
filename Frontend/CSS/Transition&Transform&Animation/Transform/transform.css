@@ -94,3 +94,35 @@
   /* Button ke around shadow create karega */
   box-shadow: 10px 10px 10px black;
 }
+
+/*
+  Transform visual rendering ko badalta hai, normal flow mein rakhi original
+  jagah ko nahi; isliye paas ke siblings aam taur par shift nahi hote aur box
+  overlap kar sakta hai. translate(100px,50px) x mein 100px aur y mein 50px
+  sarakata hai. scale(1.5) har dimension ko 1.5 guna karta hai; 200px wide box
+  visually 300px hota hai. scale(0.5) aadha, scale(0) zero visual size deta hai.
+  rotate(90deg) quarter-turn hai; positive angle aam taur par clockwise dikhta
+  hai. skew angles edges ko slant karte hain. Transform layout width reserve
+  nahi karta, isliye overlap/scrolling ko dekhna zaroori hai.
+
+  Transform functions ek hi declaration mein listed order se matrix composition
+  paate hain; order badalne par result badal sakta hai. transform-origin default
+  center hota hai, ise top left par badalne se rotation/scale ka pivot badalta hai.
+  3D perspective distance se depth ka projection badalta hai; chhoti distance par
+  perspective zyada dramatic hoti hai. Transition sirf tab interpolate hota hai
+  jab property ke start/end values animatable hon. Aksar transform/opacity par
+  transition layout width/height animate karne se kam reflow karwata hai.
+
+  Idealized perspective calculation samjhein: perspective distance d=600px aur
+  object ka z=+120px viewer ki taraf ho, to projected scale lagbhag d/(d-z) =
+  600/(600-120)=600/480=1.25, yani 100px feature 125px dikhega. z=-120px par
+  scale = 600/(600+120)=600/720=0.833, yani 100px lagbhag 83.3px dikhega.
+  Ye simple camera model hai; actual CSS transform-origin, matrix order, clipping
+  aur preserve-3d grouping output ko prabhavit karte hain. perspective:600px
+  parent ke transformed children ko shared vanishing depth deta hai; transform
+  list mein perspective(600px) usi element ke transform function ka hissa hai.
+  Distance chhoti karne par effect zyada dramatic hota hai; zero/negative distance
+  use na karein. perspective-origin camera ke vanishing point ko shift karta hai.
+  CSS 3D transforms ka core support vyaapak hai; nested preserve-3d scene,
+  clipping aur embedded webview ka result target browsers mein check karein.
+*/

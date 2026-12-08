@@ -169,3 +169,29 @@ p {
 .twelve {
   text-shadow: 1px 2px 3px red;
 }
+
+/*
+  Font family list fallback order hai: browser pehle Pochaevsk dhoondhega, na
+  mile to system-ui. Is stylesheet mein font download/load karne ka @font-face
+  nahi hai; external font stylesheet ya @font-face se web font load hota hai.
+  Font-weight 400 aam normal aur 700 bold ko darshata hai; variable font ke
+  available axes aur font file ke supported weights hi actual result dete hain.
+
+  line-height:3 unitless multiplier hai. Font-size 50px ho to line box ka
+  computed line-height lagbhag 50 x 3 = 150px hota hai. Unitless value child
+  par inherited number ke roop mein resolve hoti hai, jabki 30px parent se
+  inherit hua fixed line-height chhote child text ko bhi 30px de sakta hai.
+  letter-spacing:3px har adjacent glyph ke beech spacing ko badhata hai; shabd
+  boundaries bhi glyph spacing ke prabhav mein aa sakti hain. word-spacing:6px
+  word separators ka gap badhata hai, dono alag controls hain.
+
+  text-align line ke andar inline content align karta hai, element ko nahi.
+  text-decoration underline/line style set karta hai; text-transform display
+  case badalta hai, source text nahi. text-indent:200px har paragraph ki pehli
+  line ko indent karta hai aur narrow screen par text ko offscreen dhakel sakta
+  hai. white-space wrapping/collapsing, overflow-wrap long words ki wrapping,
+  word-break break points aur text-overflow clipped inline text ke ellipsis ko
+  control karte hain; ellipsis ke liye aksar constrained width, overflow:hidden
+  aur white-space:nowrap bhi chahiye. Font-stretch aur font-variation-settings
+  sirf font dwara diye gaye axes par asar karte hain.
+*/

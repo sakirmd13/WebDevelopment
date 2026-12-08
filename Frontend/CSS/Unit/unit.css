@@ -234,3 +234,99 @@ html {
   font-size: 3rem;
 }
 
+/*
+  CSS units aur device pixels ka gehra reference:
+
+  1 CSS px ek logical CSS length hai; ye hamesha ek physical screen pixel nahi hota.
+  Browser layout ko CSS px mein calculate karta hai aur device/browser scaling ke
+  through physical pixels par map karta hai. DPR (Device Pixel Ratio) ka matlab
+  lagbhag physical pixels per CSS pixel hota hai. DPR 2 par 100 CSS px aam taur
+  par 200 physical pixels wide render ho sakte hain; device zoom aur display
+  settings mapping ko badal sakti hain. window.devicePixelRatio isi ratio ka
+  runtime sanket deta hai, isliye ise fixed universal number na samjhein.
+
+  px absolute CSS unit hai. 1in = 96px, 1cm = 96/2.54px, 1mm = 96/25.4px,
+  1pt = 1/72in = 96/72px aur 1pc = 12pt = 16px. Ye print conversion hain;
+  screen par physical ruler se exact size ki guarantee nahi hoti.
+
+  % ka reference property par depend karta hai. width: 50% aam taur par
+  containing block ki available width ka aadha hota hai. Is example mein parent
+  500px wide ho to 50% width = 500 x 0.5 = 250px. Height percentage tabhi
+  expected parent height se nikalti hai jab containing block ki height definite
+  ho. Percentage padding/margin width-axis ke reference se calculate hote hain.
+
+  em font-size par context-sensitive hota hai. Parent 20px ho aur child 1.5em
+  set kare to 20 x 1.5 = 30px. Nested font-size: parent 20px, child 1.5em =
+  30px, grandchild 1.5em = 45px; isliye repeated em sizes badh sakte hain.
+  Font-size ke alawa em aam taur par current element ke computed font-size ko
+  reference karta hai. rem hamesha root html font-size leta hai: yahan root 20px,
+  to 2rem = 20 x 2 = 40px, parent ka font-size ise nahi badalta.
+
+  Viewport units: 1vw = viewport width ka 1%, 1vh = viewport height ka 1%.
+  Viewport 1200 x 800 CSS px ho to 40vw = 480px aur 70vh = 560px. 100vw kabhi
+  vertical scrollbar ko bhi shamil kar sakta hai, jis se horizontal overflow ho;
+  full-width layouts mein width: 100% aksar safer hota hai.
+  vmin chhoti viewport dimension ka 1%, vmax badi dimension ka 1% hai.
+  svw/svh small viewport, lvw/lvh large viewport, aur dvw/dvh dynamic viewport
+  ke 1% hote hain; mobile browser bars ke khulne-band hone par dvh badal sakta
+  hai, jabki svh/lvh un states ki stable limits ko represent karte hain.
+  Misal visible height bars band hone par 800px aur khule hone par 600px ho:
+  Formula: unit size = related viewport height / 100. Isliye 1svh=600/100=6px,
+  1lvh=800/100=8px; dynamic height 700px par 1dvh=700/100=7px aur
+  100dvh=100 x 7=700px.
+  Viewport badalne par dvh layout ko resize kar sakta hai; stable hero height ke
+  liye svh/lvh aur visible viewport fill ke liye dvh chunein.
+
+  ch current font ke zero glyph ki advance width ke kareeb hota hai; ex x-height
+  ke kareeb. Dono font ke saath badalte hain, isliye exact pixel conversion nahi.
+  lh current element ke computed line-height ka ek guna hai; rlh root line-height
+  ka ek guna hai. Inse text rhythm se judi spacing ban sakti hai.
+  fr Grid ke available free space ka fraction hai; ise normal width unit ki tarah
+  har property mein use nahi kar sakte. cm, mm, in, pt, pc print-oriented CSS
+  units hain; screen par CSS reference conversion lagti hai, physical measurement
+  zaroori nahi.
+
+  Box calculation ka reference: agar content-box width 200px, horizontal padding
+  20px har taraf aur border 5px har taraf ho, border-box width 200+40+10=250px;
+  margins 10px har taraf add karne par occupied width 270px. border-box par
+  width: 200px dene se padding aur border isi 200px ke andar samate hain, to
+  content width 200-40-10=150px hoti hai; margins jodne par occupied width
+  220px hoti hai. Margin element ke border-box size ka hissa nahi hota.
+
+  Fluid type ka example: clamp(16px, 2vw, 32px) mein 2vw preferred size hai.
+  600px viewport par 2vw=12px, isliye minimum 16px use hoga. 1200px par
+  2vw=24px, isliye 24px use hoga. 2000px par 2vw=40px, isliye maximum 32px
+  use hoga. clamp(minimum, preferred, maximum) preferred ko in bounds mein
+  rokta hai; chhoti screen par text ko bahut chhota hone se bachata hai.
+
+  Function reference: calc(100% - 40px) mein parent width 1200px ho to 100% =
+  1200px aur result 1160px; + aur - ke aas-paas spaces likhein. min(90%,1200px)
+  dono arguments mein chhota result, max(20px,2vw) bada result deta hai.
+  minmax(200px,1fr) grid track ko minimum aur flexible maximum deta hai; fr sirf
+  grid track sizing mein valid hai. repeat(3,1fr) teen tracks banata hai.
+  fit-content(300px) content ke intrinsic size ko available jagah mein rakhte
+  hue 300px cap jaisa kaam karta hai; exact track behavior grid algorithm par
+  depend karta hai. var(--gap, 16px) custom property na mile to 16px fallback
+  deta hai. env(safe-area-inset-bottom, 0px) device safe-area inset leta hai;
+  unsupported/missing variable ke liye fallback diya ja sakta hai.
+
+  Browser default styles user-agent stylesheet se aate hain, jaise headings ke
+  margins; reset/universal rule unhe override kar sakta hai. Shorthand margin:
+  10px 20px kai longhand sides set karta hai. Cascade layers (@layer) style
+  priority ko groups mein manage karti hain; nesting selectors ko parent ke
+  andar jod sakti hai. Ye advanced features is lesson file mein executable
+  example ke roop mein maujood nahi hain.
+
+  min() aur max() ka hisab: 1200px parent par min(90%, 1100px) =
+  min(1080px,1100px) = 1080px; max(20px,2vw) aur 800px viewport par
+  2vw=16px, isliye result 20px. 1600px viewport par 2vw=32px, isliye 32px.
+  clamp() bhi ye preferred-vs-limits comparison karta hai, jiska is file mein
+  600/1200/2000px example hai.
+
+  fit-content(300px) ke liye intrinsic minimum 180px, maximum 500px aur limit
+  300px maan lein: result max(180, min(300,500)) = 300px. Limit 120px ho to
+  intrinsic minimum ki wajah se result max(180,min(120,500))=180px ho sakta hai.
+  Grid algorithm, available track space aur content size final track ko aur
+  constrain kar sakte hain; ise har context mein simple fixed max-width na samjhein.
+*/
+

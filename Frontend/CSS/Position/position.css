@@ -202,3 +202,31 @@
 
   top: 0;
 }
+
+/*
+  Positioning ke reference ko samjhein:
+  static normal document flow mein rehta hai aur top/right/bottom/left ka asar
+  nahi leta. relative apni flow wali jagah ko reserve rakhta hai, phir offsets
+  se paint position sarakata hai. absolute normal flow se nikalta hai aur nearest
+  ancestor jiska position static nahi, uske containing block se offset leta hai.
+  Fixed aam taur par viewport se bandha hota hai; kisi ancestor ka transform,
+  filter ya kuch containment settings uske containing block ko badal sakte hain.
+  Sticky normal flow mein jagah rakhta hai aur nearest scrolling ancestor ki
+  boundary ke andar threshold par chipakta hai; use top/bottom jaisa inset chahiye.
+
+  Agar wrapper 400px uncha ho aur absolute child 100px uncha ho, top:50% child
+  ke top ko wrapper ke top se 200px par rakhega. transform:translateY(-50%) child
+  ko apni height ke aadhe, yani 50px, upar visual taur par le jayega; final top
+  = 200-50=150px, jo wrapper ke andar vertical center hai. Yahan 50% translate
+  child ke apne transform reference box se aata hai, parent se nahi.
+
+  inset top/right/bottom/left ka shorthand hai. Z-index ek stacking context ke
+  andar painting order control karta hai; bada number har doosre context ke upar
+  pahunchne ki guarantee nahi. Positioned element, transform, opacity 1 se kam,
+  filter aur kuch anya properties naya stacking context bana sakti hain. Isliye
+  modal, dropdown, tooltip mein pehle ancestor contexts samjhein. z-index:-1
+  badge ko pichhe dhakel sakta hai aur parent background ke neeche chhupa sakta
+  hai; computed z-index aur stacking context inspect karke debug karein.
+  Floating help button ke liye fixed aur scrollable section ke heading ke liye
+  sticky aam real-world patterns hain.
+*/

@@ -121,5 +121,43 @@
     width: 100px;
 }
 
+/*
+  Box model ko numbers se samjhein:
+  Given content width 200px, padding 20px left aur right, border 5px dono taraf,
+  margin 10px dono taraf aur box-sizing: content-box.
+  Formula: border-box width = content + horizontal padding + horizontal border.
+  Hisab: 200 + (20+20) + (5+5) = 250px. Bahar ki occupied width mein margin
+  bhi aata hai: 250 + 10 + 10 = 270px. Margin element ke apne border-box size
+  ka hissa nahi, balki aas-paas ke layout ka gap hai.
+
+  Wahi width: 200px agar box-sizing: border-box ho, to 200px poora border-box
+  hai. Content width = 200 - 40 padding - 10 border = 150px; margin jodne par
+  occupied width = 200 + 20 = 220px. Isliye global border-box sizing se layouts
+  ka size predict karna aasaan hota hai.
+
+  Shorthand padding: 10px 20px ka matlab top/bottom 10px aur left/right 20px.
+  1, 2, 3, 4 values kram se sab sides; vertical/horizontal; top/horizontal/bottom;
+  top/right/bottom/left set karte hain. Margin par bhi ye pattern lagu hai.
+  Auto horizontal margin fixed ya max-width wale block ko available space mein
+  center kar sakta hai, lekin width auto hone par aksar centering ka visible
+  effect nahi hota.
+
+  Margin collapse kuch normal-flow block margins ko jodta nahi, unmein se bade
+  margin ko use kar sakta hai. Ye vertical adjacent margins par aam hai; flex/grid
+  items ke margins collapse nahi hote. Padding collapse nahi hoti.
+  Outline border ke bahar draw hota hai aur aam taur par layout size nahi badhata;
+  focus indicator ko hata dena keyboard users ke liye navigation mushkil kar sakta
+  hai. Border layout mein jagah leta hai, outline nahi.
+
+  Margin collapse ka numerical example: normal-flow block A ka margin-bottom
+  30px aur uske baad block B ka margin-top 20px ho to beech ka gap aam taur par
+  30+20=50px nahi, balki bade positive margin 30px ke barabar hota hai. Ye sirf
+  collapse ke eligible vertical margins par lagu hai; border/padding, flex/grid
+  formatting context, floats ya inline content ise rok sakte hain. Negative
+  margins ke saath simple max rule nahi chalega; sign ke hisab se margins combine
+  hote hain. DevTools mein dono computed margins aur unke beech ke layout context
+  dekhkar gap debug karein.
+*/
+
 
 

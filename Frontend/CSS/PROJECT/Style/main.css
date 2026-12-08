@@ -847,7 +847,7 @@ article:hover {
   main {
     padding-top: 10px;
   }
-  #best-seller {
+  #best-seller-month {
     /* background-color: var(--color-accent); */
     padding: 60px 10px;
   }
@@ -1042,3 +1042,142 @@ nav[aria-level="breadcrumb"] a:hover {
 #size-chart table tr:hover th,#size-chart table tr:hover td{
   background-color: #11141b81;
 }
+
+/*
+  Is project ke design tokens :root par custom properties hain. --color-primary
+  jaise naam var(--color-primary) se reuse hote hain; var(--missing, pink) mein
+  fallback pink tab lagega jab variable defined/valid na ho. Custom property
+  value aam taur par inherit hoti hai aur cascade se override ho sakti hai; ye
+  preprocessor variable nahi, browser runtime par resolve hoti hai.
+  Cascade shorthand: origin/importance aur cascade layer pehle priority dete
+  hain, phir specificity aur source order tie ko suljhate hain. @layer se reset,
+  components aur overrides ka order banaya ja sakta hai. Vendor prefix jaise
+  -webkit- purane/engine-specific implementation ke liye hota tha; bina support
+  target jaane prefix copy na karein, modern tooling zaroorat par prefixes jodta.
+
+  Ye stylesheet selector ke alag levels bhi dikhati hai: article (element),
+  .cards (class), #hero (ID), article p:first-of-type (element + pseudo-class),
+  input[type="email"] (attribute), :root (pseudo-class). Descendant space,
+  direct-child > aur selector grouping comma cascade mein alag matching karte.
+  Hamesha simple selectors ko preference dein taaki component override aasaan ho.
+
+  Flex cards ka flex:1 1 240px grow/shrink aur starting basis deta hai. 3 cards,
+  240px basis aur 20px ke 2 gaps = 720+40=760px minimum track demand, margins/
+  padding aur available width ke alawa; flex shrink/grow bachi jagah par chalega.
+  Grid ya flex dono layout tools hain: ek direction ke alignment ke liye flex,
+  rows aur columns dono ko saath control karne ke liye grid.
+
+  clamp(min, preferred, max), min(), max(), calc() responsive lengths banate
+  hain. Example calc(100% - 40px): containing block 1200px ho to 1160px.
+  Container width 600px par 2vw=12px, to clamp(16px,2vw,32px)=16px; width
+  1200px par 24px; 2000px par preferred 40px limit hokar 32px. minmax() grid
+  track ka minimum/maximum, repeat() repeated tracks aur fit-content() available
+  space ke andar content-based cap lagata hai. env(safe-area-inset-top) jaise
+  environment variable device safe area deta hai; ise calc() mein spacing ke
+  saath use kiya ja sakta hai.
+
+  Pseudo-class :hover, :last-child, :nth-of-type(2) state/position chunte hain;
+  ::before/::after generated pseudo-elements hain. :focus-visible keyboard
+  focus indicator ke liye upyogi hai. CSS nesting supported syntax mein parent
+  selector ke andar related selectors likhne deta hai; build target support ke
+  hisab se istemal karein.
+
+  Advanced coverage jo is project stylesheet mein code ke roop mein nahi dikhayi
+  gayi: scroll-behavior, scroll-snap-type, scroll-margin/padding, CSS counters,
+  style container queries, subgrid, anchor positioning aur masking/clip-path.
+  Ye properties tabhi add karein jab kisi component ko unka vyavahar chahiye;
+  is comment-only lesson mein executable demo nahi joda gaya.
+*/
+
+/*
+  Anchor positioning ka purpose kisi floating element ko doosre anchor element
+  ke paas rakhna hai, jaise trigger ke neeche tooltip ya button ke paas menu.
+  Anchor par anchor-name: --trigger set hota hai; positioned popup par
+  position-anchor: --trigger aur position-area: block-end likhkar popup ko
+  anchor ke neeche rakha ja sakta hai. Insets mein anchor(bottom) aur size ke
+  liye anchor-size(width) use ho sakta hai. position-try/position-try-fallbacks
+  popup viewport se bahar jaane par doosri jagah aazma sakte hain. Anchor naam
+  unique scope mein resolve hona chahiye; unrelated repeated components mein
+  anchor-scope naming ko local rakhta hai. Isse basic anchoring ke liye JS
+  measurement ki zaroorat kam hoti hai. Ye feature naye browser versions mein
+  aa chuka hai, par purane target browser ke liye normal positioned fallback
+  pehle dein aur exact properties ka compatibility table check karein.
+
+  Container style query component ko container ke custom-property theme/state
+  par style kar sakti hai; viewport width ke bajay parent ki style dekhti hai.
+  Misal: parent par --theme: dark; phir descendant rule
+  @container style(--theme: dark) { ... } ho sakta hai. Size query ke vipreet,
+  style query ke liye container-type set karna hamesha zaroori nahi; queried
+  custom property computed style mein visible honi chahiye. Aaj ke support mein
+  style() ke custom-property queries ko hi assume karein; normal properties ke
+  style queries aur range behavior sab browsers mein ek saman nahi. Progressive
+  enhancement rakhein aur target browsers ke compatibility tables ke saath
+  actual behavior manually bhi check karein.
+
+  Scroll snap overflowing scroll container ki positions par scroll ko align
+  karta hai. Parent par scroll-snap-type: x mandatory aur child par
+  scroll-snap-align: start carousel ko item starts par rok sakta hai; proximity
+  optional snap hai aur browser ko choice deta hai. scroll-padding snap viewport
+  ke andar safe inset banata hai; scroll-margin child ke snap area ko bahar
+  phailata hai. 3 slides aur har slide 300px ho to total content width
+  3 x 300 = 900px (gap/border ke bina). Mandatory snap mein oversized slide ke
+  beech ka content pahunchne layak rehna chahiye; har scroll ko hard force karna
+  user ko rok sakta hai. Touch/trackpad, keyboard aur reduced motion ke saath
+  real device par behavior check karein. Core snap properties ka support vyaapak
+  hai, lekin purane embedded webview mein normal overflow scrolling fallback
+  rehne dein; snap events isse alag aur nayi API hain.
+
+  CSS counter ko counter-reset se start, counter-increment se badha/ghata aur
+  content: counter(name) se pseudo-element par dikhaya ja sakta hai. Misal:
+  body par section counter 0 se reset ho; har h2 par increment 1 ho; generated
+  prefix values 1, 2, 3... honge. counters() nested numbering ke liye hota hai.
+  Counter visual numbering ke liye hai, semantic ordered list ya document
+  structure ka replacement nahi; generated number assistive technology ko har
+  haal mein nahi milta. Counter properties box generate karne wale elements par
+  kaam karte hain; display:none item increment nahi karta. Core counters support
+  purane browsers mein bhi vyaapak hai, magar reversed() jaise naye forms check karein.
+
+  CSS masking pixels ki alpha ya luminance ke mutabik element ke hisson ko
+  transparent karti hai. mask-image: linear-gradient(black, transparent) ek
+  fade mask hai; default source/mask-mode alpha behavior deta hai, aur SVG mask
+  luminance bhi use kar sakta hai. Multiple mask layers comma se stack ho sakti
+  hain; mask-size/position/repeat un layers ko background jaisa place karte hain.
+  clip-path polygon/circle geometry se hard clipping karta hai, jabki mask soft
+  transparency/gradient edge bana sakta hai. Mask icon/photo edges aur fades ke
+  kaam aata hai; source fail ho ya CORS ke kaaran load na ho to mask transparent
+  black ban sakta hai aur content chhup sakta hai. Common mask support kaafi
+  vyaapak hai, par exact mask-mode, SVG aur prefixed syntax ko target browsers
+  mein check karein; accessible text ko mask par nirbhar na banayein.
+
+  Is production stylesheet mein kuch property-specific behavior: backdrop-filter
+  element ke peeche dikhte pixels ko blur karta hai, apne content ko nahi; opaque
+  background blur ko chhupa sakta hai. object-fit sirf replaced content jaise
+  img/video par image ko box mein fit karta hai. `.right-hero` flex container div
+  hai, isliye us par object-fit ka koi asar nahi; child img par object-fit lagne
+  par hi kaam karega. aspect-ratio preferred width:height relation deta hai, par
+  fixed width/height dono diye hon to dono dimensions ratio ko override kar sakte
+  hain. text-wrap:nowrap wrapping rokta hai, isliye chhoti screen par overflow
+  check karein. scrollbar-width:none scrollbar ko chhupa sakta hai, par scroll
+  affordance kam karta hai. outline:none focus ring hata deta hai; keyboard focus
+  ke liye visible replacement dena chahiye. `pad: 10px` unknown property hai,
+  isliye browser ise ignore karta hai; ye bug hai, par code ko yahan badla nahi.
+
+  Is file mein `.cards article` aur feature items ka `flex: 1 1 240px` grow,
+  shrink aur 240px basis set karta hai; `.right-hero` ka `flex:1` positive grow
+  factor hai aur one-number shorthand ka basis 0% hota hai. flex-basis starting
+  main size deta hai, jabki width property row flex item par preferred size hai;
+  dono ek hi cheez nahi. `filter:blur(50px)` element ke apne pixels ko blur karta
+  hai; backdrop-filter peeche ke pixels par kaam karta hai. `opacity:0.5` poore
+  element aur uske descendants ko translucent banata hai, jabki rgba alpha sirf
+  us color/background paint ko translucent karta hai. `object-fit:cover` image
+  ko crop kar sakta hai; object-position focal point control karta hai.
+
+  `border-collapse:collapse` table ke adjacent cell borders ko merge karta hai;
+  border-radius aur overflow ke saath table rendering browser ke hisab se alag
+  dikh sakti hai. `background-clip:text` background ko glyph shape tak clip karta
+  hai; transparent text fill ke bina effect nahi dikhega. `-webkit-` prefix
+  engine-specific compatibility form hai, standard property ke saath target
+  browsers par test karein. `min-height:auto` natural content sizing chhodta hai;
+  fixed min-height dene se content ko overflow/extra height ki zaroorat pad sakti
+  hai. `z-index` ka bada value local stacking context se bahar nahi nikalta.
+*/

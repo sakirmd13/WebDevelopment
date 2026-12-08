@@ -58,3 +58,20 @@
     color: hsla(160, 51%, 51%, 0.5);
 }
 
+/*
+  Color syntax ki range: #RRGGBB mein har pair red, green, blue ke 00-FF channel
+  ko hexadecimal mein likhta hai; #RGB short form har digit ko dohraata hai.
+  rgb(222,210,225) mein channel range aam taur par 0-255 hai. Alpha 0 transparent
+  aur 1 opaque hota hai; rgba(...,0.5) aadha alpha rakhta hai. Alpha color ko
+  background ke saath composite karta hai, element ke children ko opacity property
+  ki tarah fade nahi karta.
+  HSL mein hue angle (0-360deg), saturation aur lightness percentage hote hain;
+  hue 360deg aur 0deg dono red ke same point hain.
+
+  Modern CSS relative color syntax aur color-mix() color spaces mein rang mila
+  sakte hain; browser support dekhkar use karein. mix-blend-mode foreground ko
+  peeche ke pixels ke saath blend karta hai aur stacking context bana sakta hai.
+  Color contrast ko text/background ke beech check karein; sirf rang se status
+  na batayein, icon ya text bhi dein.
+*/
+

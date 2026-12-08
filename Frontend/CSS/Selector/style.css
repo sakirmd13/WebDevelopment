@@ -77,3 +77,32 @@ h2 {
   color: rgb(226, 43, 76);
 }
 
+/*
+  Selector aur cascade reference:
+  Universal * sab elements, element naam h1, class .hello aur id #unique ko
+  target karte hain. Comma se grouping hoti hai, jaise h1, h2; space descendant,
+  > direct child, + agla adjacent sibling aur ~ baad ke matching siblings ko
+  select karta hai. [type="email"] attribute selector hai. :hover/:focus/:active
+  state pseudo-classes hain; :nth-child(2) parent ke sab children mein doosra,
+  :nth-of-type(2) usi element type mein doosra chunta hai. ::before/::after
+  pseudo-elements hain aur generated content ke liye aam taur par content chahiye.
+
+  :not() matching ko exclude karta hai; :is() selector list ko compact karta hai
+  aur list ki sabse badi specificity leta hai; :where() ki specificity zero hai.
+  :has() parent/relative relationship ke aadhar par element chunta hai, lekin
+  purane browser target karte waqt support test karein. Accessibility ke liye
+  keyboard :focus state ko style karein; hover akela touch/keyboard ke liye kaafi
+  nahi hota.
+
+  Specificity ko aam taur par (IDs, classes/attributes/pseudo-classes, elements/
+  pseudo-elements) tuple se compare karte hain; pehla unequal column jeetta hai.
+  Misal: #unique (1,0,0), .hello (0,1,0), h1 (0,0,1). Baad mein aana sirf equal
+  cascade priority par tie-break karta hai. Cascade origin, importance, layers,
+  specificity, scope aur source order ke niyam bhi lagu karta hai; !important
+  ko har conflict ka default hal na banayein. Inheritance sirf kuch properties
+  se hoti hai, jaise color; margin aam taur par inherit nahi hota. initial
+  property ka initial value, inherit parent ka computed value, unset inherited
+  properties par inherit aur baaki par initial jaisa, revert browser/user/author
+  cascade origin ke pichhle rule ki taraf lautata hai.
+*/
+

@@ -146,3 +146,53 @@
 .card2 {
   align-self: flex-end;
 }
+
+/*
+  Flex axis aur sizing ki numerical soch:
+  flex-direction: row mein main axis horizontal aur cross axis vertical hoti hai;
+  column mein ye directions ulat jaati hain. Isliye justify-content hamesha
+  main axis par aur align-items/align-self cross axis par kaam karte hain.
+  flex-wrap multiple lines allow karta hai; align-content un lines ke beech
+  available cross-axis space baantta hai, ek line ke items ko nahi.
+
+  Container 1000px, teen items ka flex-basis 200px aur gap 0px maan lein.
+  Base total = 3 x 200 = 600px; free space = 1000 - 600 = 400px.
+  Har item flex-grow: 1 ho to 400/3 = 133.33px extra milega; final basis lagbhag
+  333.33px hoga. Grow values 1, 2, 1 hon to total grow factor 4; har factor
+  unit = 400/4=100px, isliye items 300px, 400px, 300px honge.
+
+  Gap 20px ho to do gaps ka total 40px; free space 1000-600-40=360px. Teen
+  grow:1 items ko 120px extra milkar 320px each milenge. Gap ko free space se
+  pehle ghatao; gap ko item width ke andar mat gino.
+
+  Shrink mein negative free space ko scaled shrink factors ke anupat mein baanta
+  jata hai: har item ka flex-shrink x inner flex base size weight banta hai.
+  Misal: 500px container mein 3 x 200px bases = 600px, to overflow 100px hai.
+  Equal shrink:1 aur equal bases par har item lagbhag 33.33px ghatkar 166.67px
+  hota hai. Min-width, padding/border, gap aur intrinsic content final result
+  badal sakte hain; flex algorithm min/max constraints ke baad sizes freeze karta
+  hai, isliye har real layout mein seedha simple subtraction kaafi nahi hota.
+
+  flex shorthand aam taur par grow shrink basis ko set karta hai, jaise
+  flex: 1 1 200px. flex-basis initial main-size suggestion hai; width ke saath
+  ise confuse na karein. order visual order badalta hai, source/keyboard reading
+  order nahi, isliye meaningful content ka DOM order sahi rakhein.
+  Navbar, button groups aur equal-height card rows mein flex practical hai.
+
+  Flex calculation ki shartein: yahan container ka inner main size 1000px,
+  teen item basis 200px, gap 0 aur koi padding/border/min-max constraint nahi.
+  Free space = 1000 - (3 x 200) = 400px. Grow distribution ka formula hai
+  item extra = free space x item grow factor / sab grow factors ka total.
+  1,2,1 factors mein 400 x (1/4)=100px, 400 x (2/4)=200px, 100px; final
+  widths 300,400,300px hain. Grow factors ka sum 1 se kam ho to algorithm poora
+  free space har haal mein nahi baantta.
+
+  Shrink example mein inner size 500px, bases 200px each, gap 0 aur shrink 1
+  each hai. Negative free space = 500-600 = -100px. Scaled shrink weight per
+  item = shrink factor x base = 1 x 200 = 200; total weight 600. Har item ki
+  kami = 100 x (200/600) = 33.33px; final size = 200-33.33 = 166.67px.
+  Formula ko min/max clamping se pehle samjhein; real algorithm constraints par
+  items ko freeze karke dobara distribute kar sakta hai. flex-basis main axis
+  ka starting size hai; row mein width jaisa aur column mein height jaisa kaam
+  karta hai, magar intrinsic sizing aur min-width:auto result ko badal sakte hain.
+*/

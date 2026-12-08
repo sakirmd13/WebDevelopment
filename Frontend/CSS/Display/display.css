@@ -63,3 +63,35 @@ span {
     visibility: hidden;
 }
 
+/*
+  display box banane aur layout participation ko control karta hai. block nayi
+  line leta hai; inline text line ka hissa rehta hai aur aam width/height nahi
+  leta; inline-block line mein rehte hue box dimensions leta hai. none element
+  ko layout se nikalta hai aur aam taur par accessibility tree se bhi chhupata
+  hai, jabki visibility:hidden jagah reserve karke paint aur accessibility se
+  chhupata hai. Opacity:0 paint ko
+  transparent karta hai par layout aur interaction aam taur par rehte hain.
+  flex/grid parent ke direct children ko alag layout model dete hain. table
+  display values tabular layout imitate karte hain; semantic data ke liye HTML
+  table use karna behtar hai. display:contents wrapper ka principal box hata
+  sakta hai aur accessibility support differences ka dhyan rakhein.
+
+  Normal flow mein block boxes line-by-line aur inline content text flow mein
+  arrange hota hai. Float purane text-wrapping layouts mein kaam aata hai; clear
+  float ke aas-paas wrap rokta hai. Naye page layout ke liye flex/grid zyada
+  seedhe hote hain. overflow:hidden extra content clip karta hai aur scroll
+  clip karta hai; hidden programmatic scrolling allow karta hai, jabki clip scroll
+  container nahi banata. overflow:auto zaroorat par scrollbars deta hai aur
+  sticky ke nearest scrollport ko prabhavit kar sakta hai. aspect-ratio: 16/9
+  width ko jaankar height lagbhag
+  width x 9/16 se banata hai; fixed height aur intrinsic ratio ek saath dene par
+  ratio expectation toot sakti hai.
+
+  Upar universal rule ka box-sizing:border-box ka matlab width/height mein
+  padding aur border shamil hain. Misal width 200px, padding 20px dono taraf,
+  border 5px dono taraf ho to content width 200-40-10=150px rahegi. content-box
+  mein wahi 200px content size hota aur bahari border-box 250px banta. Yahi wajah
+  hai ki inline demo ke width/height ko padding/border ke saath dekhte waqt sizing
+  mode check karna chahiye.
+*/
+

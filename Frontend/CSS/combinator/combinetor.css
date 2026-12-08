@@ -127,3 +127,17 @@ h1::first-letter {
   color: brown;
 }
 
+/*
+  Pseudo-class element ki state ya structural position ko chunta hai; pseudo-
+  element uske andar ke ek part ya generated box ko style karta hai. :focus
+  keyboard focus par, :active activation ke samay aur :hover pointer hover par
+  match karta hai. :nth-child(odd) har doosre sibling ko pattern mein chunta hai;
+  :nth-of-type(2) sirf usi tag type ki ginti karta hai. :not(.skip) matching
+  class ko exclude karta hai. ::before/::after ka generated text screen reader
+  content ka badal nahi; zaroori jankari HTML mein rakhein.
+  Attribute selector jaise [aria-current="page"] state attribute match karta
+  hai. :is(), :where() aur :has() advanced selector helpers hain; unki specificity
+  aur browser support samajhkar use karein. :has() descendant/relative condition
+  milne par ancestor ko select kar sakta hai.
+*/
+

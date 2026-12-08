@@ -249,3 +249,47 @@
   grid-row: 2 / 4;
   grid-column: 4 / 5;
 }
+
+/*
+  Grid vocabulary aur track arithmetic:
+  Grid container par display:grid lagne ke baad direct children grid items hote
+  hain. Rows/columns tracks hain; unke beech ki boundaries grid lines hain.
+  Do lines ke beech ka hissa cell hai, aur kai cells milkar named area bana sakte
+  hain. grid-column aur grid-row line numbers se item span/place karte hain.
+
+  960px content width, teen equal 1fr columns aur 20px column gap ho:
+  gap count = columns - 1 = 3 - 1 = 2; total gap = 2 x 20 = 40px.
+  Tracks ke liye bacha width = 960 - 40 = 920px. Ek fr = 920/3 = 306.666...
+  px, yani har track lagbhag 306.67px. Border/padding agar content area se
+  bahar hain to unhe 960px ke hisab mein shamil karne se pehle alag dekhein.
+
+  repeat(4, 1fr) chaar barabar tracks ko chhote syntax mein likhta hai.
+  minmax(200px, 1fr) track ko 200px se chhota nahi hone deta aur bachi jagah
+  baantne deta hai. auto-fit khaali tracks ko collapse karke maujood items ko
+  jagah deta hai; auto-fill khaali track slots ko preserve kar sakta hai.
+  Dono ka result available width, minimum track size aur items ki sankhya par
+  depend karta hai. grid-auto-columns/rows implicit tracks ka size set karte
+  hain; grid-auto-flow row/column/dense automatic placement ka rukh badalte hain.
+
+  Kya 960px, 3 columns aur 20px gap ka hisab: 960 - 2*20 = 920; 920/3 =
+  lagbhag 306.67px. Beginner ki galti: gap ko 3 baar ghatana; columns ke beech
+  sirf n-1 gaps hote hain. Dashboards, photo galleries aur product grids is
+  two-dimensional layout ka aam real-world use hain. Subgrid parent tracks ko
+  nested grid mein align karne deta hai, jab browser support aur layout need
+  uska fayda dein.
+
+  minmax() ka number example: 960px inner width, 3 columns aur 20px ke do gaps
+  se tracks ke liye 920px bachte hain; har 1fr lagbhag 306.67px hai, jo 200px
+  minimum se bada hai, isliye teeno tracks fit hote hain. Agar wahi container
+  600px ho, to gaps ke baad 560px bachega; teen 200px minimum tracks ko 600px
+  chahiye, isliye teeno ek saath nahi fit ho sakte. repeat(auto-fit, minmax())
+  available jagah ke hisab se kam tracks bana sakta hai. Sirf 1fr ko 920/3 karna
+  tab sahi hai jab intrinsic minimums ya item min-width us track ko na phulayein.
+  grid-auto-flow:dense khaali cells bharne ke liye visual placement ko aage-peeche
+  kar sakta hai; source/keyboard order fir bhi DOM order hota hai.
+
+  Is file ka min-height:auto initial automatic minimum ko use karta hai; fixed
+  height set nahi karta. Grid container apni rows aur content se height le sakta
+  hai. min-height:0 tab kaam aata hai jab flex/grid child ka automatic minimum
+  scrolling ko rok raha ho, lekin content clip/scroll karne ka faisla alag se karein.
+*/

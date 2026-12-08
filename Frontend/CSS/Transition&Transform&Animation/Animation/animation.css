@@ -228,3 +228,30 @@ body {
     transform: rotate(360deg);
   }
 }
+
+/*
+  @keyframes ke 0%, 25%, 50%, 75%, 100% stops animation timeline ka hissa hain;
+  3s duration ho to 25% = 3 x 0.25 = 0.75s, 50% = 1.5s aur 100% = 3s.
+  Browser beech ke frames ko supported interpolated properties par calculate
+  karta hai. animation-delay start ko rokta hai, iteration-count repeat ginta
+  hai, direction alternate mein har doosra pass ulta chalati hai, fill-mode
+  delay/end ke bahar keyframe styles rakh sakta hai, play-state pause/resume karta
+  hai. Infinite animation ka koi final stopped state nahi; forwards infinite
+  loop ko permanent final frame par nahi rokta.
+
+  Translate 100px x aur 300px y displacement deta hai; scale(1.1) 100px wide
+  base ko 110px visual width banata hai, scale(0) visual size mita deta hai.
+  left:100% ka percentage containing block ki width se aata hai aur transform
+  displacement uske alag judta hai; dono ko double movement samajhkar inspect
+  karein. animation-name ko keyframes ke naam se exact milna chahiye.
+  Loading indicator/feedback mein short motion useful hai; decorative endless
+  motion ko prefers-reduced-motion ke mutabik band ya simplify karein.
+
+  Delay/duration arithmetic: duration 3s aur delay 0s ho to 25% keyframe
+  3 x 25/100 = 0.75s par aur 50% keyframe 1.5s par aata hai. Delay 2s hota to
+  pehla keyframe tak wall-clock samay 2+0.75=2.75s hota, par keyframe percentage
+  active animation time se hi nikalta hai. Infinite alternate animation ka
+  har pass 3s hai; aage aur reverse ke do passes ka cycle 3+3=6s hota hai.
+  animation-fill-mode:forwards finite animation ke baad final keyframe rokta hai;
+  infinite animation jab chal rahi ho tab koi stopped final state nahi hoti.
+*/

@@ -163,3 +163,24 @@ h1 {
     background-size: cover;
 }
 
+/*
+  Background shorthand color, image, position/size, repeat, attachment aur
+  origin/clip jaise longhand values ko ek declaration mein le sakta hai. Image
+  aur color ko alag samjhein: transparent image ke peeche background-color dikhega.
+  contain poori image dikhata hai aur khaali jagah chhod sakta hai; cover box ko
+  bharta hai, isliye image ke kuch kinare crop ho sakte hain. Background-image
+  decorative artwork ke liye theek hai; meaningful content image ke liye HTML
+  img aur alt text chahiye.
+
+  Linear gradient ek direction/angle mein color stops blend karta hai; radial
+  center/shape se bahar, conic ek center ke gird angle ke saath rang ghumata hai.
+  Gradient CSS image hai, raster file nahi. Background-repeat default repeat
+  hota hai; background-attachment:fixed viewport se bandhne ki koshish karta hai,
+  lekin mobile par behavior badal sakta hai.
+
+  height element ke content box ki vertical size set karta hai; background image
+  khud element ko intrinsic height nahi deta. Is demo mein 100px height image ko
+  paint karne ka area banati hai. Text badhne par fixed height content ko bahar
+  nikal sakti hai, isliye content-driven sections mein min-height aksar safer hai.
+*/
+
