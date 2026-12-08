@@ -1,0 +1,639 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Events</title>
+
+    <style>
+        .hidden {
+            display: none;
+        }
+
+        .reveal {
+            display: block;
+        }
+
+        #img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Welcome to Events</h1>
+
+    <!--
+        Ye ek parent div hai jiska id btn hai.
+        Iske andar text aur ek actual button dono hain.
+
+        Dhyan do:
+        Agar hum parent div par click listener lagate hain,
+        to andar wale button par click karne par bhi event parent tak pahunch sakta hai.
+        Is behavior ko Event Bubbling kehte hain.
+    -->
+
+    <div id="btn">
+        Click on the button
+        <button>Reveal your gift</button>
+    </div>
+
+    <!--
+        Is button par hum click event lagayenge.
+        User jab is button par click karega, tab JavaScript ka listener chalega.
+    -->
+    <button id="clickMe">Click me</button>
+
+    <!--
+        hidden class ki wajah se gift starting mein screen par nahi dikhega.
+        JavaScript se hidden class remove karne par ye visible ho sakta hai.
+    -->
+    <h2 id="gift" class="hidden">
+        Mubarak ho aap iPhone jeet chuke ho
+    </h2>
+
+    <img
+        src="./assets/Gamer_Streamer_Headset_Portrait_optimized_1000.png"
+        alt="Gift"
+        class="hidden"
+        id="img"
+    >
+
+    <script>
+
+        // ============================================================
+        // 1. Element Select Karna
+        // ============================================================
+
+        // querySelector() HTML mein diye gaye CSS selector ke basis par
+        // pehla matching element select karta hai.
+
+        // #clickMe ka matlab hai id="clickMe" wala element.
+        let clickMe = document.querySelector("#clickMe");
+
+
+        // ============================================================
+        // 2. addEventListener() Kya Hota Hai?
+        // ============================================================
+
+        // addEventListener() ka use kisi HTML element par event sunne ke liye hota hai.
+
+        // Event ka matlab:
+        // User ya browser ki taraf se hone wali koi activity.
+        // Jaise click karna, keyboard dabana, form submit karna.
+
+        // Syntax:
+        // element.addEventListener("eventType", callbackFunction);
+
+        // eventType:
+        // Kaunsa event sunna hai, jaise "click".
+
+        // callbackFunction:
+        // Event hone par kaunsa function chalana hai.
+
+
+        // ============================================================
+        // 3. Normal Click Event
+        // ============================================================
+
+        // let btn = document.querySelector("#btn");
+
+        // function sayHello() {
+        //     console.log("Hello dosto");
+        // }
+
+        // btn.addEventListener("click", sayHello);
+
+        // Jab user btn element par click karega,
+        // tab sayHello function execute hoga.
+
+        // COMMON MISTAKE:
+        // addEventListner likhna galat hai.
+        // Sahi spelling addEventListener hai.
+
+        // COMMON MISTAKE:
+        // btn.addEventListener("click", sayHello());
+        //
+        // Aisa karne se function turant call ho jayega.
+        // Humein function ka reference dena hai, isliye parentheses nahi lagane.
+
+
+        // ============================================================
+        // 4. Gift Reveal Karna
+        // ============================================================
+
+        // let btn = document.querySelector("#btn");
+        // let gift = document.querySelector("#gift");
+        // let img = document.querySelector("#img");
+
+        // function revealGift() {
+        //     gift.classList.remove("hidden");
+        //     img.classList.remove("hidden");
+        // }
+
+        // btn.addEventListener("click", revealGift);
+
+        // Step-by-step:
+        // 1. User parent div ya uske andar button par click karta hai.
+        // 2. click event trigger hota hai.
+        // 3. revealGift function execute hota hai.
+        // 4. gift aur img se hidden class remove hoti hai.
+        // 5. Dono elements screen par dikhne lagte hain.
+
+
+        // ============================================================
+        // 5. Event Object Kya Hota Hai?
+        // ============================================================
+
+        // Jab koi event hota hai, browser callback function ko ek Event object deta hai.
+        // Is object mein event se related information hoti hai.
+
+        // function revealGift(event) {
+        //     console.log(event);
+        //     console.log(event.type);
+        // }
+
+        // btn.addEventListener("click", revealGift);
+
+        // Yahan event parameter mein browser click event ki information bhejta hai.
+
+        // event.type ka result "click" hoga.
+
+        // IMPORTANT:
+        // event parameter ka naam tum kuch bhi rakh sakte ho.
+        // Lekin beginner ke liye event ya e naam use karna easy hota hai.
+
+
+        // ============================================================
+        // 6. target vs currentTarget
+        // ============================================================
+
+        // let btn = document.querySelector("#btn");
+
+        // function revealGift(event) {
+
+        //     console.log("Target:", event.target);
+
+        //     console.log("Current Target:", event.currentTarget);
+
+        // }
+
+        // btn.addEventListener("click", revealGift);
+
+        // event.target:
+        // Jis actual element par user ne click kiya, use batata hai.
+
+        // event.currentTarget:
+        // Jis element par event listener register kiya gaya hai, use batata hai.
+
+        // Example:
+        // Parent div ke andar ek button hai.
+        // Listener parent div par laga hai.
+
+        // Agar user andar wale button par click kare:
+        // target = button
+        // currentTarget = parent div
+
+        // Agar user parent div ke text par click kare:
+        // target = parent div
+        // currentTarget = parent div
+
+        // COMMON MISTAKE:
+        // target aur currentTarget ko same samajhna.
+        // Dono ka role alag hai.
+
+
+        // ============================================================
+        // 7. Mouse Position: clientX aur clientY
+        // ============================================================
+
+        // let clickMe = document.querySelector("#clickMe");
+
+        // clickMe.addEventListener("click", (event) => {
+
+        //     console.log(event);
+        //     console.log(event.clientX);
+        //     console.log(event.clientY);
+
+        // });
+
+        // clientX:
+        // Browser ke visible viewport ke left side se mouse ki horizontal position.
+
+        // clientY:
+        // Browser ke visible viewport ke top side se mouse ki vertical position.
+
+        // Example:
+        // Agar click ki position x = 100 aur y = 200 hai,
+        // to clientX 100 aur clientY 200 ho sakta hai.
+
+        // IMPORTANT:
+        // clientX aur clientY viewport ke according position dete hain,
+        // poore document ke according nahi.
+
+
+        // ============================================================
+        // 8. removeEventListener() Kya Hota Hai?
+        // ============================================================
+
+        // removeEventListener() ka use pehle se registered event listener ko hatane ke liye hota hai.
+
+        // Syntax:
+        // element.removeEventListener("eventType", callbackFunction);
+
+        // IMPORTANT:
+        // Listener remove karte waqt wahi function reference dena hota hai
+        // jo addEventListener() mein diya tha.
+
+
+        // ============================================================
+        // 9. Function Reference Ka Importance
+        // ============================================================
+
+        // function fun1(event) {
+        //     console.log("Button clicked");
+        // }
+
+        // clickMe.addEventListener("click", fun1);
+
+        // Ab listener remove kar rahe hain:
+        // clickMe.removeEventListener("click", fun1);
+
+        // Ab click karne par fun1 execute nahi hoga.
+
+        // COMMON MISTAKE:
+        // clickMe.addEventListener("click", function() {
+        //     console.log("Hello");
+        // });
+
+        // clickMe.removeEventListener("click", function() {
+        //     console.log("Hello");
+        // });
+
+        // Ye listener remove nahi karega.
+        // Dono anonymous functions alag function objects hain.
+        // removeEventListener() ko original function reference chahiye.
+
+
+        // ============================================================
+        // 10. once: true
+        // ============================================================
+
+        // clickMe.addEventListener("click", function(event) {
+        //     console.log("Ye listener sirf ek baar chalega");
+        // }, { once: true });
+
+        // once: true ka matlab:
+        // Event pehli baar trigger hone ke baad browser listener ko automatically remove kar dega.
+
+        // Iske baad dobara click karne par ye callback execute nahi hoga.
+
+        // IMPORTANT:
+        // once: true use karne par manually removeEventListener() likhne ki zaroorat nahi hoti.
+
+
+        // ============================================================
+        // 11. Multiple Clicks Ke Baad Listener Remove Karna
+        // ============================================================
+
+        let count = 0;
+
+        function fun1(event) {
+
+            // Jab bhi click event aayega, ye function execute hoga.
+
+            // count < 3 ka matlab hai:
+            // Kya abhi tak 3 se kam clicks hue hain?
+
+            if (count < 3) {
+
+                console.log(event);
+
+                // Har successful click ke baad count 1 se badhega.
+                count++;
+
+                console.log("Click count:", count);
+
+            } else {
+
+                // Jab count 3 ho chuka hoga,
+                // tab agle click par listener remove ho jayega.
+
+                clickMe.removeEventListener("click", fun1);
+
+                console.log("Ab listener remove ho gaya.");
+
+            }
+
+        }
+
+        clickMe.addEventListener("click", fun1);
+
+        // DRY RUN:
+        //
+        // Starting count = 0
+        //
+        // First click:
+        // 0 < 3 true
+        // count = 1
+        //
+        // Second click:
+        // 1 < 3 true
+        // count = 2
+        //
+        // Third click:
+        // 2 < 3 true
+        // count = 3
+        //
+        // Fourth click:
+        // 3 < 3 false
+        // Listener remove ho jayega.
+        //
+        // IMPORTANT:
+        // Tumhare current logic mein listener fourth click par remove hota hai.
+        // Lekin callback ke andar event ka main kaam sirf pehle 3 clicks par hota hai.
+        // Fourth click par listener remove karne wala else block execute hota hai.
+        //
+        // Agar tum chahte ho ki third click ke turant baad listener remove ho,
+        // to count++ ke baad count === 3 check karke removeEventListener() call kar sakte ho.
+
+
+        // ============================================================
+        // 12. Different Mouse Aur Pointer Events
+        // ============================================================
+
+        // click:
+        // Normal mouse click ya touch tap complete hone par trigger hota hai.
+
+        // dblclick:
+        // User jab jaldi se do baar click karta hai tab trigger hota hai.
+
+        // mousedown:
+        // Mouse button dabate hi trigger hota hai.
+
+        // mouseup:
+        // Mouse button chhodte hi trigger hota hai.
+
+        // mousemove:
+        // Mouse move hone par trigger hota hai.
+
+        // mouseenter:
+        // Mouse kisi element ke andar enter karta hai tab trigger hota hai.
+        // Child elements ke andar jaane par ye baar-baar trigger nahi hota.
+
+        // mouseleave:
+        // Mouse element se bahar jaata hai tab trigger hota hai.
+
+        // mouseover:
+        // Mouse element ya uske child elements par enter karta hai tab trigger ho sakta hai.
+
+        // mouseout:
+        // Mouse element ya uske child elements se bahar jaata hai tab trigger ho sakta hai.
+
+        // contextmenu:
+        // Aam taur par right-click par context menu kholne se pehle trigger hota hai.
+
+        // wheel:
+        // Mouse wheel ya supported scrolling device use karne par trigger hota hai.
+
+        // pointerdown, pointermove, pointerup:
+        // Mouse, touch aur pen jaise pointer devices ke events ko handle karte hain.
+
+
+        // ============================================================
+        // 13. Keyboard Events
+        // ============================================================
+
+        // keydown:
+        // Keyboard key dabate hi trigger hota hai.
+
+        // keyup:
+        // Keyboard key chhodne par trigger hota hai.
+
+        // keypress:
+        // Ye deprecated hai.
+        // Naye projects mein keydown aur keyup use karna better hai.
+
+
+        // ============================================================
+        // 14. Form Aur Input Events
+        // ============================================================
+
+        // input:
+        // Input field ki value badalte hi trigger hota hai.
+
+        // change:
+        // Value change hone ke baad commit hone par trigger hota hai.
+        // Iska behavior input type ke according alag ho sakta hai.
+
+        // submit:
+        // Form submit hone par trigger hota hai.
+
+        // reset:
+        // Form reset hone par trigger hota hai.
+
+        // focus:
+        // Jab input field par focus aata hai tab trigger hota hai.
+
+        // blur:
+        // Jab input field se focus hat jaata hai tab trigger hota hai.
+
+        // invalid:
+        // Jab form control validation pass nahi karta tab trigger hota hai.
+
+
+        // ============================================================
+        // 15. Window Aur Document Events
+        // ============================================================
+
+        // DOMContentLoaded:
+        // HTML parse hone aur DOM ready hone par trigger hota hai.
+        // Images aur doosre resources ka load hona zaroori nahi hai.
+
+        // load:
+        // Page ke required resources load hone ke baad trigger hota hai.
+
+        // beforeunload:
+        // Page chhodne ya reload karne se pehle trigger hota hai.
+
+        // resize:
+        // Browser window ka size change hone par trigger hota hai.
+
+        // scroll:
+        // Page ya kisi scrollable element ke scroll hone par trigger hota hai.
+
+        // visibilitychange:
+        // Tab visible ya hidden hone par trigger hota hai.
+
+        // hashchange:
+        // URL ke hash part mein change hone par trigger hota hai.
+
+        // popstate:
+        // Browser history mein kuch navigation operations hone par trigger hota hai.
+
+
+        // ============================================================
+        // 16. Touch Events
+        // ============================================================
+
+        // touchstart:
+        // Screen par finger touch karte hi trigger hota hai.
+
+        // touchmove:
+        // Finger screen par move karne par trigger hota hai.
+
+        // touchend:
+        // Finger screen se hatane par trigger hota hai.
+
+        // touchcancel:
+        // Browser ya operating system touch interaction cancel kar de tab trigger hota hai.
+
+        // IMPORTANT:
+        // Modern projects mein pointer events bhi consider karo,
+        // kyunki ye mouse, touch aur pen ko ek common interface se handle kar sakte hain.
+
+
+        // ============================================================
+        // 17. Drag And Drop Events
+        // ============================================================
+
+        // dragstart:
+        // Jab kisi draggable element ko drag karna start karte hain.
+
+        // drag:
+        // Jab element drag ho raha hota hai.
+
+        // dragend:
+        // Jab drag operation finish hota hai.
+
+        // dragenter:
+        // Jab dragged element kisi drop area mein enter karta hai.
+
+        // dragover:
+        // Jab dragged element drop area ke upar move karta hai.
+
+        // dragleave:
+        // Jab dragged element drop area se bahar nikalta hai.
+
+        // drop:
+        // Jab dragged element ko drop area mein chhodte hain.
+
+        // IMPORTANT:
+        // Normal HTML drag-and-drop mein drop event kaam karne ke liye
+        // dragover event ke andar event.preventDefault() ki zaroorat pad sakti hai.
+
+
+        // ============================================================
+        // 18. Clipboard Aur Selection Events
+        // ============================================================
+
+        // copy:
+        // User content copy karta hai tab trigger hota hai.
+
+        // cut:
+        // User content cut karta hai tab trigger hota hai.
+
+        // paste:
+        // User clipboard se content paste karta hai tab trigger hota hai.
+
+        // select:
+        // Text select hone par trigger ho sakta hai.
+
+        // selectionchange:
+        // Document mein text selection badalne par trigger hota hai.
+
+
+        // ============================================================
+        // 19. Media Events
+        // ============================================================
+
+        // play:
+        // Media play karna start hota hai tab trigger hota hai.
+
+        // pause:
+        // Media pause hone par trigger hota hai.
+
+        // ended:
+        // Media playback complete hone par trigger hota hai.
+
+        // playing:
+        // Media actually play ho raha hota hai tab trigger hota hai.
+
+        // waiting:
+        // Media ko aage play karne ke liye data ka wait karna padta hai.
+
+        // timeupdate:
+        // Media playback ki current time position update hone par trigger hota hai.
+
+        // loadeddata:
+        // Media ka current frame ya data available hone par trigger hota hai.
+
+        // loadedmetadata:
+        // Media ki duration aur dimensions jaisi metadata available hone par trigger hota hai.
+
+        // canplay:
+        // Media playback start karne layak data available hone par trigger hota hai.
+
+        // volumechange:
+        // Media ka volume ya muted state change hone par trigger hota hai.
+
+
+        // ============================================================
+        // 20. CSS Transition Aur Animation Events
+        // ============================================================
+
+        // transitionrun:
+        // CSS transition process start hone par trigger hota hai.
+
+        // transitionstart:
+        // Transition ka visible change start hone par trigger hota hai.
+
+        // transitionend:
+        // Transition complete hone par trigger hota hai.
+
+        // transitioncancel:
+        // Transition cancel hone par trigger hota hai.
+
+        // animationstart:
+        // CSS animation start hone par trigger hota hai.
+
+        // animationiteration:
+        // Animation ka ek iteration complete hone par trigger hota hai.
+
+        // animationend:
+        // Animation complete hone par trigger hota hai.
+
+        // animationcancel:
+        // Animation cancel hone par trigger hota hai.
+
+
+        // ============================================================
+        // 21. Network, Storage Aur Error Events
+        // ============================================================
+
+        // online:
+        // Browser ko network connection available hone ka pata chalta hai tab trigger hota hai.
+
+        // offline:
+        // Browser ko network connection unavailable hone ka pata chalta hai tab trigger hota hai.
+
+        // storage:
+        // Doosre document ya tab mein same storage area update hone par trigger ho sakta hai.
+
+        // message:
+        // Window ya worker ko message receive hone par trigger hota hai.
+
+        // error:
+        // Kuch script, resource ya runtime errors hone par trigger hota hai.
+
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bublling Vs Capturing</title>
+    <style>
+        #outer {
+            background-color: aqua;
+            padding: 20px;
+            font-size: 20px;
+        }
+
+        #inner {
+            background-color: azure;
+            padding: 20px;
+            font-size: 20px;
+        }
+
+        #btn {
+            background-color: antiquewhite;
+            padding: 20px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Bublling Vs Capturing</h1>
+    <div id="outer">
+        outer
+        <div id="inner">
+            inner
+            <button id="btn">click me </button>
+        </div>
+    </div>
+
+    <script>
+        let outer = document.querySelector("#outer")
+        let inner = document.querySelector("#inner")
+        let btn = document.querySelector("#btn")
+        // kaise kaam karta hai eventListener Bublling Vs Capturing me  digram bnana ke step b y step samjhana 
+        // outer.addEventListener("click", (e) => {
+        //     console.log("Outer")
+        // })
+        // inner.addEventListener("click", (e) => {
+        //     console.log("Inner")
+        // })
+        // btn.addEventListener("click", (e) => {
+        //     console.log("Btn")
+        // })
+        outer.addEventListener("click", (e) => {
+            console.log("Outer")
+        },{capture:true})
+        inner.addEventListener("click", (e) => {
+            console.log("Inner")
+        })
+        btn.addEventListener("click", (e) => {
+            console.log("Btn")
+        })
+
+    </script>
+</body>
+
+</html>
