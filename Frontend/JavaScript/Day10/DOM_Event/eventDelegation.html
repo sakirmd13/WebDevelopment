@@ -1,2 +1,521 @@
- //prevent listener
-        //Event Delegation
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Delegation</title>
+
+    <style>
+        /* Sabhi elements ka box size sahi rakhne ke liye */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        /* Product list ka parent container */
+        #productList {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 2px;
+        }
+
+        /* Har product ka card design */
+        .singleProduct {
+            display: flex;
+            flex-direction: column;
+            width: 220px;
+            min-height: 260px;
+            background-color: yellow;
+            justify-content: space-between;
+            padding: 12px;
+            border: 1px solid black;
+        }
+
+        /* Product image ka size */
+        .singleProduct img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        /* Product name aur price ko ek line mein dikhana */
+        .productDetail {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* Dono buttons ke beech thodi jagah */
+        .singleProduct button {
+            margin-top: 8px;
+            padding: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- JavaScript is div ke andar product cards add karega -->
+    <div id="productList"></div>
+
+
+    <script>
+
+        // ============================================================
+        // 1. Product Data
+        // ============================================================
+
+        // Ye ek array hai jiske andar multiple product objects hain.
+        // Har object ek product ki information store karta hai.
+
+        const products = [
+            {
+                id: 1,
+                name: "Apple",
+                price: 44,
+                product_url: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 2,
+                name: "Banana",
+                price: 34,
+                product_url: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 3,
+                name: "Papaya",
+                price: 56,
+                product_url: "https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 4,
+                name: "Guava",
+                price: 99,
+                product_url: "https://images.unsplash.com/photo-1536511132770-e5058c7e8c46?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 5,
+                name: "Orange",
+                price: 60,
+                product_url: "https://images.unsplash.com/photo-1547514701-42782101795e?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 6,
+                name: "Mango",
+                price: 80,
+                product_url: "https://images.unsplash.com/photo-1553279768-865429fa0078?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 7,
+                name: "Grapes",
+                price: 90,
+                product_url: "https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 8,
+                name: "Strawberry",
+                price: 120,
+                product_url: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 9,
+                name: "Watermelon",
+                price: 40,
+                product_url: "https://images.unsplash.com/photo-1563114773-84221bd62daa?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 10,
+                name: "Pineapple",
+                price: 70,
+                product_url: "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 11,
+                name: "Kiwi",
+                price: 150,
+                product_url: "https://images.unsplash.com/photo-1618897996318-5a901fa6ca71?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 12,
+                name: "Pomegranate",
+                price: 110,
+                product_url: "https://images.unsplash.com/photo-1541344999736-83eca272f6fc?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 13,
+                name: "Cherry",
+                price: 180,
+                product_url: "https://images.unsplash.com/photo-1528821154947-2034f60a7e4d?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 14,
+                name: "Peach",
+                price: 130,
+                product_url: "https://images.unsplash.com/photo-1629828874514-c1e5103cdd6e?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 15,
+                name: "Pear",
+                price: 85,
+                product_url: "https://images.unsplash.com/photo-1514756331096-242fdeb70d4f?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 16,
+                name: "Lemon",
+                price: 30,
+                product_url: "https://images.unsplash.com/photo-1518666878788-4e6e5a7c5d4a?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 17,
+                name: "Coconut",
+                price: 50,
+                product_url: "https://images.unsplash.com/photo-1550828520-4cb496926fc9?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 18,
+                name: "Avocado",
+                price: 160,
+                product_url: "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 19,
+                name: "Dragon Fruit",
+                price: 200,
+                product_url: "https://images.unsplash.com/photo-1527325678964-54921661f888?w=300&h=180&fit=crop&auto=format&q=60"
+            },
+            {
+                id: 20,
+                name: "Muskmelon",
+                price: 55,
+                product_url: "https://images.unsplash.com/photo-1571575173700-afb9492e6a50?w=300&h=180&fit=crop&auto=format&q=60"
+            }
+        ];
+
+
+        // ============================================================
+        // 2. Parent Element Select Karna
+        // ============================================================
+
+        // HTML mein id="productList" wala div select kiya.
+        // Isi parent ke andar hum saare product cards add karenge.
+
+        const productList = document.querySelector("#productList");
+
+
+        // ============================================================
+        // 3. Products Ke Cards Banana
+        // ============================================================
+
+        // forEach() array ke har product par ek-ek baar chalega.
+        // Har baar ek naya product card create hoga.
+
+        products.forEach((product) => {
+
+            // document.createElement() se naya div banaya.
+            // Abhi ye div HTML page par add nahi hua hai.
+
+            const card = document.createElement("div");
+
+            // Card ko singleProduct class di.
+            // Is class ki CSS card ka design set karegi.
+
+            card.classList.add("singleProduct");
+
+
+            // ========================================================
+            // 4. Product Ki ID Card Mein Store Karna
+            // ========================================================
+
+            // dataset ka use HTML element mein custom data store karne ke liye hota hai.
+            // Yahan current product ki ID card ke andar store kar rahe hain.
+            //
+            // Example:
+            // Apple card par data-id="1" hoga.
+            // Banana card par data-id="2" hoga.
+            //
+            // Baad mein Event Delegation se clicked card ki ID nikal sakte hain.
+
+            card.dataset.id = product.id;
+
+
+            // ========================================================
+            // 5. Product Details HTML Mein Add Karna
+            // ========================================================
+
+            // innerHTML se card ke andar image, name aur price add kiya.
+            //
+            // ${product.name} ka matlab current product ka naam.
+            // ${product.price} ka matlab current product ki price.
+            // ${product.product_url} ka matlab current product ki image URL.
+
+            card.innerHTML = `
+                <div>
+                    <img
+                        src="${product.product_url}"
+                        alt="${product.name}"
+                    >
+                </div>
+
+                <div class="productDetail">
+                    <p>${product.name}</p>
+                    <p>${product.price}</p>
+                </div>
+            `;
+
+
+            // ========================================================
+            // 6. Add To Cart Button Banana
+            // ========================================================
+
+            // Naya button create kiya.
+            const addToBtn = document.createElement("button");
+
+            // Button par text set kiya.
+            addToBtn.textContent = "Add to Cart";
+
+            // data-action mein bataya ki ye button kis kaam ke liye hai.
+            // Event Delegation mein isi value ko check karenge.
+            addToBtn.dataset.action = "add";
+
+
+            // ========================================================
+            // 7. Remove Product Button Banana
+            // ========================================================
+
+            // Naya remove button create kiya.
+            const dltBtn = document.createElement("button");
+
+            // Button par text set kiya.
+            dltBtn.textContent = "Remove product";
+
+            // Is button ka action remove set kiya.
+            dltBtn.dataset.action = "remove";
+
+
+            // ========================================================
+            // 8. Buttons Ko Card Mein Add Karna
+            // ========================================================
+
+            // Dono buttons ko current product card ke andar add kiya.
+            card.append(addToBtn);
+            card.append(dltBtn);
+
+            // EXAMPLE:
+            // dltBtn button element hai.
+            // closest("div") button se parent ki taraf jaakar pehla <div> dhoondhta hai.
+            // Is structure mein button card ke andar hai, isliye card console mein dikhega.
+            // console.log(...) us returned card ko browser console mein print karta hai.
+            console.log(dltBtn.closest("div"));
+
+
+            // Complete card ko parent productList mein add kiya.
+            productList.append(card);
+
+
+            // ========================================================
+            // METHOD 1: Har Button Par Alag Event Listener
+            // ========================================================
+
+            // Is method mein har product ke delete button par
+            // alag click listener lagaya jata hai.
+
+            // dltBtn.addEventListener("click", () => {
+            //     card.remove();
+            // });
+
+
+            // Iska matlab:
+            // Apple ke delete button par alag listener.
+            // Banana ke delete button par alag listener.
+            // Papaya ke delete button par alag listener.
+            // Guava ke delete button par alag listener.
+            //
+            // Agar 1000 products honge, to 1000 delete listeners banenge.
+            // Event Delegation mein hum iske badle ek parent listener use karenge.
+
+           
+        });
+
+
+        // ============================================================
+        // EXAMPLE: closest("div") Se Nearest Parent Div Find Karna
+        // ============================================================
+
+        // productList ke andar pehla Remove Product button select kiya.
+        const firstDeleteButton = productList.querySelector('[data-action="remove"]');
+
+        // closest("div") is button ke parent elements ko check karta hai.
+        // Sabse paas wala <div> product card hai, isliye wahi console mein print hoga.
+        console.log(firstDeleteButton.closest("div"));
+
+
+        // ============================================================
+        // METHOD 2: Event Delegation Using tagName
+        // ============================================================
+
+        // Yahan humne har button par listener nahi lagaya.
+        // Sirf parent productList par ek listener lagaya.
+
+        // productList.addEventListener("click", (e) => {
+
+        //     // e ka matlab event object hai.
+        //     // Isme click event ki information hoti hai.
+
+        //     // e.target batata hai ki actual click kis element par hua.
+        //     // e.target.parentElement us element ka parent deta hai.
+
+        //     console.log(e.target.parentElement);
+
+        //     // tagName element ka HTML tag name deta hai.
+        //     // Example: BUTTON, IMG, DIV, P
+
+        //     console.log(e.target.tagName);
+
+        //     // Check kar rahe hain ki click BUTTON par hua ya nahi.
+
+        //     if (e.target.tagName === "BUTTON") {
+
+        //         // Agar button par click hua,
+        //         // to us button ka parent card remove kar diya.
+
+        //         e.target.parentElement.remove();
+        //     }
+
+        // });
+
+
+        // ============================================================
+        // METHOD 3: Event Delegation Using closest() + data-action
+        // ============================================================
+
+        // Ye hamara final improved Event Delegation method hai.
+        //
+        // Har button par alag listener lagane ki zaroorat nahi.
+        // Sirf parent productList par ek click listener lagaya.
+        //
+        // Jab bhi kisi child button par click hoga,
+        // event bubble hote hue productList tak aayega.
+        //
+        // Parent listener check karega ki kaunsa button click hua
+        // aur us button ka action kya hai.
+
+        productList.addEventListener("click", (e) => {
+
+            // ========================================================
+            // STEP 1: Actual Clicked Button Find Karna
+            // ========================================================
+
+            // e.target batata hai ki actual click kis element par hua.
+            //
+            // closest("button") nearest button element ko find karta hai.
+            //
+            // Agar button ke andar span ya icon hai aur user us par click karta hai,
+            // tab bhi closest("button") uska parent button find kar lega.
+
+            const button = e.target.closest("button");
+
+
+            // ========================================================
+            // STEP 2: Check Karna Ki Button Mila Ya Nahi
+            // ========================================================
+
+            // Agar button nahi mila to function yahin stop ho jayega.
+            //
+            // productList.contains(button) check karta hai ki
+            // mila hua button hamare productList ke andar hi hai ya nahi.
+
+            if (!button || !productList.contains(button)) {
+                return;
+            }
+
+
+            // ========================================================
+            // STEP 3: Button Ka Action Nikalna
+            // ========================================================
+
+            // dataset.action se button ka action milta hai.
+            //
+            // Add to Cart button ke liye action = "add"
+            // Remove Product button ke liye action = "remove"
+
+            const action = button.dataset.action;
+
+
+            // ========================================================
+            // STEP 4: Clicked Product Ka Card Find Karna
+            // ========================================================
+
+            // closest(".singleProduct") nearest product card find karega.
+            //
+            // Isse humein wahi card milega jiske button par click hua hai.
+
+            const card = button.closest(".singleProduct");
+
+
+            // Agar card nahi mila to aage ka code execute nahi hoga.
+            if (!card) {
+                return;
+            }
+
+
+            // ========================================================
+            // STEP 5: Clicked Product Ki ID Aur Name Nikalna
+            // ========================================================
+
+            // card.dataset.id se current product ki ID milegi.
+            //
+            // Dhyan rahe:
+            // dataset ki value hamesha string hoti hai.
+            // Isliye ID "1" ke form mein milegi, number 1 ke form mein nahi.
+
+            const productId = card.dataset.id;
+
+
+            // Products array se current product ka complete data find kar rahe hain.
+            // find() matching product object return karega.
+
+            const selectedProduct = products.find((product) => {
+                return product.id === Number(productId);
+            });
+
+
+            // ========================================================
+            // STEP 6: Action Ke According Kaam Karna
+            // ========================================================
+
+            // Agar Add to Cart button click hua.
+            if (action === "add") {
+
+                // Console mein selected product ki information dikhayenge.
+                console.log("Product Cart Mein Add Hua:");
+                console.log(selectedProduct);
+
+            }
+
+            // Agar Remove Product button click hua.
+            else if (action === "remove") {
+
+                // Clicked product ki ID console mein dikhayenge.
+                console.log("Removed Product ID:", productId);
+
+                // Sirf wahi card remove hoga jiske button par click hua hai.
+                card.remove();
+
+            }
+
+        });
+
+
+    </script>
+
+</body>
+
+</html>
