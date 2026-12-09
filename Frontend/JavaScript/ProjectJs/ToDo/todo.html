@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo</title>
+    <link rel="stylesheet" href="./output.css">
+</head>
+
+<body class="bg-slate-100">
+    <div class="bg-white max-w-md flex flex-col  mx-auto mt-5 overflow-hidden rounded-2xl">
+        <div class="bg-indigo-500 w-full p-2 flex justify-center items-center">
+            <h1 class="text-white font-semibold font-serif capitalize">Todo list</h1>
+        </div>
+        <div class="p-3">
+            <form action="" id="todo-form" class="rounded-xl  flex justify-between gap-5">
+                <div class="w-full">
+                    <input type="text" name="todo" id="input-todo" placeholder="Enter your ToDo"
+                        class="border border-gray-400 rounded-xl p-2 w-full">
+                </div>
+                <div class="border border-gray-400 rounded-xl w-32 overflow-hidden flex items-center justify-center">
+                    <button id="form-btn" type="submit"
+                        class="uppercase font-serif text-white bg-black w-full h-full p-2 cursor-pointer">
+                        Add
+                    </button>
+                </div>
+
+            </form>
+            <div class="flex justify-between items-center capitalize text-sm pt-4 pb-2 border-b border-black">
+                <p>Task{1}</p>
+                <p>Completed {1}</p>
+            </div>
+            <ul id="todo-list" class="py-5 flex flex-col gap-4">
+                <!-- <li data-id="1" class="flex gap-2 border border-slate-300 p-4 rounded-2xl">
+                    <input data-id="1" type="checkbox">
+                    <p class="flex-1">hello</p>
+                    <div class="flex  gap-2">
+                        <button data-id="1" class="text-amber-300">Edit</button>
+                        <button data-id="1" class="text-red-700">Delete</button>
+                    </div>
+                </li> -->
+            </ul>
+        </div>
+
+    </div>
+    <script src="./todo.js"></script>
+</body>
+
+</html>
