@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form handling</title>
+    <style>
+        .hidden {
+            display: none;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Form Handling</h1>
+
+    <!--
+        Form Validation:
+
+        Jab user form submit karta hai, tab hume check karna hota hai
+        ki user ne required information sahi tarike se enter ki hai ya nahi.
+
+        Example:
+        - Name empty nahi hona chahiye.
+        - Name ki minimum length 3 characters honi chahiye.
+
+        Agar validation fail hota hai toh user ko error message dikhayenge.
+    -->
+
+    <form action="" id="form">
+        <div>
+            <label for="name">Name</label>
+
+            <input type="text" id="name" placeholder="Enter you name ">
+
+            <!--
+                Ye span error message show karne ke liye banaya gaya hai.
+
+                Starting mein iske andar kuch text nahi hai.
+                Jab validation fail hoga tab JavaScript ke through
+                is span ke andar error message add karenge.
+
+                class="error-massage" ka use JavaScript mein
+                is element ko select karne ke liye ho raha hai.
+
+                class="error" ka use CSS mein text ko red color dene ke liye hai.
+            -->
+            <span class="error-massage error"></span>
+
+            <!--
+                IMPORTANT: value attribute ka use input ki default value set karne
+                ke liye hota hai.
+
+                Example:
+                <input type="text" value="sakir">
+
+                Is case mein input open hone par "sakir" pehle se dikhega.
+
+                Agar value attribute nahi diya hai toh input initially empty rahega.
+
+                Placeholder aur value mein difference:
+                - placeholder sirf hint dikhata hai.
+                - value actual input value set karta hai.
+            -->
+
+            <!-- value ek by default hai jab user kuch nahi dalega tho bo khud set ho jayega  -->
+
+            <!-- <input type="text" id="name" placeholder="Enter you name "value="sakir"> -->
+        </div>
+
+        <button id="btn" type="submit">Login</button>
+
+    </form>
+    <h3 class="hidden"> Form created sussefully</h3>
+    <script>
+
+        // ============================================================
+        // 1. HTML Elements ko Select karna
+        // ============================================================
+
+        // document.querySelector() HTML mein diye gaye CSS selector ke
+        // basis par pehla matching element return karta hai.
+
+        // Yahan #form ka matlab hai id="form" wala element.
+        const form = document.querySelector("#form")
+
+        // Yahan #name ka matlab hai id="name" wala input element.
+        const userName = document.querySelector("#name")
+
+
+        // ============================================================
+        // 2. showError() Function
+        // ============================================================
+
+        // Is function ka kaam input field ke paas error message dikhana hai.
+
+        // input:
+        // Ye us input element ko receive karega jisme validation fail hua hai.
+
+        // errorMeassage:
+        // Ye error message ka text receive karega jo user ko dikhana hai.
+
+        // Example:
+        // showError(userName, "Please enter your name")
+
+        // Ab function ke andar:
+        // input.parentElement se input ka direct parent div milega.
+        //
+        // querySelector(".error-massage") us parent div ke andar
+        // error-massage class wala span find karega.
+        //
+        // textContent us span ke andar error message set karega.
+
+        function showError(input, errorMeassage) {
+
+            input.parentElement.querySelector(".error-massage").textContent = errorMeassage
+
+        }
+
+
+        // ============================================================
+        // 3. clearError() Function
+        // ============================================================
+
+        // Is function ka kaam purana error message clear karna hai.
+
+        // Jab user ki validation sahi ho jaati hai,
+        // tab error message ko empty string se replace kar denge.
+
+        // Example:
+        // clearError(userName)
+
+        // Yahan bhi:
+        // input.parentElement = input ka parent div.
+        // querySelector() = us div ke andar error span find karega.
+        // textContent = "" ka matlab span ka text empty kar dena.
+
+        function clearError(input) {
+
+            input.parentElement.querySelector(".error-massage").textContent = ""
+
+        }
+
+
+        // ============================================================
+        // 4. validUserName() Function
+        // ============================================================
+
+        // Is function ka kaam user ke name ko validate karna hai.
+
+        // userName parameter ke andar HTML input element aayega.
+        //
+        // IMPORTANT:
+        // Yahan userName ek input ELEMENT hai, sirf uski value nahi.
+        //
+        // Value lene ke liye userName.value use karenge.
+
+        function validUserName(userName) {
+
+            // Ye console.log sirf debugging ke liye hai.
+            //
+            // Isse hume pata chalega ki input ke parent ke andar
+            // error-massage class wala element mil raha hai ya nahi.
+            //
+            // Agar element milta hai toh console mein uska HTML element dikhega.
+            // Agar nahi milta toh null dikhega.
+
+            console.log(userName.parentElement.querySelector(".error-massage"))
+
+
+            // --------------------------------------------------------
+            // Condition 1: Name empty hai ya nahi?
+            // --------------------------------------------------------
+
+            // userName.value se input ke andar likha hua text milega.
+
+            // trim() string ke starting aur ending ke extra spaces hata deta hai.
+            //
+            // Example:
+            // "  Sakir  ".trim() = "Sakir"
+            // "     ".trim() = ""
+
+            // length se string ke total characters count milte hain.
+
+            // Agar trim() ke baad length 0 hai,
+            // iska matlab user ne actual name enter nahi kiya.
+
+            if (userName.value.trim().length === 0) {
+
+                // Error message show karna.
+                showError(userName, "Please Enter your name ")
+
+                // return false ka matlab validation fail ho gaya.
+                //
+                // IMPORTANT:
+                // return execute hote hi function yahin stop ho jayega.
+                // Iske baad neeche wali conditions execute nahi hongi.
+
+                return false
+            }
+
+
+            // --------------------------------------------------------
+            // Condition 2: Name ki minimum length check karna
+            // --------------------------------------------------------
+
+            // Agar name empty nahi hai toh ab uski length check hogi.
+
+            // Example:
+            // "ab".length = 2
+            // "abc".length = 3
+            //
+            // Agar length 3 se kam hai toh error show hoga.
+
+            if (userName.value.trim().length < 3) {
+
+                showError(userName, "username must be at least 3 chareacter")
+
+                // Validation fail hone par false return hoga.
+                return false
+            }
+
+
+            // --------------------------------------------------------
+            // Condition 3: Validation successful
+            // --------------------------------------------------------
+
+            // Agar dono conditions false hain,
+            // iska matlab:
+            //
+            // 1. Name empty nahi hai.
+            // 2. Name mein minimum 3 characters hain.
+            //
+            // Ab purana error message clear kar denge.
+
+            clearError(userName)
+
+            // return true ka matlab validation successful hai.
+            return true
+        }
+
+
+        // ============================================================
+        // 5. Form Submit Event
+        // ============================================================
+
+        // Jab user Login button par click karega,
+        // tab form ka submit event trigger hoga.
+
+        // Form submit Enter key press karne par bhi ho sakta hai.
+
+        form.addEventListener("submit", (e) => {
+
+            // preventDefault() browser ka default form submission rokta hai.
+            //
+            // Normally form submit hone par browser page reload kar sakta hai
+            // ya action URL par data bhej sakta hai.
+            //
+            // Abhi hum JavaScript se validation kar rahe hain,
+            // isliye default behavior rok rahe hain.
+
+            e.preventDefault()
+
+
+            // --------------------------------------------------------
+            // Username Validation Function ko call karna
+            // --------------------------------------------------------
+
+            // validUserName(userName) call karne par:
+            //
+            // 1. userName input element function ke andar jayega.
+            // 2. Name empty hai ya nahi check hoga.
+            // 3. Name ki minimum length check hogi.
+            // 4. Function true ya false return karega.
+            //
+            // Return value isValidUserName variable mein store hogi.
+
+            const isValidUserName = validUserName(userName);
+
+
+            // --------------------------------------------------------
+            // Validation ka result check karna
+            // --------------------------------------------------------
+
+            // Agar function true return karta hai,
+            // toh if condition execute hogi.
+
+            if (isValidUserName) {
+
+                document.querySelector("h3").classList.remove("hidden")
+
+            } else {
+
+                // Agar function false return karta hai,
+                // toh else block execute hoga.
+
+                console.log("Form invalid")
+            }
+
+        })
+
+    </script>
+</body>
+
+</html>

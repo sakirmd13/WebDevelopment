@@ -1,0 +1,1227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form handling</title>
+    <style>
+        /*
+            ============================================================
+            CSS: Hidden Class
+            ============================================================
+
+            Ye class kisi bhi HTML element ko page par hide kar deti hai.
+
+            display: none ka matlab:
+            - Element browser mein visible nahi hoga.
+            - Element layout mein bhi space occupy nahi karega.
+
+            JavaScript mein hum classList.add() aur classList.remove()
+            ki help se is class ko dynamically add/remove kar sakte hain.
+
+            Is example mein password hint ko show/hide karne ke liye
+            hidden class use ki gayi hai.
+        */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Form Handling</h1>
+
+    <!--
+        ============================================================
+        1. HTML Form
+        ============================================================
+
+        Form ka use user se information collect karne ke liye hota hai.
+
+        Examples:
+        - Login Form
+        - Registration Form
+        - Contact Form
+        - Feedback Form
+        - Search Form
+
+        id="form" ka use JavaScript mein is form ko select karne ke liye
+        kiya jayega.
+
+        action="" ka matlab hai ki form ka submission URL explicitly
+        provide nahi kiya gaya hai.
+
+        IMPORTANT:
+        Form submit hone par browser ka default behavior hota hai
+        form data ko submit karna aur zaroorat padne par page reload karna.
+
+        JavaScript mein preventDefault() se hum is default behavior ko
+        rok sakte hain.
+    -->
+
+    <form action="" id="form">
+
+        <!-- ========================================================
+             2. Name Input Field
+             ======================================================== -->
+
+        <div>
+            <label for="name">Name</label>
+
+            <!--
+                type="text":
+                User normal text enter kar sakta hai.
+
+                id="name":
+                JavaScript mein document.querySelector("#name") se
+                is input ko select kar sakte hain.
+
+                placeholder:
+                Jab input empty hota hai tab ek temporary hint show hota hai.
+
+                IMPORTANT: placeholder aur value alag hote hain.
+
+                value:
+                Input ki actual value set karta hai.
+
+                placeholder:
+                Sirf user ko hint dikhata hai.
+
+                Tumhara existing comment:
+                value ek by default hai jab user kuch nahi dalega tho bo khud set ho jayega
+
+                Is explanation mein ek correction samajhna:
+
+                value attribute input ki initial/default value set karta hai.
+                Ye sirf tab set nahi hoti jab user kuch nahi dalta.
+
+                Agar user baad mein input change karta hai toh current
+                value user ke input ke according change ho sakti hai.
+
+                WRONG:
+                <input type="text" placeholder="Enter name">
+
+                Agar tum soch rahe ho ki placeholder actual form value hai,
+                toh ye galat hai.
+
+                CORRECT:
+                <input type="text" value="Sakir">
+
+                Is example mein Sakir initial value hogi.
+
+                Agar user value ko edit karega toh value bhi change ho jayegi.
+            -->
+
+            <input type="text" id="name" placeholder="Enter you name ">
+
+            <!--
+                Ye tumhara original commented code hai.
+
+                Is example mein value="sakir" input ki initial value set karega.
+
+                Placeholder aur value ko confuse mat karna.
+            -->
+
+            <!-- value ek by default hai jab user kuch nahi dalega tho bo khud set ho jayega  -->
+            <!-- <input type="text" id="name" placeholder="Enter you name "value="sakir"> -->
+        </div>
+
+
+        <!-- ========================================================
+             3. Email Input Field
+             ======================================================== -->
+
+        <div>
+            <label for="email">Email</label>
+
+            <!--
+                type="email":
+
+                Browser ko batata hai ki user se email address lena hai.
+
+                Browser basic email format validation provide karta hai.
+
+                Example:
+                sakir@gmail.com
+
+                WRONG:
+                type="text" use karne par browser ko ye information nahi
+                milegi ki input email ke liye hai.
+
+                CORRECT:
+                type="email" use karna.
+
+                IMPORTANT:
+                type="email" complete email verification nahi karta.
+                Ye sirf basic format check karta hai.
+            -->
+
+            <input type="email" id="email" placeholder="Enter you email ">
+        </div>
+
+
+        <!-- ========================================================
+             4. Password Input Field
+             ======================================================== -->
+
+        <div>
+            <label for="password">Password</label>
+
+            <!--
+                type="password":
+
+                User jo text type karta hai, browser use password field
+                ki tarah visually hide karta hai.
+
+                IMPORTANT:
+                Password field ka matlab ye nahi ki password automatically
+                secure ho gaya.
+
+                Real application mein password ko HTTPS ke through backend
+                par bhejna aur securely hash karna zaroori hota hai.
+            -->
+
+            <input type="password" id="password" placeholder="Enter you password ">
+        </div>
+
+
+        <!--
+            ============================================================
+            5. Password Hint
+            ============================================================
+
+            Ye paragraph user ko password ke liye ek instruction deta hai.
+
+            class="hidden" ki wajah se page load hone par ye hidden rahega.
+
+            JavaScript mein:
+            passwordHint.classList.remove("hidden")
+            se hint visible hoga.
+
+            passwordHint.classList.add("hidden")
+            se hint dobara hide hoga.
+
+            IMPORTANT:
+            Is paragraph mein likha hai ki password kam se kam 8 characters
+            ka hona chahiye.
+
+            Lekin sirf hint dikhane se password validation nahi hoti.
+
+            Validation ke liye password ki actual length check karni hoti hai.
+
+            Tumhare current code mein focus aur blur events ke through
+            sirf hint show/hide ho raha hai.
+        -->
+
+        <p id="password-hint" class="hidden">Must be at least 8 character</p>
+
+
+        <!-- ========================================================
+             6. Bio Textarea
+             ======================================================== -->
+
+        <div>
+            <label for="bio">Bio</label>
+
+            <!--
+                textarea ka use multiple lines ka text enter karne ke liye hota hai.
+
+                Examples:
+                - User Bio
+                - Address
+                - Feedback
+                - Description
+
+                IMPORTANT:
+                textarea aur input mein difference hota hai.
+
+                input:
+                Mostly single-line input ke liye.
+
+                textarea:
+                Multiple-line text ke liye.
+
+                TUMHARE CODE MEIN EK MISTAKE:
+
+                type="bio" textarea ka valid standard attribute nahi hai.
+
+                Browser is attribute ko textarea ka input type banane ke
+                liye use nahi karta.
+
+                WRONG:
+                <textarea type="bio"></textarea>
+
+                CORRECT:
+                <textarea id="bio"></textarea>
+
+                Agar maximum characters ki limit lagani ho toh:
+                maxlength="150"
+
+                Lekin dhyan rahe:
+                Tumhare current code mein maxlength attribute nahi hai.
+                Isliye JavaScript ka Limit variable character limit ko
+                calculate karta hai, lekin user ko typing se nahi rokta.
+            -->
+
+            <textarea type="bio" id="bio" placeholder="Enter you bio... "></textarea>
+
+
+            <!--
+                Ye paragraph character counter ke liye use ho raha hai.
+
+                JavaScript is paragraph ka text dynamically update karegi.
+
+                Example:
+                1500 / 1490 characters remaining
+
+                Iske liye hum textContent property use kar rahe hain.
+            -->
+
+            <p id="charCount">150 chahrecter reamining</p>
+        </div>
+
+
+        <!-- ========================================================
+             7. Checkbox
+             ======================================================== -->
+
+        <div>
+
+            <!--
+                Checkbox ka use kisi option ko select/deselect karne ke liye hota hai.
+
+                Examples:
+                - Terms and Conditions accept karna
+                - Remember Me
+                - Notifications enable karna
+
+                IMPORTANT:
+                Checkbox ki value aur checked property alag hain.
+
+                checkbox.value:
+                Checkbox ka assigned value return karta hai.
+
+                checkbox.checked:
+                Checkbox selected hai ya nahi, ye batata hai.
+
+                checked property boolean return karti hai.
+
+                Checked hone par: true
+                Unchecked hone par: false
+
+                WRONG:
+                checkbox.value se ye check karna ki checkbox selected hai ya nahi.
+
+                CORRECT:
+                checkbox.checked use karna.
+            -->
+
+            <input type="checkbox" id="checkbox">
+
+            <label for="checkbox">I agree to the terms and conditions</label>
+        </div>
+
+
+        <!-- ========================================================
+             8. Select Dropdown
+             ======================================================== -->
+
+        <div>
+            <label for="country">select your country</label>
+
+            <!--
+                select element dropdown create karta hai.
+
+                option elements dropdown ke individual choices hote hain.
+
+                name="country":
+                Form submit hone par field ka name country hoga.
+
+                id="country":
+                JavaScript mein is dropdown ko select karne ke liye use hota hai.
+
+                option value:
+                Jab user koi option select karta hai toh country.value
+                us selected option ki value return karta hai.
+
+                Example:
+                India select karne par country.value = "India"
+
+                IMPORTANT:
+                Select element ke liye change event commonly use kiya jata hai.
+
+                input event bhi modern browsers mein select par fire hota hai,
+                lekin selection change ko handle karne ke liye change event
+                zyada common aur readable approach hai.
+            -->
+
+            <select name="country" id="country">
+                <option value="India">India</option>
+                <option value="UAE">UAE</option>
+                <option value="Us">Us</option>
+                <option value="Uk">Uk</option>
+            </select>
+        </div>
+
+
+        <!-- ========================================================
+             9. Submit Button
+             ======================================================== -->
+
+        <button id="btn" type="submit">Login</button>
+
+        <!--
+            type="submit":
+
+            Is button par click karne se form submit event trigger hota hai.
+
+            IMPORTANT:
+            Submit event ko form par listen karna better hota hai,
+            sirf button ke click par nahi.
+
+            Kyu?
+
+            Kyunki form keyboard se Enter press karke bhi submit ho sakta hai.
+
+            Isliye form.addEventListener("submit", ...) use karte hain.
+        -->
+
+    </form>
+
+
+    <script>
+
+        // ============================================================
+        // 10. DOM Element Selection
+        // ============================================================
+
+        /*
+            DOM ka full form Document Object Model hai.
+
+            Browser HTML document ko objects ki form mein represent karta hai.
+
+            document.querySelector() ka use HTML element ko select karne
+            ke liye hota hai.
+
+            Syntax:
+            document.querySelector("CSS Selector")
+
+            Example:
+            document.querySelector("#form")
+
+            # ka matlab ID selector hota hai.
+
+            IMPORTANT:
+            Agar matching element nahi milta toh querySelector() null return karta hai.
+        */
+
+        const form = document.querySelector("#form")
+
+
+        // ============================================================
+        // 11. Button Click Event ka Example
+        // ============================================================
+
+        /*
+            Ye tumhara original commented code hai.
+
+            Is example mein button ko select karke us par click event
+            attach kiya gaya tha.
+
+            e ek event object hai.
+
+            preventDefault() browser ke default action ko rokta hai.
+
+            Tumhare button ka type submit hai.
+            Isliye click karne par form submit hone ka default behavior hota hai.
+
+            Is example mein preventDefault() us default behavior ko rokega.
+
+            console.log("hi") console mein hi print karega.
+
+            IMPORTANT:
+            Button click aur form submit same event nahi hain.
+
+            Button par click event click ko handle karta hai.
+            Form par submit event form submission ko handle karta hai.
+
+            Form submission ke liye submit event zyada suitable hai.
+        */
+
+        // const btn = document.querySelector("#btn")
+        // btn.addEventListener("click",(e)=>{
+        //     e.preventDefault()
+        //     console.log("hi")
+        // })
+
+
+        // ============================================================
+        // 12. Submit Event aur preventDefault()
+        // ============================================================
+
+        /*
+            Submit event tab trigger hota hai jab form submit kiya jata hai.
+
+            Form submit karne ke tarike:
+            1. Submit button par click karna.
+            2. Kuch forms mein input ke andar Enter press karna.
+
+            preventDefault():
+
+            Ye browser ke default action ko rokta hai.
+
+            Is example mein:
+            - Form submit event trigger hoga.
+            - preventDefault() normal form submission rokega.
+            - console mein "hi" print hoga.
+
+            WRONG:
+            Agar tum chahte ho ki form submit hone par page reload na ho,
+            lekin preventDefault() nahi lagate, toh browser normal form
+            submission perform kar sakta hai.
+
+            CORRECT:
+            e.preventDefault() use karna.
+
+            IMPORTANT:
+            preventDefault() event propagation ko nahi rokta.
+            Propagation rokne ke liye stopPropagation() hota hai.
+        */
+
+        // Submit event ,preventDefault()
+        // form.addEventListener("submit",(e)=>{
+        //     e.preventDefault()
+        //     console.log("hi")
+        // })
+
+
+        // ============================================================
+        // 13. Form Se Multiple Input Values Lena
+        // ============================================================
+
+        /*
+            Input element ki current value lene ke liye .value property use hoti hai.
+
+            Example:
+            document.querySelector("#name").value
+
+            Isse name input mein user ne jo text enter kiya hai woh milega.
+
+            Isi tarah:
+            password input se password.value
+            email input se email.value
+
+            Tumhare original example mein teen values console mein print hoti hain.
+
+            IMPORTANT:
+            .value hamesha string return karta hai, chahe input mein
+            number type ka data ho.
+
+            WRONG:
+            input.text
+
+            CORRECT:
+            input.value
+        */
+
+        // form.addEventListener("submit", (e) => {
+        //     e.preventDefault()
+        //     const name = document.querySelector("#name").value
+        //     const password = document.querySelector("#password").value
+        //     const email = document.querySelector("#email").value
+        //     console.log(name, password, email)
+        // })
+
+
+        // ============================================================
+        // 14. Input Ko Alag Variable Mein Store Karna
+        // ============================================================
+
+        /*
+            document.querySelector("#name") ko baar-baar likhne ke bajaye
+            hum ek variable mein store kar sakte hain.
+
+            Isse code readable hota hai aur same element ko dobara select
+            karne ki zaroorat nahi padti.
+
+            userName variable mein HTML ka name input element store hai.
+
+            IMPORTANT:
+            userName aur userName.value same nahi hain.
+
+            userName:
+            Pura HTML input element.
+
+            userName.value:
+            Us input ke andar currently entered text.
+        */
+
+        // const userName = document.querySelector("#name")
+
+        // form.addEventListener("submit", (e) => {
+        //     e.preventDefault()
+
+        //     const password = document.querySelector("#password").value
+        //     const email = document.querySelector("#email").value
+        //     console.log({name : userName.value, password, email})
+        // })
+
+
+        // ============================================================
+        // 15. Input Event ka Example
+        // ============================================================
+
+        /*
+            Input event tab trigger hota hai jab user input ki value change karta hai.
+
+            Examples:
+            - Keyboard se typing
+            - Text delete karna
+            - Text paste karna
+
+            Input event real-time feedback dene ke liye useful hai.
+
+            Examples:
+            - Live search
+            - Character counter
+            - Form validation
+            - Live preview
+
+            IMPORTANT:
+            Input event har keyboard key press par hi depend nahi karta.
+            Paste aur doosre input changes par bhi fire ho sakta hai.
+        */
+
+        // // input event 
+        // // keystroke
+        // userName.addEventListener("input",(e)=>{
+        //     console.log(userName.value)
+        // })
+
+
+        // ============================================================
+        // 16. Baaki HTML Elements Ko Select Karna
+        // ============================================================
+
+        /*
+            Ab hum form ke alag-alag elements ko JavaScript mein select
+            kar rahe hain.
+
+            Har variable ek specific HTML element ko represent karta hai.
+
+            userName:
+            Name input element.
+
+            bio:
+            Textarea element.
+
+            charCount:
+            Character counter paragraph.
+
+            chackbox:
+            Checkbox element.
+
+            country:
+            Select dropdown.
+
+            passwordHint:
+            Password hint paragraph.
+
+            password:
+            Password input element.
+
+            IMPORTANT:
+            JavaScript mein variable ka naam tum khud choose kar sakte ho.
+
+            Lekin spelling consistent rakhna zaroori hai.
+        */
+
+        const userName = document.querySelector("#name")
+        const bio = document.querySelector("#bio")
+        const charCount = document.querySelector("#charCount")
+        const chackbox = document.querySelector("#checkbox")
+        const country = document.querySelector("#country")
+        const passwordHint = document.querySelector("#password-hint")
+         const password = document.querySelector("#password")
+
+
+        // ============================================================
+        // 17. Main Form Submit Event
+        // ============================================================
+
+        /*
+            Yahan form par submit event attach kiya gaya hai.
+
+            Step-by-step execution:
+
+            Step 1:
+            User Login button par click karta hai.
+
+            Step 2:
+            Form ka submit event trigger hota hai.
+
+            Step 3:
+            Event object e callback function ko milta hai.
+
+            Step 4:
+            e.preventDefault() browser ka default form submission rokta hai.
+
+            Step 5:
+            Email input se value read hoti hai.
+
+            Step 6:
+            Object banakar name, password aur email console mein print hote hain.
+
+            IMPORTANT:
+            userName.value:
+            Name input ki current value.
+
+            password.value:
+            Password input ki current value.
+
+            email:
+            Email input ki current value, kyunki yahan .value use kiya gaya hai.
+
+            Object shorthand:
+
+            { email }
+
+            Ye { email: email } ke barabar hota hai.
+
+            WRONG:
+            console.log(userName)
+
+            Isse input element milega, user ka entered text nahi.
+
+            CORRECT:
+            console.log(userName.value)
+
+            SECURITY WARNING:
+            Learning ke liye console mein password print kiya ja sakta hai.
+            Real application mein password ko console mein log nahi karna chahiye.
+        */
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault()
+
+            // const password = document.querySelector("#password").value
+            const email = document.querySelector("#email").value
+            console.log({ name: userName.value, password:password.value, email })
+        })
+
+
+        // ============================================================
+        // 18. Character Limit Variable
+        // ============================================================
+
+        /*
+            Limit variable mein maximum character count ki value store hai.
+
+            const ka matlab hai ki variable ko dobara assign nahi kar sakte.
+
+            Tumhare code mein:
+            Limit = 1500
+
+            Lekin HTML paragraph mein starting text 150 characters remaining
+            dikhata hai.
+
+            IMPORTANT: Yahan tumhare code mein ek mismatch hai.
+
+            HTML:
+            150 characters remaining
+
+            JavaScript:
+            Limit = 1500
+
+            Isliye page load hone ke baad JavaScript 1500 characters remaining
+            show karegi.
+
+            Is code mein 1500 sirf calculation ki limit hai.
+
+            Ye user ko 1500 se zyada type karne se nahi rokta.
+
+            Kyu?
+            Kyunki textarea mein maxlength attribute nahi hai.
+
+            WRONG:
+            Sirf JavaScript mein Limit define karne se browser typing
+            automatically restrict nahi karta.
+
+            CORRECT CONCEPT:
+            HTML maxlength attribute user ke input ki maximum length
+            restrict karne ke liye use hota hai.
+
+            Lekin tumhara original code yahan unchanged rakha gaya hai.
+        */
+
+        const Limit = 1500
+
+
+        // ============================================================
+        // 19. Initial Character Count
+        // ============================================================
+
+        /*
+            textContent property ka use kisi element ka text read ya update
+            karne ke liye hota hai.
+
+            Yahan hum charCount paragraph ka text update kar rahe hain.
+
+            Template literal:
+            Backticks (` `) ke andar JavaScript expression ko ${} se
+            insert kar sakte hain.
+
+            Example:
+            const name = "Sakir"
+            `Hello ${name}`
+
+            Output:
+            Hello Sakir
+
+            Tumhare code mein:
+            Limit ki value 1500 hai.
+
+            Isliye page load par:
+            1500 characters remaining
+
+            show hoga.
+        */
+
+        charCount.textContent = ` ${Limit} chahrecter reamining`
+
+
+        // ============================================================
+        // 20. Bio Input Event aur Character Counter
+        // ============================================================
+
+        /*
+            Bio textarea par input event attach kiya gaya hai.
+
+            Jab user bio mein kuch type, delete ya paste karega,
+            input event trigger hoga.
+
+            Har input change par callback function execute hoga.
+
+            e:
+            Event object.
+
+            Lekin is example mein hum e ka use nahi kar rahe hain.
+            Hum directly bio variable se value read kar rahe hain.
+
+            bio.value:
+            Textarea ke andar entered text.
+
+            bio.value.length:
+            Entered text mein total characters ki sankhya.
+
+            Example:
+            bio.value = "Hello"
+
+            bio.value.length = 5
+
+            Character calculation:
+
+            Limit = 1500
+            bio.value.length = 10
+
+            Remaining = 1500 - 10
+            Remaining = 1490
+
+            IMPORTANT:
+            length JavaScript string ki UTF-16 code units count karta hai.
+            Har visible emoji ya complex character hamesha ek unit nahi hota.
+
+            Tumhare code mein reamining variable remaining characters
+            calculate karta hai.
+
+            Phir textContent se paragraph update hota hai.
+
+            WRONG:
+            charCount.innerHTML ka use karna jab sirf plain text update karna ho.
+
+            CORRECT:
+            textContent use karna.
+        */
+
+        bio.addEventListener("input", (e) => {
+            const reamining = Limit - bio.value.length;
+
+            // console.log(reamining)
+
+            /*
+                Yahan tum Limit aur remaining dono values show kar rahe ho.
+
+                Example:
+                Limit = 1500
+                Remaining = 1490
+
+                Output:
+                1500 / 1490 chahrecter reamining
+
+                Ye original calculation hai.
+            */
+
+            charCount.textContent = `${Limit} / ${reamining} chahrecter reamining`
+        })
+
+
+        // ============================================================
+        // 21. Change Event
+        // ============================================================
+
+        /*
+            Change event tab trigger hota hai jab input ki value commit hoti hai.
+
+            Text input mein aam taur par user field se bahar jaane par
+            change event fire hota hai, agar value change hui ho.
+
+            Example:
+            1. Name field par click karo.
+            2. Sakir type karo.
+            3. Kisi doosre element par click karo.
+            4. Change event trigger ho sakta hai.
+
+            IMPORTANT:
+            Agar user bina value change kiye field se bahar chala jata hai,
+            toh change event trigger nahi hota.
+
+            Input vs Change:
+
+            input:
+            Value change hote hi event trigger hota hai.
+
+            change:
+            Value commit hone par event trigger hota hai.
+
+            Practical use:
+
+            input:
+            Live character counter aur live validation.
+
+            change:
+            User ke final selection ya committed value ko handle karna.
+        */
+
+        //change event
+        // input event  vs change event
+
+
+        userName.addEventListener("change", (e) => {
+            console.log("chnage event", userName.value)
+        })
+
+
+        // ============================================================
+        // 22. Name Input Event
+        // ============================================================
+
+        /*
+            Yahan same userName input par input event attach kiya gaya hai.
+
+            Ab name field mein typing karne par har value change ke saath
+            console mein current value print hogi.
+
+            Example:
+
+            User type karta hai:
+            S
+            Sa
+            Sak
+            Saki
+            Sakir
+
+            Console mein har updated value show hogi.
+
+            IMPORTANT:
+            Ek hi element par multiple different event listeners attach
+            kar sakte hain.
+
+            Is example mein:
+            - change event alag kaam kar raha hai.
+            - input event alag kaam kar raha hai.
+        */
+
+        userName.addEventListener("input", (e) => {
+            console.log("Input event", userName.value)
+        })
+
+
+        // ============================================================
+        // 23. Checkbox Input Event
+        // ============================================================
+
+        /*
+            Yahan checkbox par input event attach kiya gaya hai.
+
+            Checkbox ki state change hone par event trigger hota hai.
+
+            checked property:
+
+            Checkbox selected hai:
+            true
+
+            Checkbox selected nahi hai:
+            false
+
+            Example:
+
+            User checkbox select karta hai:
+            console.log(chackbox.checked)
+            Output: true
+
+            User checkbox unselect karta hai:
+            Output: false
+
+            IMPORTANT:
+            Checkbox ke liye change event commonly use kiya jata hai.
+
+            input event bhi checkbox ke state change par modern browsers
+            mein fire hota hai.
+
+            Tumhare original code mein input event use hua hai.
+
+            Isliye ise automatically wrong nahi kahenge.
+
+            WRONG:
+            chackbox.value se selected/unselected state check karna.
+
+            CORRECT:
+            chackbox.checked se boolean state check karna.
+        */
+
+        chackbox.addEventListener("input", (e) => {
+
+            //    console.log("checkbox")
+
+            console.log(chackbox.checked)
+        })
+
+
+        // ============================================================
+        // 24. Select Element ka Input Event
+        // ============================================================
+
+        /*
+            Yahan country dropdown par input event attach kiya gaya hai.
+
+            Jab user dropdown mein selection change karta hai,
+            input event modern browsers mein fire ho sakta hai.
+
+            country.value:
+            Currently selected option ki value return karta hai.
+
+            Example:
+            India select hai toh "India" return hoga.
+            UAE select hai toh "UAE" return hoga.
+
+            IMPORTANT:
+            Select element mein checked property nahi hoti.
+
+            Tumhara commented code:
+            country.checked
+
+            Ye undefined return karega, kyunki select element ke paas
+            checked property nahi hoti.
+
+            WRONG:
+            console.log(country.checked)
+
+            CORRECT:
+            console.log(country.value)
+
+            Select dropdown ki selected value lene ke liye value use karo.
+        */
+
+        country.addEventListener("input", (e) => {
+
+            // console.log(country.checked)//undifind
+
+            console.log(country.value)
+        })
+
+
+        // ============================================================
+        // 25. Select Element ka Change Event
+        // ============================================================
+
+        /*
+            Yahan same country dropdown par change event attach kiya gaya hai.
+
+            Jab user dropdown mein doosri option select karta hai,
+            change event trigger hota hai.
+
+            Example:
+
+            India se UAE select kiya.
+
+            Console:
+            UAE
+
+            IMPORTANT:
+            Tumne same element par input aur change dono listeners lagaye hain.
+
+            Isliye ek selection change par dono events ke logs aa sakte hain.
+
+            Practical projects mein select dropdown ke liye change event
+            sabse common choice hai.
+        */
+
+        country.addEventListener("change", (e) => {
+
+            console.log(country.value)
+        })
+
+
+        // ============================================================
+        // 26. Focus Event
+        // ============================================================
+
+        /*
+            Focus ka matlab hai ki kisi input ya focusable element ko
+            currently keyboard/mouse interaction ke liye select kiya gaya hai.
+
+            Example:
+            User name input par click karta hai.
+
+            Tab userName input par focus event trigger hota hai.
+
+            Focus event ke common use cases:
+
+            - Input field highlight karna.
+            - Help message show karna.
+            - Input ke related instructions dikhana.
+            - Form field par user ka attention lana.
+
+            IMPORTANT:
+            Focus event sirf mouse click se nahi hota.
+            Keyboard ke Tab key se bhi focus aa sakta hai.
+        */
+
+        //focus
+        userName.addEventListener("focus", (e) => {
+            console.log("focus")
+        })
+
+
+        // ============================================================
+        // 27. Blur Event
+        // ============================================================
+
+        /*
+            Blur ka matlab hai ki element ka focus chala gaya.
+
+            Example:
+            1. Name input par click karo.
+            2. Name input focused hoga.
+            3. Ab kisi doosre input ya element par click karo.
+            4. Name input se focus hat jayega.
+            5. Blur event trigger hoga.
+
+            Focus aur Blur opposite concepts hain.
+
+            Focus:
+            Element par focus aana.
+
+            Blur:
+            Element se focus hatna.
+
+            Practical use:
+            - Field validation.
+            - Error message show/hide karna.
+            - Input field ke help text ko manage karna.
+        */
+
+        //blur
+        userName.addEventListener("blur", (e) => {
+            console.log("blur")
+        })
+
+
+        // ============================================================
+        // 28. Password Focus Event
+        // ============================================================
+
+        /*
+            Jab user password input par focus karega,
+            tab password ka focus event trigger hoga.
+
+            passwordHint.classList.remove("hidden"):
+
+            classList:
+            Element ki CSS classes ko manage karne ke liye use hota hai.
+
+            remove():
+            Kisi existing class ko remove karta hai.
+
+            Yahan hidden class remove ho rahi hai.
+
+            hidden class remove hote hi CSS ka display: none apply nahi rahega.
+
+            Isliye password hint visible ho jayega.
+
+            IMPORTANT:
+            classList.remove() class ko remove karta hai.
+            Ye poora HTML element delete nahi karta.
+        */
+
+        //focus
+        password.addEventListener("focus", (e) => {
+            passwordHint.classList.remove("hidden")
+        })
+
+
+        // ============================================================
+        // 29. Password Blur Event
+        // ============================================================
+
+        /*
+            Jab user password input se focus hata dega,
+            tab blur event trigger hoga.
+
+            passwordHint.classList.add("hidden"):
+
+            add():
+            Element par CSS class add karta hai.
+
+            Yahan hidden class dobara add ho rahi hai.
+
+            CSS mein hidden class ke andar:
+            display: none;
+
+            Isliye password hint hide ho jayega.
+
+            IMPORTANT:
+            Is current code mein hint password ki length check nahi karta.
+
+            Ye sirf password field par focus aane aur hatne par show/hide hota hai.
+
+            Iska matlab:
+            - Password empty ho tab bhi focus par hint show hoga.
+            - Password 8 characters ka ho tab bhi focus par hint show hoga.
+            - Field se bahar jaane par hint hide hoga.
+
+            Password ki actual length validation is code mein abhi nahi hai.
+
+            WRONG:
+            Sirf hint show karne ko password validation samajhna.
+
+            CORRECT CONCEPT:
+            Password ki length check karna aur uske result ke basis par
+            valid/invalid feedback dena.
+
+            Note:
+            Ye correction explanation hai. Tumhara original JavaScript
+            statement bilkul unchanged rakha gaya hai.
+        */
+
+        //blur ka matlab unfocus
+        password.addEventListener("blur", (e) => {
+            passwordHint.classList.add("hidden")
+        })
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Handling</title>
+
+    <style>
+        .hidden {
+            display: none;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Form Handling</h1>
+
+    <!-- ========================================================= -->
+    <!-- FORM HTML -->
+    <!-- ========================================================= -->
+
+    <form action="" id="form">
+
+        <!-- ================= NAME FIELD ================= -->
+
+        <div>
+            <label for="name">Name</label>
+
+            <input type="text" id="name" placeholder="Enter your name">
+
+            <!-- Yaha name validation ka error show hoga -->
+            <span class="error-massage error"></span>
+        </div>
+
+
+        <!-- ================= EMAIL FIELD ================= -->
+
+        <div>
+            <label for="email">Email</label>
+
+            <input type="email" id="email" placeholder="Enter your email">
+
+            <!-- Yaha email validation ka error show hoga -->
+            <span class="error-massage error"></span>
+        </div>
+
+
+        <!-- ================= PASSWORD FIELD ================= -->
+
+        <div>
+            <label for="password">Password</label>
+
+            <input type="password" id="password" placeholder="Enter your password">
+
+            <!-- Yaha password validation ka error show hoga -->
+            <span class="error-massage error"></span>
+        </div>
+
+        <!-- Password par focus karne par hint show hoga -->
+        <p id="password-hint" class="hidden">
+            Password must be at least 8 characters.
+        </p>
+
+
+        <!-- ================= BIO FIELD ================= -->
+
+        <div>
+            <label for="bio">Bio</label>
+
+            <textarea id="bio" placeholder="Enter your bio..." maxlength="150"></textarea>
+
+            <!-- User ko remaining characters dikhayenge -->
+            <p id="charCount">150 characters remaining</p>
+
+            <!-- Yaha bio validation ka error show hoga -->
+            <span class="error-massage error"></span>
+        </div>
+
+
+        <!-- ================= CHECKBOX FIELD ================= -->
+
+        <div>
+            <input type="checkbox" id="checkbox">
+
+            <label for="checkbox">
+                I agree to the terms and conditions
+            </label>
+
+            <!-- Yaha checkbox validation ka error show hoga -->
+            <span class="error-massage error"></span>
+        </div>
+
+
+        <!-- ================= COUNTRY FIELD ================= -->
+
+        <div>
+            <label for="country">Select your country</label>
+
+            <select name="country" id="country">
+
+                <!-- Empty value ka matlab abhi country select nahi hui -->
+                <option value="" selected disabled>
+                    Select your country
+                </option>
+
+                <option value="India">India</option>
+                <option value="UAE">UAE</option>
+                <option value="US">US</option>
+                <option value="UK">UK</option>
+
+            </select>
+
+            <!-- Yaha country validation ka error show hoga -->
+            <span class="error-massage error"></span>
+        </div>
+
+
+        <!-- ================= SUBMIT BUTTON ================= -->
+
+        <button id="btn" type="submit">Login</button>
+
+        <!-- Form successfully validate hone par message show hoga -->
+        <h3 id="success-message" class="hidden success">
+            Form submitted successfully!
+        </h3>
+
+    </form>
+
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================================================= -->
+
+    <script>
+
+        // =========================================================
+        // 1. HTML ELEMENTS SELECT KARNA
+        // =========================================================
+
+        // Sabhi HTML elements ko JavaScript mein select kar rahe hain.
+
+        const form = document.querySelector("#form");
+
+        const userName = document.querySelector("#name");
+
+        const email = document.querySelector("#email");
+
+        const password = document.querySelector("#password");
+
+        const bio = document.querySelector("#bio");
+
+        const charCount = document.querySelector("#charCount");
+
+        const checkbox = document.querySelector("#checkbox");
+
+        const country = document.querySelector("#country");
+
+        const passwordHint = document.querySelector("#password-hint");
+
+        const successMessage = document.querySelector("#success-message");
+
+
+        // =========================================================
+        // 2. COMMON SHOW ERROR FUNCTION
+        // =========================================================
+
+        // Is function ka kaam kisi bhi input ke niche error message
+        // show karna hai.
+        //
+        // input:
+        // Jis input mein error aaya hai.
+        //
+        // errorMessage:
+        // User ko kaunsa error message dikhana hai.
+        //
+        // parentElement:
+        // Input ka direct parent div select karega.
+        //
+        // querySelector:
+        // Us div ke andar error-massage class wala span dhundhega.
+
+        function showError(input, errorMessage) {
+
+            input.parentElement.querySelector(".error-massage").textContent = errorMessage;
+
+        }
+
+
+        // =========================================================
+        // 3. COMMON CLEAR ERROR FUNCTION
+        // =========================================================
+
+        // Jab input valid ho jayega tab uska error message clear hoga.
+
+        function clearError(input) {
+
+            input.parentElement.querySelector(".error-massage").textContent = "";
+
+        }
+
+
+        // =========================================================
+        // 4. NAME VALIDATION
+        // =========================================================
+
+        // Name ke liye validation rules:
+        //
+        // 1. Name empty nahi hona chahiye.
+        // 2. Name minimum 3 characters ka hona chahiye.
+
+        function validateName(userName) {
+
+            // trim() starting aur ending ke extra spaces remove karta hai.
+            const nameValue = userName.value.trim();
+
+
+            // Check 1: User ne name enter kiya hai ya nahi.
+
+            if (nameValue.length === 0) {
+
+                showError(userName, "Please enter your name.");
+
+                return false;
+            }
+
+
+            // Check 2: Name mein minimum 3 characters hone chahiye.
+
+            if (nameValue.length < 3) {
+
+                showError(userName, "Name must be at least 3 characters.");
+
+                return false;
+            }
+
+
+            // Agar dono conditions pass ho gayi toh error clear kar do.
+
+            clearError(userName);
+
+            return true;
+
+        }
+
+
+        // =========================================================
+        // 5. EMAIL VALIDATION
+        // =========================================================
+
+        // Email ke liye validation rules:
+        //
+        // 1. Email empty nahi hona chahiye.
+        // 2. Email ka format valid hona chahiye.
+        //
+        // Example:
+        // sakir@gmail.com       Valid
+        // sakirgmail.com        Invalid
+        // sakir@                Invalid
+
+        function validateEmail(email) {
+
+            const emailValue = email.value.trim();
+
+
+            // Check 1: Email empty hai ya nahi.
+
+            if (emailValue.length === 0) {
+
+                showError(email, "Please enter your email.");
+
+                return false;
+            }
+
+
+            // Check 2: Email format check karne ke liye Regular Expression.
+            //
+            // ^        = String ki starting
+            // [^\s@]+  = Ek ya zyada characters, space aur @ ke bina
+            // @        = Email mein @ hona zaroori hai
+            // \.       = Dot hona zaroori hai
+            // $        = String ka end
+            //
+            // Ye basic format validation hai, email address ke
+            // actual existence ki guarantee nahi deta.
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+            if (!emailPattern.test(emailValue)) {
+
+                showError(email, "Please enter a valid email address.");
+
+                return false;
+            }
+
+
+            // Email valid hai toh error clear kar do.
+
+            clearError(email);
+
+            return true;
+
+        }
+
+
+        // =========================================================
+        // 6. PASSWORD VALIDATION
+        // =========================================================
+
+        // Password ke liye validation rule:
+        //
+        // Password minimum 8 characters ka hona chahiye.
+        //
+        // Yaha trim() use nahi kar rahe hain kyunki password mein
+        // spaces bhi valid characters ho sakte hain.
+
+        function validatePassword(password) {
+
+            const passwordValue = password.value;
+
+
+            // Check 1: Password empty hai ya nahi.
+
+            if (passwordValue.length === 0) {
+
+                showError(password, "Please enter your password.");
+
+                return false;
+            }
+
+
+            // Check 2: Password ki length minimum 8 honi chahiye.
+
+            if (passwordValue.length < 8) {
+
+                showError(password, "Password must be at least 8 characters.");
+
+                return false;
+            }
+
+
+            // Password valid hai toh error clear kar do.
+
+            clearError(password);
+
+            return true;
+
+        }
+
+
+        // =========================================================
+        // 7. BIO VALIDATION
+        // =========================================================
+
+        // Bio ke liye validation rules:
+        //
+        // 1. Bio empty nahi hona chahiye.
+        // 2. Bio maximum 150 characters ka ho sakta hai.
+        //
+        // HTML mein maxlength="150" bhi lagaya hai.
+        // Isse user 150 se zyada characters type nahi kar payega.
+
+        function validateBio(bio) {
+
+            const bioValue = bio.value;
+
+
+            // Check 1: Bio empty hai ya sirf spaces hain.
+
+            if (bioValue.trim().length === 0) {
+
+                showError(bio, "Please enter your bio.");
+
+                return false;
+            }
+
+
+            // Check 2: Bio ki maximum length 150 honi chahiye.
+
+            if (bioValue.length > 150) {
+
+                showError(bio, "Bio cannot exceed 150 characters.");
+
+                return false;
+            }
+
+
+            // Bio valid hai toh error clear kar do.
+
+            clearError(bio);
+
+            return true;
+
+        }
+
+
+        // =========================================================
+        // 8. CHECKBOX VALIDATION
+        // =========================================================
+
+        // Checkbox ke liye validation rule:
+        //
+        // User ko Terms and Conditions accept karna zaroori hai.
+        //
+        // checked:
+        // true  = Checkbox selected hai.
+        // false = Checkbox selected nahi hai.
+
+        function validateCheckbox(checkbox) {
+
+            if (!checkbox.checked) {
+
+                showError(checkbox, "Please accept the terms and conditions.");
+
+                return false;
+            }
+
+
+            // Checkbox checked hai toh error clear kar do.
+
+            clearError(checkbox);
+
+            return true;
+
+        }
+
+
+        // =========================================================
+        // 9. COUNTRY VALIDATION
+        // =========================================================
+
+        // Country ke liye validation rule:
+        //
+        // User ko country select karna zaroori hai.
+        //
+        // value:
+        // Select ki hui option ki value return karta hai.
+        //
+        // Agar value empty hai toh user ne country select nahi ki.
+
+        function validateCountry(country) {
+
+            if (country.value === "") {
+
+                showError(country, "Please select your country.");
+
+                return false;
+            }
+
+
+            // Country select ho gayi toh error clear kar do.
+
+            clearError(country);
+
+            return true;
+
+        }
+
+
+        // =========================================================
+        // 10. BIO CHARACTER COUNTER
+        // =========================================================
+
+        // User jaise-jaise bio type karega waise-waise remaining
+        // characters update honge.
+        //
+        // Total allowed characters = 150
+        // Remaining characters = 150 - typed characters
+
+        bio.addEventListener("input", () => {
+
+            const remainingCharacters = 150 - bio.value.length;
+
+            charCount.textContent = `${remainingCharacters} characters remaining`;
+
+        });
+
+
+        // =========================================================
+        // 11. PASSWORD HINT - FOCUS EVENT
+        // =========================================================
+
+        // Focus event tab chalta hai jab user kisi input par click
+        // karta hai ya keyboard se us input mein aata hai.
+        //
+        // Password input par focus hone par hint show hoga.
+
+        password.addEventListener("focus", () => {
+
+            passwordHint.classList.remove("hidden");
+
+        });
+
+
+        // =========================================================
+        // 12. PASSWORD HINT - BLUR EVENT
+        // =========================================================
+
+        // Blur event tab chalta hai jab user password input se
+        // bahar click karta hai ya kisi doosre element par jata hai.
+        //
+        // Password input se bahar jaane par hint hide hoga.
+
+        password.addEventListener("blur", () => {
+
+            passwordHint.classList.add("hidden");
+
+        });
+
+
+        // =========================================================
+        // 13. REAL-TIME NAME VALIDATION
+        // =========================================================
+
+        // Blur event par name validate hoga.
+        // Matlab user name input se bahar jayega tab validation chalega.
+
+        userName.addEventListener("blur", () => {
+
+            validateName(userName);
+
+        });
+
+
+        // =========================================================
+        // 14. REAL-TIME EMAIL VALIDATION
+        // =========================================================
+
+        email.addEventListener("blur", () => {
+
+            validateEmail(email);
+
+        });
+
+
+        // =========================================================
+        // 15. REAL-TIME PASSWORD VALIDATION
+        // =========================================================
+
+        password.addEventListener("blur", () => {
+
+            validatePassword(password);
+
+        });
+
+
+        // =========================================================
+        // 16. REAL-TIME BIO VALIDATION
+        // =========================================================
+
+        bio.addEventListener("blur", () => {
+
+            validateBio(bio);
+
+        });
+
+
+        // =========================================================
+        // 17. CHECKBOX CHANGE EVENT
+        // =========================================================
+
+        // Checkbox ka checked status change hone par validation chalega.
+
+        checkbox.addEventListener("change", () => {
+
+            validateCheckbox(checkbox);
+
+        });
+
+
+        // =========================================================
+        // 18. COUNTRY CHANGE EVENT
+        // =========================================================
+
+        // User country select karega tab validation chalega.
+
+        country.addEventListener("change", () => {
+
+            validateCountry(country);
+
+        });
+
+
+        // =========================================================
+        // 19. FORM SUBMIT EVENT
+        // =========================================================
+
+        // Jab user Login button par click karega tab form submit event chalega.
+        //
+        // preventDefault():
+        // Browser ka default form submit behavior rokta hai.
+        //
+        // Iska use isliye kar rahe hain kyunki hum pehle JavaScript
+        // se saare fields validate karna chahte hain.
+
+        form.addEventListener("submit", (e) => {
+
+            e.preventDefault();
+
+
+            // =====================================================
+            // 20. SABHI VALIDATION FUNCTIONS CALL KARNA
+            // =====================================================
+
+            // Har function apna field validate karega.
+            // Har function true ya false return karega.
+
+            const isNameValid = validateName(userName);
+
+            const isEmailValid = validateEmail(email);
+
+            const isPasswordValid = validatePassword(password);
+
+            const isBioValid = validateBio(bio);
+
+            const isCheckboxValid = validateCheckbox(checkbox);
+
+            const isCountryValid = validateCountry(country);
+
+
+            // =====================================================
+            // 21. FINAL FORM VALIDATION
+            // =====================================================
+
+            // Yaha && (AND operator) use kar rahe hain.
+            //
+            // Sabhi values true hongi tabhi final result true hoga.
+            // Ek bhi value false hui toh form invalid ho jayega.
+            //
+            // Dhyan do:
+            // Upar sabhi validation functions alag-alag call kiye hain.
+            // Isliye ek field invalid hone par bhi baaki fields validate hongi.
+
+            const isFormValid =
+                isNameValid &&
+                isEmailValid &&
+                isPasswordValid &&
+                isBioValid &&
+                isCheckboxValid &&
+                isCountryValid;
+
+
+            // =====================================================
+            // 22. SUCCESS YA ERROR MESSAGE
+            // =====================================================
+
+            if (isFormValid) {
+
+                console.log("Form is valid");
+
+                // Form valid hone par success message show hoga.
+
+                successMessage.classList.remove("hidden");
+
+            } else {
+
+                console.log("Form invalid");
+
+                // Form invalid hone par success message hide rahega.
+
+                successMessage.classList.add("hidden");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
