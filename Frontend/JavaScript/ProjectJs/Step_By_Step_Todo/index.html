@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        /* =====================================================
+           CSS: PAGE KI BASIC DESIGN
+           ===================================================== */
+
+        /* Poora page */
+        body {
+            font-family: Arial, sans-serif;
+
+            /* Page ki maximum width 400px rakhi hai. */
+            max-width: 400px;
+
+            /* Page ko horizontally center mein rakha hai. */
+            margin: 40px auto;
+
+            /* Left aur right side mein 16px ki jagah di hai. */
+            padding: 0 16px;
+        }
+
+
+        /* =====================================================
+           CSS: FORM AUR TODO ITEMS KO FLEX BANANA
+           ===================================================== */
+
+        /* Form aur har Todo ke elements ek line mein rahenge. */
+        form,
+        li {
+            display: flex;
+
+            /* Elements ke beech 8px ka gap rahega. */
+            gap: 8px;
+        }
+
+
+        /* Input aur Todo text available space lenge. */
+        #input-todo,
+        li span {
+            flex: 1;
+        }
+
+
+        /* Ul ki default padding hata di. */
+        ul {
+            padding: 0;
+        }
+
+
+        /* =====================================================
+           CSS: HAR TODO ITEM KI DESIGN
+           ===================================================== */
+
+        /* Har Todo ke around border aur spacing. */
+        li {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+
+
+        /* =====================================================
+           CSS: SAARE BUTTONS KI DESIGN
+           ===================================================== */
+
+        /* Saare buttons ka common design. */
+        button {
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+
+        /* Delete button ka background alag rakha hai. */
+        li button:last-child {
+            background: crimson;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- App ka main heading -->
+    <h1>Meri Todo List</h1>
+
+
+    <!-- =====================================================
+         STEP 2: TODO FORM
+         ===================================================== -->
+
+    <!--
+        Is form ke andar user apna Todo likhega.
+
+        id="todo-form" JavaScript mein form ko select karne
+        ke liye use hota hai.
+
+        Jab user Add button dabayega, submit event chalega.
+    -->
+    <form id="todo-form">
+
+        <!--
+            STEP 2:
+            User yahan apna Todo likhega.
+
+            id="input-todo" ki help se JavaScript is input ko
+            select karega aur iska text read karega.
+        -->
+        <input id="input-todo" placeholder="Kya kaam karna hai?">
+
+
+        <!--
+            STEP 2:
+            Add button form ko submit karega.
+
+            JavaScript submit event ko handle karega.
+        -->
+        <button>Add</button>
+
+
+        <!--
+            STEP 10 NAYA:
+            Cancel button shuru mein hidden rahega.
+
+            Jab user kisi Todo ko Edit karega,
+            JavaScript cancelBtn.hidden = false karega.
+
+            Jab user Cancel dabayega,
+            form dobara Add mode mein aa jayega.
+
+            type="button" isliye diya hai taaki ye button
+            form ko submit na kare.
+        -->
+        <button type="button" id="cancel-btn" hidden>Cancel</button>
+
+    </form>
+
+
+    <!-- =====================================================
+         STEP 9 NAYA: TODO COUNT
+         ===================================================== -->
+
+    <!--
+        Is paragraph mein total aur completed Todo ki ginti dikhegi.
+
+        JavaScript is element ko #count se select karega.
+
+        Example:
+        Total: 3 | Ho gaye: 1
+    -->
+    <p id="count"></p>
+
+
+    <!-- =====================================================
+         STEP 11 NAYA: CLEAR ALL BUTTON
+         ===================================================== -->
+
+    <!--
+        Is button par click karne se poori Todo List delete hogi.
+
+        JavaScript pehle confirm popup dikhayega.
+        OK karne par saare Todo remove honge.
+        Cancel karne par list waise hi rahegi.
+    -->
+    <button id="clear-btn">Sab Hatao</button>
+
+
+    <!-- =====================================================
+         STEP 3: TODO LIST CONTAINER
+         ===================================================== -->
+
+    <!--
+        Ye ul hamari Todo List ka container hai.
+
+        JavaScript har Todo ke liye ek li element banayega
+        aur use isi ul ke andar append karega.
+
+        Example:
+        ul
+        ├── li (Learn HTML)
+        ├── li (Learn CSS)
+        └── li (Learn JavaScript)
+    -->
+    <ul id="todo-list">
+
+    </ul>
+
+
+    <!--
+        JavaScript file ko HTML ke saath connect kiya.
+
+        Script body ke end mein hai, isliye upar ke HTML elements
+        browser mein pehle parse ho chuke honge.
+
+        Ab JavaScript un elements ko querySelector() se select kar sakta hai.
+    -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
