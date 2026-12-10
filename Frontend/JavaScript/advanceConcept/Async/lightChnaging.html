@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disco Light</title>
+</head>
+
+<body>
+    <h1>Disco Light</h1>
+    <script>
+        const body = document.querySelector("body")
+        let colorStr = "0123456789abcdef"
+        setInterval(() => {
+            let color = ""
+            for (let i = 0; i < 6; i++) {
+                let randomValue = Math.floor(Math.random() * colorStr.length)
+                color = color + colorStr[randomValue]
+            }
+            body.style.backgroundColor = `#${color}`
+        }, 1000)
+        //hasdecimal // 0 se 9 tak our small a se z tak
+    </script>
+</body>
+
+</html>
