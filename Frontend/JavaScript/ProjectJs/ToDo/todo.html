@@ -1,20 +1,145 @@
+
 <!DOCTYPE html>
+<!--
+    DOCTYPE browser ko batata hai ki ye HTML5 document hai.
+    Isse browser page ko modern HTML rules ke according render karta hai.
+-->
+
 <html lang="en">
+<!--
+    HTML page ka main/root element hai.
+    lang="en" browser aur search engines ko batata hai ki page ki primary language English hai.
+-->
 
 <head>
+    <!--
+        Head ke andar page ki settings aur external resources aate hain.
+        Ye content normally webpage par directly visible nahi hota.
+    -->
+
     <meta charset="UTF-8">
+    <!--
+        UTF-8 character encoding set karta hai.
+        Isse English, numbers aur special characters sahi display hote hain.
+    -->
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+        Ye responsive design ke liye important hai.
+
+        width=device-width:
+        Page ki width device ki screen ke according set hoti hai.
+
+        initial-scale=1.0:
+        Page normal zoom level se open hota hai.
+    -->
+
     <title>Todo</title>
+    <!--
+        Browser tab mein Todo naam show hoga.
+    -->
+
     <link rel="stylesheet" href="./output.css">
+    <!--
+        External CSS file connect kar rahe hain.
+
+        href="./output.css":
+        Current folder mein output.css file ko load karo.
+
+        Is project mein Tailwind CSS ki generated classes isi file se milengi.
+        Jaise: flex, bg-white, p-3, rounded-xl, text-white.
+    -->
 </head>
 
 <body class="bg-slate-100">
-    <div class="bg-white max-w-md flex flex-col  mx-auto mt-5 overflow-hidden rounded-2xl">
+    <!--
+        Body ke andar webpage ka visible content likha jata hai.
+
+        bg-slate-100:
+        Page ka background halka slate color ka hoga.
+    -->
+
+    <div class="bg-white max-w-md flex flex-col mx-auto mt-5 overflow-hidden rounded-2xl">
+        <!--
+            Ye hamare Todo App ka main container hai.
+
+            bg-white:
+            Container ka background white hoga.
+
+            max-w-md:
+            Container ki maximum width medium size tak rahegi.
+
+            flex flex-col:
+            Iske andar ke elements vertically arrange honge.
+
+            mx-auto:
+            Left aur right margin automatic hoga.
+            Isse container horizontally center ho jayega.
+
+            mt-5:
+            Top se spacing milegi.
+
+            overflow-hidden:
+            Container se bahar nikalne wala content hide hoga.
+
+            rounded-2xl:
+            Container ke corners rounded honge.
+        -->
+
         <div class="bg-indigo-500 w-full p-2 flex justify-center items-center">
+            <!--
+                Ye Todo App ka header section hai.
+
+                bg-indigo-500:
+                Indigo background color.
+
+                w-full:
+                Available full width lega.
+
+                p-2:
+                Andar padding milegi.
+
+                flex:
+                Flexbox layout enable hoga.
+
+                justify-center:
+                Horizontal direction mein content center hoga.
+
+                items-center:
+                Vertical direction mein content center hoga.
+            -->
+
             <h1 class="text-white font-semibold font-serif capitalize">Todo list</h1>
+            <!--
+                h1 main heading ke liye use hota hai.
+
+                text-white:
+                Text white hoga.
+
+                font-semibold:
+                Text thoda bold hoga.
+
+                font-serif:
+                Serif font family use hogi.
+
+                capitalize:
+                Har word ka first letter capital display hoga.
+            -->
         </div>
+
         <div class="p-3">
-            <form action="" id="todo-form" class="rounded-xl  flex justify-between gap-5">
+            <!--
+                Ye main content wrapper hai.
+                Iske andar form, counters aur todo list rakhi gayi hai.
+            -->
+
+            <!--
+                Ye tumhara purana form code hai.
+                HTML comment ke andar hone ke karan browser ise execute/render nahi karega.
+                Isko reference ke liye rakha gaya hai.
+            -->
+
+            <!-- <form action="" id="todo-form" class="rounded-xl  flex justify-between gap-5">
                 <div class="w-full">
                     <input type="text" name="todo" id="input-todo" placeholder="Enter your ToDo"
                         class="border border-gray-400 rounded-xl p-2 w-full">
@@ -26,12 +151,186 @@
                     </button>
                 </div>
 
+            </form> -->
+
+            <!-- ================= FORM SECTION ================= -->
+
+            <form action="" id="todo-form" class="rounded-xl flex justify-between gap-2">
+                <!--
+                    Form ka use user se input lene ke liye hota hai.
+
+                    id="todo-form":
+                    JavaScript isi ID ki help se form ko select karegi.
+
+                    action="":
+                    Form submit hone par koi alag URL specify nahi kiya gaya hai.
+
+                    IMPORTANT:
+                    JavaScript mein submit event handle karenge aur
+                    preventDefault() se browser ka default form submission rok denge.
+                -->
+
+                <div class="w-full">
+                    <!-- Input ko available width dene ke liye wrapper -->
+
+                    <input type="text" name="todo" id="input-todo" placeholder="Enter your ToDo"
+                        class="border border-gray-400 rounded-xl p-2 w-full">
+
+                    <!--
+                        Ye input field hai jahan user apna task type karega.
+
+                        type="text":
+                        User normal text enter kar sakta hai.
+
+                        name="todo":
+                        Form data mein is field ka naam todo hoga.
+
+                        id="input-todo":
+                        JavaScript isi ID se input ko select karegi.
+
+                        placeholder:
+                        Input khali hone par hint show karega.
+
+                        border:
+                        Input ke around border show hoga.
+
+                        w-full:
+                        Input wrapper ki full width lega.
+                    -->
+                </div>
+
+                <div class="flex gap-2">
+                    <!--
+                        Is div ke andar Add/Update aur Cancel buttons hain.
+
+                        flex:
+                        Dono buttons ek row mein arrange honge.
+
+                        gap-2:
+                        Buttons ke beech spacing hogi.
+                    -->
+
+                    <button id="form-btn" type="submit"
+                        class="uppercase font-serif text-white bg-black px-4 py-2 rounded-xl cursor-pointer">
+
+                        Add
+
+                        <!--
+                            Ye form ka submit button hai.
+
+                            type="submit":
+                            Is button par click karne se form ka submit event trigger hoga.
+
+                            id="form-btn":
+                            JavaScript isi button ka text aur color change karegi.
+
+                            Normal mode:
+                            Button par Add likha hoga.
+
+                            Edit mode:
+                            Button par Update likha hoga.
+                        -->
+                    </button>
+
+                    <button id="cancel-btn" type="button"
+                        class="hidden uppercase font-serif text-white bg-gray-500 px-4 py-2 rounded-xl cursor-pointer">
+
+                        Cancel
+
+                        <!--
+                            Ye Cancel button hai.
+
+                            type="button":
+                            Ye bahut important hai.
+
+                            Agar type="button" nahi likhte aur button form ke andar hota,
+                            to default behavior submit ho sakta tha.
+
+                            Cancel ka kaam form submit karna nahi,
+                            balki edit mode ko cancel karna hai.
+
+                            hidden:
+                            Starting mein button chhupa rahega.
+
+                            Jab user Edit click karega tab JavaScript hidden class remove karegi.
+                        -->
+                    </button>
+                </div>
+
             </form>
+
+            <!-- ================= COUNTER SECTION ================= -->
+
             <div class="flex justify-between items-center capitalize text-sm pt-4 pb-2 border-b border-black">
-                <p>Task{1}</p>
-                <p>Completed {1}</p>
+                <!--
+                    Ye section total tasks aur completed tasks show karega.
+
+                    flex:
+                    Dono counters ek row mein rahenge.
+
+                    justify-between:
+                    Ek counter left aur doosra right side par rahega.
+
+                    items-center:
+                    Dono vertically align honge.
+
+                    pt-4 / pb-2:
+                    Top aur bottom spacing.
+
+                    border-b:
+                    Neeche border show hoga.
+                -->
+
+                <p id="task-count">TASK: {0}</p>
+                <!--
+                    Total tasks ka counter.
+
+                    id="task-count":
+                    JavaScript is element ko select karke iska text update karegi.
+
+                    Starting mein TASK: {0} likha hai.
+                    JavaScript render hone ke baad actual task count show karegi.
+                -->
+
+                <p id="complete-count">COMPLETED: {0}</p>
+                <!--
+                    Completed tasks ka counter.
+
+                    id="complete-count":
+                    JavaScript is element ko select karegi.
+
+                    Checkbox checked hone par completed count update hoga.
+                -->
             </div>
+
+            <!-- ================= TODO LIST SECTION ================= -->
+
             <ul id="todo-list" class="py-5 flex flex-col gap-4">
+                <!--
+                    ul ka full form Unordered List hai.
+
+                    Iske andar hamare Todo items dynamically add honge.
+
+                    id="todo-list":
+                    JavaScript isi element ke andar naye li elements create karegi.
+
+                    py-5:
+                    Top aur bottom padding.
+
+                    flex flex-col:
+                    Todo items vertically arrange honge.
+
+                    gap-4:
+                    Har Todo item ke beech spacing hogi.
+                -->
+
+                <!--
+                    Ye sirf example HTML hai.
+                    Abhi comment ke andar hai, isliye browser ise actual list mein show nahi karega.
+
+                    JavaScript addTodo() function isi tarah ka li element dynamically banayegi.
+                -->
+
                 <!-- <li data-id="1" class="flex gap-2 border border-slate-300 p-4 rounded-2xl">
                     <input data-id="1" type="checkbox">
                     <p class="flex-1">hello</p>
@@ -40,10 +339,24 @@
                         <button data-id="1" class="text-red-700">Delete</button>
                     </div>
                 </li> -->
+
             </ul>
         </div>
 
     </div>
+
+    <!--
+        JavaScript file ko HTML ke end mein load kar rahe hain.
+
+        Iska fayda:
+        Jab browser yahan tak pahunchta hai tab tak upar ke HTML elements parse ho chuke hote hain.
+
+        Isliye JavaScript document.querySelector() se form, input aur list ko select kar sakti hai.
+
+        src="./todo.js":
+        Current folder se todo.js file load hogi.
+    -->
+
     <script src="./todo.js"></script>
 </body>
 
