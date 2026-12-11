@@ -283,7 +283,7 @@ function searchPizza(callback1) {
 
 // searchPizza(function (price) {
 //
-//     // Ab price ke andar 500 available hai.
+    // Ab price ke andar 500 available hai.
 //     console.log(price);
 //
 // });
