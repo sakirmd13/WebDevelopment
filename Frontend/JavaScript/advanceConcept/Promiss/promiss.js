@@ -1243,16 +1243,16 @@ Promise.reject("hi error").then(function f1() {
 
 // Example:
 
-// const successPromise = Promise.resolve("Success");
-// const errorPromise = Promise.reject("Something went wrong");
+const successPromise = Promise.resolve("Success");
+const errorPromise = Promise.reject("Something went wrong");
 
-// successPromise.then(function(value) {
-//     console.log(value);
-// });
+successPromise.then(function(value) {
+    console.log(value);
+});
 
-// errorPromise.catch(function(error) {
-//     console.log(error);
-// });
+errorPromise.catch(function(error) {
+    console.log(error);
+});
 
 // Output:
 // Success
