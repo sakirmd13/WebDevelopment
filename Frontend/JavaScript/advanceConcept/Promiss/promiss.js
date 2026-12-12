@@ -1133,17 +1133,17 @@
 //     AUR MICROTASK QUEUE
 // ============================================================
 
-// const p3 = new Promise(function f1(resolve, reject) {
-//     resolve();
-// });
+const p3 = new Promise(function f1(resolve, reject) {
+    resolve();
+});
 
-// Promise.resolve().then(function f2() {
-//     console.log("Inside resolve promise");
-// });
+Promise.resolve().then(function f2() {
+    console.log("Inside resolve promise");
+});
 
-// p3.then(function f3() {
-//     console.log("f3 function");
-// });
+p3.then(function f3() {
+    console.log("f3 function");
+});
 
 Promise.reject("hi error").then(function f1() {
     console.log("Inside resolve promise");
