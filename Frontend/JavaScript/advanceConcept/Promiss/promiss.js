@@ -1145,11 +1145,11 @@
 //     console.log("f3 function");
 // });
 
-// Promise.reject("hi error").then(function f1() {
-//     console.log("Inside resolve promise");
-// }).catch(function(err) {
-//     console.log(err);
-// });
+Promise.reject("hi error").then(function f1() {
+    console.log("Inside resolve promise");
+}).catch(function(err) {
+    console.log(err);
+});
 
 // Is example ko line by line samjho.
 
