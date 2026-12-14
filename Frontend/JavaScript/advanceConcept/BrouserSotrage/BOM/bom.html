@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Object Model</title>
+
+    <style>
+        /* ============================================================
+           1. BODY STYLING
+           ============================================================ */
+
+        body {
+            font-family: Arial, sans-serif;
+
+            /* Saare elements ko vertically arrange karega */
+            display: flex;
+            flex-direction: column;
+
+            /* Elements ko horizontally center karega */
+            align-items: center;
+
+            /* Elements ko vertically center karega */
+            justify-content: center;
+
+            /* Body ki height poori screen jitni hogi */
+            height: 100vh;
+
+            /* Browser ka default margin remove karega */
+            margin: 0;
+
+            /* Page ka background color */
+            background-color: #f4f4f9;
+        }
+
+        /* ============================================================
+           2. LIVE STATUS ELEMENT STYLING
+           ============================================================ */
+
+        #live-status {
+            font-size: 24px;
+            font-weight: bold;
+
+            /* Text ke aas-paas space dega */
+            padding: 15px 30px;
+
+            /* Corners ko rounded karega */
+            border-radius: 8px;
+
+            /* Text ka color white hoga */
+            color: white;
+        }
+
+        /* ============================================================
+           3. ONLINE CLASS
+           ============================================================ */
+
+        .online {
+            /* Internet online hone par green background dikhega */
+            background-color: #28a745;
+        }
+
+        /* ============================================================
+           4. OFFLINE CLASS
+           ============================================================ */
+
+        .offline {
+            /* Internet offline hone par red background dikhega */
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Page ka main heading -->
+    <h1>Browser Object Model (BOM)</h1>
+
+    <!-- JavaScript yahan online/offline status show karegi -->
+    <!-- Starting mein Checking... show hoga -->
+    <p id="live-status">Checking...</p>
+
+
+    <script>
+
+        // ============================================================
+        // 1. HTML ELEMENT SELECT KARNA
+        // ============================================================
+
+        // document DOM ka object hai.
+        // querySelector() ki help se hum HTML element select karte hain.
+        // #live-status ka matlab hai ID live-status wala element.
+        // Selected element ka reference statusElement mein store hoga.
+
+        const statusElement = document.querySelector("#live-status");
+
+
+        // ============================================================
+        // 2. ONLINE/OFFLINE STATUS UPDATE FUNCTION
+        // ============================================================
+
+        // Ye function browser ka current network status check karega.
+        // Jab bhi ye function call hoga, status dobara update hoga.
+
+        function updateOnlineStatus() {
+
+            // navigator Browser Object Model (BOM) ka object hai.
+            // navigator.onLine ek boolean property hai.
+            // true ka matlab browser network ko online report kar raha hai.
+            // false ka matlab browser network ko offline report kar raha hai.
+
+            if (navigator.onLine) {
+
+                // ====================================================
+                // 3. AGAR NETWORK ONLINE HAI
+                // ====================================================
+
+                // textContent element ke andar ka text change karta hai.
+                // Ab paragraph mein Online show hoga.
+
+                statusElement.textContent = "🟢 Online";
+
+                // className HTML element ki CSS class set karta hai.
+                // online class lagne par green background dikhega.
+
+                statusElement.className = "online";
+
+            } else {
+
+                // ====================================================
+                // 4. AGAR NETWORK OFFLINE HAI
+                // ====================================================
+
+                // Ab paragraph mein Offline show hoga.
+
+                statusElement.textContent = "🔴 Offline";
+
+                // offline class lagne par red background dikhega.
+
+                statusElement.className = "offline";
+            }
+        }
+
+
+        // ============================================================
+        // 5. PAGE LOAD HONE PAR INITIAL STATUS CHECK
+        // ============================================================
+
+        // Function ko turant ek baar execute kar rahe hain.
+        // Isse page load hote hi current network status pata chalega.
+        // Agar ye line nahi likhenge toh Checking... hi dikhega,
+        // jab tak online ya offline event fire nahi hota.
+
+        updateOnlineStatus();
+
+
+        // ============================================================
+        // 6. ONLINE EVENT LISTENER
+        // ============================================================
+
+        // window BOM ka global object hai.
+        // addEventListener() kisi event ko listen karta hai.
+        // Jab browser online event detect karega,
+        // tab updateOnlineStatus function execute hoga.
+
+        // Dhyan do: Yahan function ka naam diya hai,
+        // function ke saath () nahi lagaya hai.
+        // Kyunki hume function abhi execute nahi karna hai.
+        // Hume browser ko batana hai ki event aane par execute karna.
+
+        window.addEventListener("online", updateOnlineStatus);
+
+
+        // ============================================================
+        // 7. OFFLINE EVENT LISTENER
+        // ============================================================
+
+        // Jab browser offline event detect karega,
+        // tab updateOnlineStatus function execute hoga.
+        // Status red ho jayega aur Offline text show hoga.
+
+        window.addEventListener("offline", updateOnlineStatus);
+
+
+        // ============================================================
+        // 8. COMPLETE EXECUTION FLOW
+        // ============================================================
+
+        // Step 1: HTML page load hoga.
+        // Step 2: statusElement mein paragraph ka reference milega.
+        // Step 3: updateOnlineStatus() turant execute hoga.
+        // Step 4: navigator.onLine ki value check hogi.
+        // Step 5: Online hai toh green status show hoga.
+        // Step 6: Offline hai toh red status show hoga.
+        // Step 7: Online aur offline events register honge.
+        // Step 8: Network status change hone par function dobara chalega.
+
+
+        // ============================================================
+        // 9. COMMON BEGINNER MISTAKE
+        // ============================================================
+
+        // GALAT TARIKA:
+        // window.addEventListener("online", updateOnlineStatus());
+
+        // Isme function turant execute ho jayega.
+        // addEventListener ko function reference nahi milega.
+
+        // SAHI TARIKA:
+        // window.addEventListener("online", updateOnlineStatus);
+
+        // Isme function reference pass hota hai.
+        // Browser event aane par function execute karega.
+
+
+        // ============================================================
+        // 10. IMPORTANT NOTE
+        // ============================================================
+
+        // navigator.onLine true hone ka matlab ye guarantee nahi hai
+        // ki internet par har website ya API accessible hai.
+        // Ye sirf browser ke network connection ka indication deta hai.
+        // Actual internet/API connectivity check karne ke liye
+        // fetch() se server ko request bhej sakte hain.
+
+    </script>
+
+</body>
+</html>
