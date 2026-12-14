@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GitHub Profile Finder Mini Project</title>
+
+    <style>
+
+        /* =====================================================
+           1. UNIVERSAL SELECTOR
+        ===================================================== */
+
+        /* Sabhi HTML elements par common CSS properties apply hongi. */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+
+        /* =====================================================
+           2. BODY STYLING
+        ===================================================== */
+
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+
+            /* Body ko flex container bana rahe hain. */
+            display: flex;
+
+            /* Saare elements vertical direction me aayenge. */
+            flex-direction: column;
+
+            /* Elements horizontally center honge. */
+            align-items: center;
+
+            /* Body ki minimum height screen ke barabar hogi. */
+            min-height: 100vh;
+
+            padding: 40px 20px;
+        }
+
+
+        /* =====================================================
+           3. HEADING STYLING
+        ===================================================== */
+
+        h1 {
+            color: #ffffff;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            letter-spacing: 0.5px;
+        }
+
+
+        /* =====================================================
+           4. FORM STYLING
+        ===================================================== */
+
+        #github-form {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+
+        /* =====================================================
+           5. INPUT STYLING
+        ===================================================== */
+
+        #github-userName {
+            flex: 1;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            background-color: #161b22;
+            color: #ffffff;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        #github-userName:focus {
+            border-color: #58a6ff;
+        }
+
+
+        /* =====================================================
+           6. BUTTON STYLING
+        ===================================================== */
+
+        button {
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: #238636;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: capitalize;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #2ea043;
+        }
+
+
+        /* =====================================================
+           7. PROFILE CONTAINER
+        ===================================================== */
+
+        #show-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 500px;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        /* Jab profile container empty hoga tab card hide rahega. */
+        #show-profile:empty {
+            display: none;
+        }
+
+
+        /* =====================================================
+           8. PROFILE IMAGE
+        ===================================================== */
+
+        #show-profile img {
+            border-radius: 50%;
+            border: 3px solid #58a6ff;
+            object-fit: cover;
+        }
+
+
+        /* =====================================================
+           9. PROFILE NAME
+        ===================================================== */
+
+        #show-profile h2 {
+            color: #ffffff;
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        #show-profile i {
+            color: #8b949e;
+            font-size: 0.95rem;
+        }
+
+
+        /* =====================================================
+           10. PROFILE INFORMATION BOXES
+        ===================================================== */
+
+        #show-profile > div:nth-child(3),
+        #show-profile > div:nth-child(4) {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+            background-color: #0d1117;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #21262d;
+        }
+
+        #show-profile p {
+            font-size: 0.95rem;
+            color: #c9d1d9;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =====================================================
+         11. HTML STRUCTURE
+    ====================================================== -->
+
+    <h1>Github Profile Finder</h1>
+
+    <!-- Form ke through user GitHub username enter karega. -->
+    <form action="" id="github-form">
+
+        <!-- User apna GitHub username yahan enter karega. -->
+        <input
+            type="text"
+            id="github-userName"
+            placeholder="Enter your github user name"
+        >
+
+        <!-- Button click karne par form submit hoga. -->
+        <button type="submit">Search Profile</button>
+
+    </form>
+
+    <!-- API se aane wala profile data yahan display hoga. -->
+    <div id="show-profile"></div>
+
+
+    <!-- =====================================================
+         12. JAVASCRIPT START
+    ====================================================== -->
+
+    <script>
+
+
+        // =====================================================
+        // 13. API SE USER DATA FETCH KARNA
+        // =====================================================
+
+        // async function ka use asynchronous code ko handle karne ke liye
+        // kar rahe hain.
+
+        // userName parameter me GitHub username receive hoga.
+
+        // Default value:
+        // Agar function call karte waqt username nahi diya,
+        // toh "nishantsaini2331" use hoga.
+
+        async function getUser(userName = "nishantsaini2331") {
+
+            // try block me woh code likhte hain jisme error aa sakta hai.
+            try {
+
+                // Step 1:
+                // GitHub API ko request bhej rahe hain.
+
+                // fetch() ek Promise return karta hai.
+                // await us Promise ke response ka wait karega.
+
+                const response = await fetch(
+                    `https://api.github.com/users/${encodeURIComponent(userName)}`
+                );
+
+
+                // Step 2:
+                // response.ok check karta hai ki HTTP status 200-299 ke
+                // beech hai ya nahi.
+
+                // Agar username nahi mila toh GitHub 404 response de sakta hai.
+
+                if (!response.ok) {
+
+                    // throw Error execute hote hi try block ka normal
+                    // execution ruk jayega aur catch block execute hoga.
+
+                    throw new Error("GitHub user not found!");
+
+                }
+
+
+                // Step 3:
+                // Server se aaya JSON response JavaScript object me
+                // convert kar rahe hain.
+
+                // response.json() bhi ek Promise return karta hai.
+                // Isliye yahan bhi await use kar rahe hain.
+
+                const data = await response.json();
+
+
+                // Step 4:
+                // API se mila user data return kar rahe hain.
+
+                return data;
+
+
+            } catch (error) {
+
+                // Agar network error, HTTP error ya JSON parsing error aaya,
+                // toh catch block execute hoga.
+
+                // Error ko dobara throw kar rahe hain taaki form submit
+                // handler bhi ise handle kar sake.
+
+                throw error;
+
+            }
+
+        }
+
+
+        // =====================================================
+        // 14. FORM KO SELECT KARNA
+        // =====================================================
+
+        // querySelector() HTML se form element select karta hai.
+
+        const githubForm = document.querySelector("#github-form");
+
+
+        // =====================================================
+        // 15. INPUT KO SELECT KARNA
+        // =====================================================
+
+        // Input element ko select kar rahe hain.
+
+        const githubInput = document.querySelector("#github-userName");
+
+
+        // =====================================================
+        // 16. PROFILE CONTAINER KO SELECT KARNA
+        // =====================================================
+
+        // Is div ke andar API se aaya hua profile display karenge.
+
+        const showProfile = document.querySelector("#show-profile");
+
+
+        // =====================================================
+        // 17. FORM SUBMIT EVENT
+        // =====================================================
+
+        // Jab user form submit karega tab ye event execute hoga.
+
+        // Form submit button click karne se ya Enter press karne se
+        // bhi ho sakta hai.
+
+        githubForm.addEventListener("submit", async (e) => {
+
+
+            // =================================================
+            // 18. PREVENT DEFAULT
+            // =================================================
+
+            // Form ka default behaviour page reload karna hota hai.
+
+            // preventDefault() default form submission ko rokta hai.
+
+            // Isse hum JavaScript ke through API request bhej sakte hain
+            // bina page reload kiye.
+
+            e.preventDefault();
+
+
+            // =================================================
+            // 19. INPUT VALUE READ KARNA
+            // =================================================
+
+            // Input ke andar user ne jo username enter kiya hai,
+            // usko read kar rahe hain.
+
+            // trim() starting aur ending ke extra spaces remove karta hai.
+
+            let userName = githubInput.value.trim();
+
+
+            // =================================================
+            // 20. INPUT VALIDATION
+            // =================================================
+
+            // Agar input empty hai toh API request nahi bhejenge.
+
+            if (!userName) {
+
+                showProfile.textContent = "Please enter a GitHub username.";
+
+                return;
+
+                // return ke baad current event handler yahin stop ho jayega.
+            }
+
+
+            // =================================================
+            // 21. API REQUEST START
+            // =================================================
+
+            try {
+
+                // User ko batate hain ki profile load ho rahi hai.
+
+                showProfile.textContent = "Loading profile...";
+
+
+                // getUser() function ko username pass kar rahe hain.
+
+                // await ki wajah se API response aane tak
+                // current async function ka execution pause rahega.
+
+                const data = await getUser(userName);
+
+
+                // =================================================
+                // 22. PROFILE HTML CREATE KARNA
+                // =================================================
+
+                // API se mila data dynamic HTML me use kar rahe hain.
+
+                // data.avatar_url = GitHub profile image URL.
+                // data.name       = User ka display name.
+                // data.login      = GitHub username.
+                // data.bio        = User ki biography.
+                // data.followers  = Followers count.
+                // data.following  = Following count.
+                // data.public_repos = Public repositories count.
+
+                // Important:
+                // data.userName naam ki property GitHub API me nahi hai.
+                // Isliye data.name use kar rahe hain.
+
+                // API data ko innerHTML me directly insert karna
+                // untrusted data ke case me security risk ho sakta hai.
+                // Neeche textContent se user data safely insert kar rahe hain.
+
+
+                // Purana profile content remove kar rahe hain.
+                showProfile.innerHTML = "";
+
+
+                // Profile image ka container create kar rahe hain.
+                const imageContainer = document.createElement("div");
+
+                const image = document.createElement("img");
+
+                image.src = data.avatar_url;
+                image.alt = `${data.login} GitHub profile`;
+                image.width = 200;
+                image.height = 200;
+
+                imageContainer.appendChild(image);
+
+
+                // User name aur username ka container create kar rahe hain.
+                const userInfo = document.createElement("div");
+
+                const heading = document.createElement("h2");
+
+                // textContent user ka naam text ke roop me set karta hai.
+                heading.textContent = data.name || data.login;
+
+                const username = document.createElement("i");
+
+                username.textContent = `Username: ${data.login}`;
+
+                userInfo.append(heading, username);
+
+
+                // Bio aur followers ka container create kar rahe hain.
+                const followerInfo = document.createElement("div");
+
+                const bio = document.createElement("p");
+
+                bio.textContent = `Bio: ${data.bio || "Not available"}`;
+
+                const followers = document.createElement("p");
+
+                followers.textContent = `Followers: ${data.followers}`;
+
+                followerInfo.append(bio, followers);
+
+
+                // Following aur repositories ka container create kar rahe hain.
+                const repositoryInfo = document.createElement("div");
+
+                const following = document.createElement("p");
+
+                following.textContent = `Following: ${data.following}`;
+
+                const repositories = document.createElement("p");
+
+                repositories.textContent = `Public Repos: ${data.public_repos}`;
+
+                repositoryInfo.append(following, repositories);
+
+
+                // =================================================
+                // 23. PROFILE KO HTML ME DISPLAY KARNA
+                // =================================================
+
+                // append() se sabhi created elements ko profile container
+                // ke andar add kar rahe hain.
+
+                showProfile.append(
+                    imageContainer,
+                    userInfo,
+                    followerInfo,
+                    repositoryInfo
+                );
+
+
+            } catch (error) {
+
+                // API request fail hone par error yahan handle hoga.
+
+                // textContent error message ko safe text ke roop me set karega.
+
+                showProfile.textContent = error.message;
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
