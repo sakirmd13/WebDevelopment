@@ -55,9 +55,10 @@
         </button>
       </div>
 
-      <nav id="mobileMenu" class="hidden md:hidden flex flex-col gap-3 rounded-xl border border-zinc-800 bg-zinc-900 p-4 text-sm font-medium text-gray-300">
+      <nav id="mobileMenu" class="hidden md:hidden flex-col gap-3 rounded-xl border border-zinc-800 bg-zinc-900 p-4 text-sm font-medium text-gray-300">
         <a href="index.html" class="hover:text-yellow-400 transition">Home</a>
         <a href="#movieHub" class="hover:text-yellow-400 transition">Explore</a>
+        <a href="#movieSuggestionsSection" class="hover:text-yellow-400 transition">Suggestions</a>
         <a href="#newMoviesSection" class="hover:text-yellow-400 transition">New Releases</a>
       </nav>
 
@@ -66,6 +67,7 @@
         <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
           <a href="index.html" class="text-yellow-400">Home</a>
           <a href="#movieHub" class="hover:text-yellow-400 transition">Explore</a>
+          <a href="#movieSuggestionsSection" class="hover:text-yellow-400 transition">Suggestions</a>
           <a href="#newMoviesSection" class="hover:text-yellow-400 transition">New Releases</a>
         </nav>
 
@@ -100,6 +102,36 @@
       <div 
         id="movieHub" 
         class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 p-4 bg-zinc-950 rounded-2xl border border-zinc-800 min-h-75">
+      </div>
+    </section>
+
+    <section id="movieSuggestionsSection" class="space-y-4">
+      <div>
+        <h2 class="text-xl font-bold text-white">Movie Suggestions</h2>
+        <p class="mt-1 text-sm text-gray-400">A few movie picks to get your next movie night started.</p>
+      </div>
+      <div id="suggestedMoviesTrack" class="flex gap-4 overflow-x-auto pb-3">
+        <p class="text-sm text-gray-400">Loading movie suggestions...</p>
+      </div>
+    </section>
+
+    <section id="cartoonMoviesSection" class="space-y-4">
+      <div>
+        <h2 class="text-xl font-bold text-white">Cartoon Movies</h2>
+        <p class="mt-1 text-sm text-gray-400">Animated picks, starting with the Toy Story movies.</p>
+      </div>
+      <div id="cartoonMoviesTrack" class="flex gap-4 overflow-x-auto pb-3">
+        <p class="text-sm text-gray-400">Loading cartoon suggestions...</p>
+      </div>
+    </section>
+
+    <section id="funnyMoviesSection" class="space-y-4">
+      <div>
+        <h2 class="text-xl font-bold text-white">Funny Movies</h2>
+        <p class="mt-1 text-sm text-gray-400">Comedy picks, including the Home Alone movies.</p>
+      </div>
+      <div id="funnyMoviesTrack" class="flex gap-4 overflow-x-auto pb-3">
+        <p class="text-sm text-gray-400">Loading comedy suggestions...</p>
       </div>
     </section>
 

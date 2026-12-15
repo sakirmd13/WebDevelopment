@@ -49,6 +49,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   // Niche wale infinite slider ke liye latest 2026 movies fetch karein
   fetchNewMovies();
+  fetchMovieSuggestions();
 });
 
 // 2. Form submit par search trigger karein
@@ -93,9 +94,13 @@ async function fetchMovies(movieName) {
 function displayMovies(data) {
   movieHub.className =
     "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4 p-4 bg-zinc-950 rounded-2xl border border-zinc-800";
-  movieHub.innerHTML = "";
+  renderMovieCards(movieHub, data);
+}
 
-  data.forEach((movie) => {
+function renderMovieCards(container, movies, horizontal = false) {
+  container.innerHTML = "";
+
+  movies.forEach((movie) => {
     const posterUrl =
       movie.Poster && movie.Poster !== "N/A"
         ? movie.Poster
@@ -103,7 +108,7 @@ function displayMovies(data) {
 
     const div = document.createElement("div");
     div.className =
-      "movie-card group min-w-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 cursor-pointer transition duration-200 hover:-translate-y-1 hover:border-yellow-400 hover:shadow-lg hover:shadow-yellow-400/10";
+      `movie-card group ${horizontal ? "w-40 shrink-0" : "min-w-0"} overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 cursor-pointer transition duration-200 hover:-translate-y-1 hover:border-yellow-400 hover:shadow-lg hover:shadow-yellow-400/10`;
     div.dataset.id = movie.imdbID;
 
     div.innerHTML = `
@@ -120,8 +125,43 @@ function displayMovies(data) {
       </div>
     `;
     attachPosterFallback(div.querySelector("img"));
-    movieHub.append(div);
+    container.append(div);
   });
+}
+
+async function fetchMovieSuggestions() {
+  const suggestions = [
+    { containerId: "suggestedMoviesTrack", query: "movie", limit: 10 },
+    { containerId: "cartoonMoviesTrack", query: "Toy Story", limit: 8 },
+    { containerId: "funnyMoviesTrack", query: "Home Alone", limit: 4 },
+  ];
+
+  await Promise.all(
+    suggestions.map(async ({ containerId, query, limit }) => {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      try {
+        const apiUrl = new URL("https://www.omdbapi.com/");
+        apiUrl.search = new URLSearchParams({
+          apikey: "345668cd",
+          s: query,
+          type: "movie",
+        });
+        const response = await fetch(apiUrl);
+        const data = await response.json();
+
+        if (data.Response === "True" && data.Search) {
+          renderMovieCards(container, data.Search.slice(0, limit), true);
+        } else {
+          container.innerHTML = `<p class="text-gray-400 text-sm">${data.Error || "No suggestions found."}</p>`;
+        }
+      } catch (error) {
+        console.error(`Could not load ${query} movie suggestions:`, error);
+        container.innerHTML = `<p class="text-red-400 text-sm">Suggestions could not be loaded. Please try again later.</p>`;
+      }
+    }),
+  );
 }
 
 // 5. Latest 2026 Movies fetch karke Infinite Slider mein lagayein
