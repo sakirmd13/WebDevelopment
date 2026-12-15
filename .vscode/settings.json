@@ -1,5 +1,8 @@
 {
   "editor.quickSuggestions": {
     "strings": "on"
+  },
+  "tailwindCSS.experimental.configFile": {
+    "Frontend/JavaScript/advanceConcept/advanceProject/input.css": "Frontend/JavaScript/advanceConcept/advanceProject/**"
   }
 }
