@@ -49,17 +49,23 @@ function clampQuantity(quantity) {
 
 // Product ko cart me save karta hai; pehle se cart me ho to uski quantity badhata hai.
 function addToCart(product, quantity = 1) {
+  // Cart ki saved list lao, taaki purane items ko naye item ke saath rakha ja sake.
   const cartProducts = getItem("cart");
+
+  // Dekho ki isi ID wala product cart me pehle se maujood hai ya nahi.
   const existingProduct = cartProducts.find((item) => item.id === product.id);
 
   if (existingProduct) {
+    // Purani aur nayi quantity jodo, aur final number ko 1-5 ke beech rakho.
     existingProduct.quantity = clampQuantity(
       clampQuantity(existingProduct.quantity) + clampQuantity(quantity)
     );
   } else {
+    // Naya product list ke shuru me add karo; ...product uski saari details copy karta hai.
     cartProducts.unshift({ ...product, quantity: clampQuantity(quantity) });
   }
 
+  // Nayi list save karo, header count badlo, aur agar cart page khula hai to use redraw karo.
   setItem("cart", cartProducts);
   updateCartCount();
   loadCartPage();
@@ -348,6 +354,8 @@ async function loadProductPage() {
     const addToWishlistBtn = document.querySelector("#add-to-wishlist-btn");
     const addToCartBtn = document.querySelector("#add-to-cart-btn");
     const quantityValue = document.querySelector("#qty-value");
+
+    // Is page par quantity 1 se shuru hoti hai; user plus/minus se ise badal sakta hai.
     let selectedQuantity = 1;
 
     // Plus button quantity ko ek se badhata hai.
@@ -364,6 +372,7 @@ async function loadProductPage() {
 
     addToCartBtn.addEventListener("click", (e) => {
       e.preventDefault();
+      // Button dabane par chuni hui quantity ke saath current product cart me bhejo.
       addToCart(data, selectedQuantity);
     });
     addToWishlistBtn.addEventListener("click", (e) => {
@@ -546,12 +555,16 @@ function loadWishListPage() {
 
 // localStorage me saved products ko cart page par dikhata hai.
 function loadCartPage() {
+  // Ye element sirf cart.html par hota hai; doosre pages par function kuch nahi karega.
   const cartContainer = document.querySelector("#cart-container");
   if (!cartContainer) {
     return;
   }
 
+  // Cart ke items browser storage se aate hain, HTML ke sample items se nahi.
   const cartProducts = getItem("cart");
+
+  // Khaali cart ho to empty message dikhao aur aage card banane ki zaroorat nahi.
   if (!cartProducts.length) {
     cartContainer.innerHTML = `
       <div class="bg-white border border-slate-200 rounded-lg p-12 text-center max-w-md mx-auto my-8">
@@ -564,20 +577,31 @@ function loadCartPage() {
     return;
   }
 
+  // Page ko do hisso me baantne wala parent: product list aur order summary.
   const cartLayout = document.createElement("div");
   cartLayout.className = "grid grid-cols-1 lg:grid-cols-3 gap-8 items-start";
 
+  // Is box ke andar cart ke saare product rows rakhe jayenge.
   const cartItems = document.createElement("div");
   cartItems.className =
     "lg:col-span-2 bg-white border border-slate-200 rounded-lg divide-y divide-slate-200 overflow-hidden shadow-sm";
 
+  // Sab products ke prices jod kar checkout summary ka total banayenge.
   let total = 0;
+
+  // Cart ke har saved product ke liye ek row banate hain.
   cartProducts.forEach(({ id, title, thumbnail, price, quantity }) => {
+    // Purane saved items me quantity na ho sakti hai; clampQuantity use 1 maanta hai.
     const itemQuantity = clampQuantity(quantity);
+
+    // Is item ka price uski quantity se multiply karke order total me jodo.
     total += price * itemQuantity;
 
+    // Ek product ki row banate hain.
     const item = document.createElement("div");
     item.className = "p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 justify-between";
+
+    // Row me image, naam, per-item price, quantity buttons aur row ka subtotal hota hai.
     item.innerHTML = `
       <div class="flex items-center gap-4 w-full flex-1 min-w-0">
         <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white border border-slate-200 rounded p-1.5 flex items-center justify-center shrink-0">
@@ -604,6 +628,7 @@ function loadCartPage() {
     cartItems.append(item);
   });
 
+  // Order summary me saare product rows ka total aur checkout button dikhate hain.
   const orderSummary = document.createElement("div");
   orderSummary.className = "bg-white border border-slate-200 rounded-lg p-6 shadow-sm sticky top-24";
   orderSummary.innerHTML = `
@@ -616,21 +641,28 @@ function loadCartPage() {
       Proceed to Checkout
     </button>`;
 
+  // Dono sections ko layout me jod kar purane cart content ki jagah lagate hain.
   cartLayout.append(cartItems, orderSummary);
   cartContainer.replaceChildren(cartLayout);
 
+  // Parent par ek hi click listener lagate hain; isse naye bane buttons bhi kaam karte hain.
   if (!cartContainer.dataset.clickHandlerAttached) {
     cartContainer.addEventListener("click", (e) => {
+      // Pehle dekhte hain click quantity ke plus ya minus button par hua tha ya nahi.
       const quantityButton = e.target.closest(".cart-qty-minus, .cart-qty-plus");
       if (quantityButton) {
+        // data-id HTML me text hota hai, Number() use product ki numeric ID banata hai.
         const productId = Number(quantityButton.dataset.id);
         const products = getItem("cart");
         const product = products.find((item) => item.id === productId);
 
         if (product) {
+          // Plus par 1 jodo, minus par 1 ghatao; clampQuantity result ko 1-5 me rokta hai.
           const currentQuantity = clampQuantity(product.quantity);
           const change = quantityButton.classList.contains("cart-qty-plus") ? 1 : -1;
           product.quantity = clampQuantity(currentQuantity + change);
+
+          // Quantity save karke badge aur cart rows dono ko refresh karo.
           setItem("cart", products);
           updateCartCount();
           loadCartPage();
@@ -638,17 +670,23 @@ function loadCartPage() {
         return;
       }
 
+      // Agar click Remove button par nahi hua, to cart item hatane ki zaroorat nahi.
       const removeButton = e.target.closest(".cart-remove-btn");
       if (!removeButton) {
         return;
       }
 
+      // Remove button ki ID se us product ko chhod kar baaki items ki list banao.
       const removeProductId = Number(removeButton.dataset.id);
       const remainingProducts = getItem("cart").filter(({ id }) => id !== removeProductId);
+
+      // Updated cart save karke badge aur page ko dobara update karo.
       setItem("cart", remainingProducts);
       updateCartCount();
       loadCartPage();
     });
+
+    // Is nishaan se pata chalega ki agle redraw me listener dobara na lagaya jaye.
     cartContainer.dataset.clickHandlerAttached = "true";
   }
 }
@@ -664,6 +702,7 @@ if (productsContainer && categoryFilters) {
 // Header ke wishlist number ko localStorage me saved products ke count se match karta hai.
 function updatewishlistCount() {
   if (wishlistCount) {
+    // Wishlist badge me saved unique products ki total ginti dikhate hain.
     wishlistCount.textContent = getItem("wishlist").length;
   }
 }
@@ -673,6 +712,7 @@ updatewishlistCount()
 function updateCartCount() {
   if (cartCount) {
     // Cart badge me alag products nahi, sab products ki total quantity dikhate hain.
+    // reduce() har product ki quantity jod kar ek final number deta hai.
     cartCount.textContent = getItem("cart")
       .reduce((total, product) => total + clampQuantity(product.quantity), 0);
   }
