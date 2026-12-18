@@ -709,6 +709,8 @@ function updatewishlistCount() {
 
 // Page khulte hi saved count header me dikhao.
 updatewishlistCount()
+
+
 function updateCartCount() {
   if (cartCount) {
     // Cart badge me alag products nahi, sab products ki total quantity dikhate hain.
