@@ -1,122 +1,139 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
 
+// ======================================================
+// REACT BASICS: React, JSX, Fragment, JavaScript, map()
+// ======================================================
+
+// React library ko import kar rahe hain.
+import React from "react";
+
+// Normal JavaScript array.
+// Ye React ka feature nahi hai, ye JavaScript hai.
+let items = ["Apple", "Banana", "Papaya"];
+
+// React component.
+// Component ek reusable function hota hai
+// jo UI (User Interface) return karta hai.
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    // ==================================================
+    // 1. REACT FRAGMENT
+    // ==================================================
+
+    // Fragment multiple JSX elements ko ek parent wrapper
+    // mein group karta hai, bina extra DOM element banaye.
+
+    <React.Fragment>
+
+      {/* JSX ke andar comment likhne ka tarika */}
+
+      {/* ==================================================
+          2. REACT KYA HAI?
+      ================================================== */}
+
+      <div>
+        <h1>React.js Kya Hai?</h1>
+
+        <p>
+          React ek JavaScript library hai jiska use
+          interactive aur reusable User Interfaces (UI)
+          banane ke liye kiya jata hai.
+        </p>
+
+        <h2>React Kyu Use Karte Hain?</h2>
+
+        <ul>
+          <li>Reusable Components banane ke liye.</li>
+          <li>Interactive UI develop karne ke liye.</li>
+          <li>Data change hone par UI update karne ke liye.</li>
+          <li>Large applications ko manage karne ke liye.</li>
+        </ul>
+
+        <h2>React Kaha Use Hota Hai?</h2>
+
+        <ul>
+          <li>E-commerce websites</li>
+          <li>Social media applications</li>
+          <li>Dashboards</li>
+          <li>Banking applications</li>
+          <li>Web applications</li>
+        </ul>
+
+        {/* ==================================================
+            3. REACT FRAGMENT KE 3 TARIKKE
+        ================================================== */}
+
+        <h2>React Fragment</h2>
+
+        <p>
+          Jab hume multiple JSX elements return karne hote hain,
+          tab hume unhe ek parent element ke andar wrap karna
+          padta hai.
+        </p>
+
+        {/* METHOD 1: React.Fragment */}
+
+        <React.Fragment>
+          <h3>Method 1: React.Fragment</h3>
+          <p>Ye explicit Fragment syntax hai.</p>
+        </React.Fragment>
+
+        {/* METHOD 2: Short Fragment Syntax */}
+
+        <>
+          <h3>Method 2: Empty Fragment</h3>
+          <p>Ye React Fragment ka short syntax hai.</p>
+        </>
+
+        {/* METHOD 3: Normal div */}
+
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+          <h3>Method 3: Normal div</h3>
+          <p>Ye ek actual HTML element hai.</p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
+        {/* ==================================================
+            4. JAVASCRIPT MAP() METHOD
+        ================================================== */}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <h2>JavaScript map() Method</h2>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <p>
+          map() array ke har element par callback function
+          execute karta hai aur ek naya array return karta hai.
+        </p>
+
+        <h3>Fruits List:</h3>
+
+        <ul>
+          {/* 
+            items.map() kya kar raha hai?
+
+            1. items array ke har element ko read karta hai.
+            2. Har element ke liye callback function chalata hai.
+            3. item mein current fruit ki value aati hai.
+            4. index mein current element ka index aata hai.
+            5. Har fruit ke liye ek JSX li element return hota hai.
+            6. React returned elements ko UI mein render karta hai.
+
+            key React ko list ke elements identify karne mein
+            help karti hai.
+          */}
+
+          {items.map((item, index) => {
+            return (
+              <li key={item}>
+                {index + 1}. {item}
+              </li>
+            );
+          })}
+        </ul>
+
+      </div>
+
+    </React.Fragment>
+  );
 }
 
-export default App
+// App component ko export kar rahe hain
+// taaki doosri files mein ise import kar sakein.
+export default App;
