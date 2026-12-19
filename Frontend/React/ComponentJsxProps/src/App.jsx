@@ -173,6 +173,8 @@ import Books from "./components/Books";
 // Child.jsx ke children prop demo ke liye is component ko App parent mein import kiya gaya hai.
 import Child from "./components/Child";
 import Counter from "./components/hooks/Counter";
+import Parent from "./components/LiftingStateUp/Parent";
+import Todo from "./components/Event/Todo"
 
 /*
 Navbar.jsx mein Navbar component Default Export hai.
@@ -447,7 +449,12 @@ function App() {
       </div> */}
 
       {/* HOOKS */}
-      <Counter />
+      {/* <Counter />
+      <Parent/> */}
+      
+
+      {/* Event */}
+      <Todo/>
     </>
   );
 
