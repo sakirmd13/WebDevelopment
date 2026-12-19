@@ -4,6 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
+// Ye config JS/JSX files ke liye recommended JavaScript, React Hooks aur React Refresh rules set karti hai.
 export default defineConfig([
   globalIgnores(['dist']),
   {

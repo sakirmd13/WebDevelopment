@@ -3,6 +3,7 @@ import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
+// Vite plugins React JSX support aur Tailwind CSS processing enable karte hain.
 export default defineConfig({
   devtools: {
     // Remove this `apply` property to enable devtools for build as well

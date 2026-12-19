@@ -167,7 +167,11 @@ import Navbar from "./components/Navbar";
 
 import Props from "./components/Promps";
 
-import Products from "./components/products";
+import Products from "./components/Products";
+
+import Books from "./components/Books";
+// Child.jsx ke children prop demo ke liye is component ko App parent mein import kiya gaya hai.
+import Child from "./components/Child";
 
 /*
 Navbar.jsx mein Navbar component Default Export hai.
@@ -179,6 +183,8 @@ Isliye import karte waqt {} use nahi kiya gaya.
 // PART 4: Props data
 // ========================================================
 const students = [
+  // Har object ek student record represent karta hai.
+  // id React list rendering ke liye unique key banega.
   {
     id: 1,
     name: "Aarav Sharma",
@@ -224,6 +230,8 @@ const students = [
 ];
 
 const products = [
+  // Array of objects product catalog ka data model hai.
+  // Ye data parent App se Products child ko props ke through bheja jayega.
   {
     id: 1,
     name: "Classic Cotton T-Shirt",
@@ -285,6 +293,14 @@ const products = [
       "Microwave aur dishwasher safe matte black ceramic mug, chai aur coffee lovers ke liye.",
   },
 ];
+
+const user = {
+  // Ye object Navbar ko parent se bheja gaya data hai.
+  // isLoggedIn login state aur name display naam decide karta hai.
+  name: "Sakir",
+  // isLoggedIn: false,
+  isLoggedIn: true,
+};
 // ========================================================
 // PART 4: PARENT COMPONENT CREATE KARNA
 // ========================================================
@@ -359,7 +375,7 @@ function App() {
       Ye component Navbar.jsx se import hua hai.
       */}
 
-      <Navbar />
+      <Navbar user={user}/>
 
       {/* ================================================
           CHILD COMPONENT 3: NAMED EXPORT
@@ -406,14 +422,27 @@ function App() {
 
       <DiffrenceNameExportVsDefaultxport />
 
+      {/* Products child ko parent ka products array prop ke through bheja gaya hai. */}
       <Products products={products} />
 
       <div>
+        {/* map() students array ke har object par chalega aur ek Props card create karega. */}
+        {/* Destructuring ke through object ke naam, roll, email, city aur id variables milte hain. */}
+        {/* key={id} har list item ko React ke liye stable aur unique identity deta hai. */}
         {students.map(({ name, roll, email, city, id }) => {
           return (
             <Props key={id} name={name} roll={roll} email={email} city={city} />
           );
         })}
+      </div>
+      {/* Books component apna local booksData array map karke reusable Product cards banata hai. */}
+      <Books />
+      {/* children prop opening aur closing tag ke beech ka JSX receive karta hai. */}
+      <div>
+        <Child>
+          <p>Hello Sakir</p>
+          <h3>Welcome to React</h3>
+        </Child>
       </div>
     </>
   );

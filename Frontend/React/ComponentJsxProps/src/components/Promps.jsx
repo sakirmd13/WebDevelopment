@@ -65,6 +65,7 @@
 
 //object destruchring
 const Promps = ({name,roll,email,city}) => {
+  // Props object ko destructure karne se name, roll, email aur city seedhe available ho jaate hain.
   return (
     <>
       {/*
@@ -73,8 +74,10 @@ const Promps = ({name,roll,email,city}) => {
         Ye actual DOM mein extra HTML element create nahi karta.
       */}
 
+      {/* Tailwind ke max-width, border, shadow, spacing aur hover classes student card ki visual design banati hain. */}
       <div className="max-w-sm bg-white border border-gray-200 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 m-4 overflow-hidden">
         {/* Card Header: Name aur Roll Number */}
+        {/* JSX curly braces ke andar variables ko read aur render kiya gaya hai. */}
         <div className="bg-slate-800 px-5 py-4 flex items-center justify-between">
           <h3 className="text-lg font-bold text-white tracking-wide">
             {name}

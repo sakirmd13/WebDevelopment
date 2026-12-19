@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* :root poori application ke liye reusable CSS custom properties aur base design values rakhta hai. */
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -53,10 +54,12 @@
 }
 
 body {
+  /* Browser ka default body margin hata kar React app ko controlled layout dete hain. */
   margin: 0;
 }
 
 #root {
+  /* #root index.html ke mounting point ko target karta hai aur application ki main width/control set karta hai. */
   width: 1126px;
   max-width: 100%;
   margin: 0 auto;

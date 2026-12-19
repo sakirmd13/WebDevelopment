@@ -1,5 +1,7 @@
 const DiffrenceNameExportVsDefaultxport = () => {
   return (
+    // Ye component named aur default export ke difference ko HTML table mein dikhata hai.
+    // border, cellPadding aur cellSpacing attributes table ke HTML appearance ko directly control karte hain.
     <div>
       <h1>Name Export Vs Default Export</h1>
 

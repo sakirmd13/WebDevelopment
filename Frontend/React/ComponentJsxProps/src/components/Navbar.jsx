@@ -1,4 +1,3 @@
-
 /*
 ==========================================================
                   NAVBAR COMPONENT
@@ -42,11 +41,12 @@ Fragment browser DOM mein extra div create nahi karta.
 ==========================================================
 */
 
-
 // STEP 1: NAVBAR FUNCTIONAL COMPONENT
 
-const Navbar = () => {
+const Navbar = ({ user }) => {
 
+  // Nested object destructuring user prop se isLoggedIn aur name values nikalti hai.
+  const {isLoggedIn,name}=user;
   /*
   Navbar ek Arrow Function Component hai.
 
@@ -54,15 +54,12 @@ const Navbar = () => {
   React is function ke returned UI ko render karega.
   */
 
-
   // STEP 2: JSX RETURN
 
   return (
-
     // STEP 3: SHORT FRAGMENT
 
     <>
-
       {/*
       Yahan Short Fragment Syntax use kiya gaya hai.
 
@@ -82,7 +79,6 @@ const Navbar = () => {
       {/* STEP 4: UNORDERED LIST */}
 
       <ul>
-
         {/*
         ul ka full form Unordered List hai.
 
@@ -107,10 +103,11 @@ const Navbar = () => {
 
         <li>Contact</li>
 
+        {/*conditinal randring */}
+        {/* Ternary operator login state ke according name ya "Login" text choose karta hai. */}
+        <li>{isLoggedIn ? name : "Login"}</li>
       </ul>
-
     </>
-
   );
 
   /*
@@ -121,7 +118,6 @@ const Navbar = () => {
   React is UI ko parent component ke andar render karega.
   */
 };
-
 
 // STEP 6: DEFAULT EXPORT
 

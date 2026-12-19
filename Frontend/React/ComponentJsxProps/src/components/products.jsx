@@ -1,7 +1,9 @@
 
 import Product from "./Product";
 
-const Products = ({ products }) => {
+// Destructuring products prop ko leta hai aur missing value ki situation mein empty array default use karta hai.
+const Products = ({ products=[] }) => {
+  // props ka default value [] hai, isliye products missing ho toh .map() crash nahi karega.
   return (
     // Main Container: Full width + responsive padding
     <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -18,9 +20,12 @@ const Products = ({ products }) => {
       </div>
 
       {/* Responsive Grid Layout */}
+      {/* Tailwind ke responsive prefixes breakpoint badhne par columns ki sankhya badhate hain. */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
 
         {/* Products Array ko map karke Product components render karna */}
+        {/* map() har product ke liye ek reusable Product component banata hai. */}
+        {/* id ko key dene se React list items ko efficiently track aur update karta hai. */}
         {products.map(({ id, name, title, price, image, description }) => {
           return (
             <Product
