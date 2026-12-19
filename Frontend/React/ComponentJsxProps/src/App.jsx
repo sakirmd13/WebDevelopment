@@ -164,7 +164,10 @@ from "./components/Namexport";
 // Navbar.jsx se Navbar component import kar rahe hain.
 
 import Navbar from "./components/Navbar";
-import Product from "./components/Product";
+
+import Props from "./components/Promps";
+
+import Products from "./components/products";
 
 /*
 Navbar.jsx mein Navbar component Default Export hai.
@@ -172,6 +175,116 @@ Navbar.jsx mein Navbar component Default Export hai.
 Isliye import karte waqt {} use nahi kiya gaya.
 */
 
+// ========================================================
+// PART 4: Props data
+// ========================================================
+const students = [
+  {
+    id: 1,
+    name: "Aarav Sharma",
+    roll: 101,
+    email: "aarav.sharma@example.com",
+    city: "Delhi",
+  },
+  {
+    id: 2,
+    name: "Priya Verma",
+    roll: 102,
+    email: "priya.verma@example.com",
+    city: "Mumbai",
+  },
+  {
+    id: 3,
+    name: "Rohan Khan",
+    roll: 103,
+    email: "rohan.khan@example.com",
+    city: "Bengaluru",
+  },
+  {
+    id: 4,
+    name: "Ananya Singh",
+    roll: 104,
+    email: "ananya.singh@example.com",
+    city: "Lucknow",
+  },
+  {
+    id: 5,
+    name: "Vikram Patel",
+    roll: 105,
+    email: "vikram.patel@example.com",
+    city: "Ahmedabad",
+  },
+  {
+    id: 6,
+    name: "Neha Gupta",
+    roll: 106,
+    email: "neha.gupta@example.com",
+    city: "Jaipur",
+  },
+];
+
+const products = [
+  {
+    id: 1,
+    name: "Classic Cotton T-Shirt",
+    title: "Men's Premium White Crew Neck Cotton T-Shirt",
+    price: 799,
+    image:
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+    description:
+      "100% pure breathable cotton se bana comfortable aur lightweight white t-shirt, daily wear ke liye best.",
+  },
+  {
+    id: 2,
+    name: "Wireless Headphones",
+    title: "Noise Cancelling Over-Ear Bluetooth Headphones",
+    price: 2499,
+    image:
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+    description:
+      "Deep bass, active noise cancellation aur 30 ghante ki battery life ke saath aane wale wireless headphones.",
+  },
+  {
+    id: 3,
+    name: "Running Sneakers",
+    title: "Lightweight Breathable Mesh Sports Running Shoes",
+    price: 1899,
+    image:
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+    description:
+      "Cushioned sole aur air-mesh fabric ke saath running aur gym workouts ke liye design kiye gaye shoes.",
+  },
+  {
+    id: 4,
+    name: "Smart Watch",
+    title: "AMOLED Display Fitness & Heart Rate Smart Watch",
+    price: 3299,
+    image:
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80",
+    description:
+      "Water-resistant design, heart rate monitor, step counter aur call notifications ke saath smart watch.",
+  },
+  {
+    id: 5,
+    name: "Travel Backpack",
+    title: "Waterproof Laptop & Everyday Travel Backpack (30L)",
+    price: 1299,
+    image:
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
+    description:
+      "15.6-inch laptop compartment, multiple pockets aur waterproof material ke saath durable backpack.",
+  },
+  {
+    id: 6,
+    name: "Ceramic Coffee Mug",
+    title: "Matte Finish Handcrafted Ceramic Coffee Mug (350ml)",
+    price: 349,
+    image:
+      "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80",
+    description:
+      "Microwave aur dishwasher safe matte black ceramic mug, chai aur coffee lovers ke liye.",
+  },
+];
 // ========================================================
 // PART 4: PARENT COMPONENT CREATE KARNA
 // ========================================================
@@ -293,7 +406,15 @@ function App() {
 
       <DiffrenceNameExportVsDefaultxport />
 
-      <Product/>
+      <Products products={products} />
+
+      <div>
+        {students.map(({ name, roll, email, city, id }) => {
+          return (
+            <Props key={id} name={name} roll={roll} email={email} city={city} />
+          );
+        })}
+      </div>
     </>
   );
 
