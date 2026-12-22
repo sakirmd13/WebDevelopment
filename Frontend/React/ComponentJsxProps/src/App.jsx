@@ -177,6 +177,7 @@ import Parent from "./components/LiftingStateUp/Parent";
 import Todo from "./components/Event/Todo";
 import ReactElement from "./components/vartual_DOM/ReactElement";
 import Rebuild from "./components/vartual_DOM/Rebuild";
+import Key from "./components/vartual_DOM/Key";
 
 /*
 Navbar.jsx mein Navbar component Default Export hai.
@@ -457,7 +458,8 @@ function App() {
       {/* Event */}
       {/* <Todo/> */}
       {/* <ReactElement /> */}
-      <Rebuild />
+      {/* <Rebuild /> */}
+      <Key/>
     </>
   );
 
