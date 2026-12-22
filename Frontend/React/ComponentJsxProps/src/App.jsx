@@ -174,8 +174,9 @@ import Books from "./components/Books";
 import Child from "./components/Child";
 import Counter from "./components/hooks/Counter";
 import Parent from "./components/LiftingStateUp/Parent";
-import Todo from "./components/Event/Todo"
+import Todo from "./components/Event/Todo";
 import ReactElement from "./components/vartual_DOM/ReactElement";
+import Rebuild from "./components/vartual_DOM/Rebuild";
 
 /*
 Navbar.jsx mein Navbar component Default Export hai.
@@ -430,10 +431,10 @@ function App() {
       {/* <Products products={products} /> */}
 
       {/* <div> */}
-        {/* map() students array ke har object par chalega aur ek Props card create karega. */}
-        {/* Destructuring ke through object ke naam, roll, email, city aur id variables milte hain. */}
-        {/* key={id} har list item ko React ke liye stable aur unique identity deta hai. */}
-        {/* {students.map(({ name, roll, email, city, id }) => {
+      {/* map() students array ke har object par chalega aur ek Props card create karega. */}
+      {/* Destructuring ke through object ke naam, roll, email, city aur id variables milte hain. */}
+      {/* key={id} har list item ko React ke liye stable aur unique identity deta hai. */}
+      {/* {students.map(({ name, roll, email, city, id }) => {
           return (
             <Props key={id} name={name} roll={roll} email={email} city={city} />
           );
@@ -452,11 +453,11 @@ function App() {
       {/* HOOKS */}
       {/* <Counter />
       <Parent/> */}
-      
 
       {/* Event */}
       {/* <Todo/> */}
-      <ReactElement />
+      {/* <ReactElement /> */}
+      <Rebuild />
     </>
   );
 
