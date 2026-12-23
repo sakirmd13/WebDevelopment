@@ -181,6 +181,7 @@ import Key from "./components/vartual_DOM/Key";
 import ProductsTest from "./components/vartual_DOM/ProductsTest";
 import ControlledComponent from "./components/Form/ControlledComponent"
 import UnControlledComponent from "./components/Form/UnControlledComponent"
+import UseRefUsingUncontrolComponent from "./components/UseRef/UseRefUsingUncontrolComponent";
 
 /*
 Navbar.jsx mein Navbar component Default Export hai.
@@ -464,8 +465,9 @@ function App() {
       {/* <Rebuild /> */}
       {/* <Key/> */}
       {/* <ProductsTest /> */}
-      <ControlledComponent/>
-      <UnControlledComponent/>
+      {/* <ControlledComponent/>
+      <UnControlledComponent/> */}
+      <UseRefUsingUncontrolComponent/>
     </>
   );
 
