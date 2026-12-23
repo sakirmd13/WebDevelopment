@@ -6,9 +6,7 @@ import React, { useEffect, useState } from "react";
 // ==================================================
 
 function Timer() {
-
   useEffect(() => {
-
     console.log("Timer mounted");
 
     // ==================================================
@@ -18,12 +16,13 @@ function Timer() {
     /*
       setInterval() kya karta hai?
 
-      Ye kisi function ko fixed time interval ke baad
+      Ye diye gaye time interval par function ko
       baar-baar execute karta hai.
 
       1000 milliseconds = 1 second
 
-      Yaha har 1 second mein console par Timer print hoga.
+      Yaha har 1 second mein console par
+      "Timer Running" print hoga.
     */
 
     let id = setInterval(() => {
@@ -35,7 +34,6 @@ function Timer() {
     // ==================================================
 
     return () => {
-
       console.log("Timer cleanup");
 
       /*
@@ -43,16 +41,13 @@ function Timer() {
 
         setInterval() ko stop karta hai.
 
-        Agar clearInterval nahi lagayenge,
-        toh timer background mein chalta reh sakta hai.
-
-        Isliye component unmount hone par timer stop karna
-        zaroori hai.
+        Jab Timer component unmount hoga,
+        tab cleanup function execute hoga
+        aur interval stop ho jayega.
       */
 
       clearInterval(id);
     };
-
   }, []);
 
   return (
@@ -68,29 +63,63 @@ function Timer() {
 // ==================================================
 
 const CleanupFunctionInReact = () => {
-
   const [showTimer, setShowTimer] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
+
+  // ==================================================
+  // 5. TOGGLE FUNCTION
+  // ==================================================
+
+  function handleToggle() {
+    // Button click hone par loader show hoga.
+    setIsLoading(true);
+
+    /*
+      setTimeout() kya karta hai?
+
+      Diye gaye delay ke baad function ko ek baar
+      execute karta hai.
+
+      Yaha 1000ms = 1 second baad:
+      1. Loader hide hoga.
+      2. Timer show/hide hoga.
+    */
+
+    setTimeout(() => {
+      setIsLoading(false);
+
+      // Previous state ko reverse karega.
+      setShowTimer((prev) => !prev);
+    }, 1000);
+  }
+
+  // ==================================================
+  // 6. JSX / UI
+  // ==================================================
 
   return (
     <div>
-
       <h1>Cleanup Function in React</h1>
 
       {/*
         Conditional Rendering:
 
-        showTimer true  = Timer component UI mein dikhega.
-        showTimer false = Timer component remove ho jayega.
+        isLoading true  = Loader show hoga.
+        isLoading false = Timer ki condition check hogi.
 
-        Remove hone ko Unmounting kehte hain.
+        showTimer true  = Timer mount hoga.
+        showTimer false = Timer unmount hoga.
       */}
 
-      {showTimer && <Timer />}
+      {isLoading ? (
+        <div className="loader"></div>
+      ) : (
+        showTimer && <Timer />
+      )}
 
-      <button onClick={() => setShowTimer((prev) => !prev)}>
+      <button onClick={handleToggle}>
         Toggle Timer
       </button>
-
     </div>
   );
 };

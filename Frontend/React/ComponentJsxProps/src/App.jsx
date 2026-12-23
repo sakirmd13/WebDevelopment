@@ -183,6 +183,7 @@ import ControlledComponent from "./components/Form/ControlledComponent"
 import UnControlledComponent from "./components/Form/UnControlledComponent"
 import UseRefUsingUncontrolComponent from "./components/UseRef/UseRefUsingUncontrolComponent";
 import UseEffectInReact from "./components/UseEffect/UseEffectInReact";
+import CleanupFunctionInReact from "./components/UseEffect/CleanupFunctionInReact";
 
 /*
 Navbar.jsx mein Navbar component Default Export hai.
@@ -469,7 +470,8 @@ function App() {
       {/* <ControlledComponent/>
       <UnControlledComponent/> */}
       {/* <UseRefUsingUncontrolComponent/> */}
-      <UseEffectInReact/>
+      {/* <UseEffectInReact/> */}
+      <CleanupFunctionInReact/>
     </>
   );
 
