@@ -187,6 +187,7 @@ import CleanupFunctionInReact from "./components/UseEffect/CleanupFunctionInReac
 import Axios from "./components/UseEffect/Axios";
 import Routing from "./components/ReactRouter/Routing/JugarRouting";
 import ReactRoutingDOM from "./components/ReactRouter/Routing/ReactRoutingDOM";
+import SideBarRoute from "./components/ReactRouter/Routing/SideBarRoute";
 
 import { BrowserRouter } from "react-router-dom";
 /*
@@ -480,6 +481,7 @@ function App() {
       <Routing />
       <BrowserRouter>
         <ReactRoutingDOM />
+        <SideBarRoute/>
       </BrowserRouter>
     </>
   );
