@@ -1,58 +1,83 @@
-import { Outlet, NavLink } from "react-router-dom";
+
+import { useState } from "react";
+import { Outlet } from "react-router-dom";
 
 const NavBarComponent = () => {
-  // Active aur inactive links ke liye dynamic Tailwind classes
-  const navLinkStyles = ({ isActive }) =>
-    `px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
-      isActive
-        ? "bg-blue-600 text-white shadow-sm"
-        : "text-gray-700 hover:bg-blue-50 hover:text-blue-600"
-    }`;
+  const [page, setPage] = useState("home");
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
-      {/* Navigation menu */}
-      <nav className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            {/* Brand / Logo */}
-            <div className="text-xl font-bold text-blue-600 tracking-tight">
-              MyApp
-            </div>
+    <>
+      <div>
+        {/* Navigation menu */}
+        <ul>
+          {/* Click karne par page ki value "home" ho jayegi */}
+          <li onClick={() => setPage("home")}>Home</li>
 
-            {/* Links */}
-            <ul className="flex items-center space-x-2 sm:space-x-4">
-              {/* Click karne par Home route par navigate hoga */}
-              <li>
-                <NavLink to="/" className={navLinkStyles}>
-                  Home
-                </NavLink>
-              </li>
+          {/* Click karne par page ki value "productPage" ho jayegi */}
+          <li onClick={() => setPage("productPage")}>Product Page</li>
 
-              {/* Click karne par Product Page route par navigate hoga */}
-              <li>
-                <NavLink to="/product-page" className={navLinkStyles}>
-                  Product Page
-                </NavLink>
-              </li>
+          {/* Click karne par page ki value "aboutus" ho jayegi */}
+          <li onClick={() => setPage("aboutus")}>About us</li>
+        </ul>
 
-              {/* Click karne par About Us route par navigate hoga */}
-              <li>
-                <NavLink to="/about-us" className={navLinkStyles}>
-                  About us
-                </NavLink>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </nav>
+        {/* Current page ki value display hogi */}
+        <h2>Current Page: {page}</h2>
+      </div>
 
-      {/* Outlet nested child route ke component ko render karta hai */}
-      <main className="grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Outlet />
-      </main>
-    </div>
+      {/* Child Route ka component yahan render hoga */}
+      <Outlet />
+    </>
   );
 };
 
 export default NavBarComponent;
+
+
+// ==================================================
+// NAVBAR COMPONENT - STEP BY STEP
+// ==================================================
+
+// Step 1:
+// useState ko import kiya.
+// Iska use component ke andar state manage karne ke liye hota hai.
+
+// Step 2:
+// Outlet ko react-router-dom se import kiya.
+// Outlet nested child route ko render karne ke liye use hota hai.
+
+// Step 3:
+// NavBarComponent naam ka functional component create kiya.
+
+// Step 4:
+// useState("home") se page naam ka state variable banaya.
+// Initially page ki value "home" hai.
+
+// Step 5:
+// Navigation menu create kiya using <ul> and <li>.
+
+// Step 6:
+// Har li element par onClick event lagaya.
+// Click karne par setPage() execute hota hai.
+
+// Step 7:
+// Current page ki value display karne ke liye
+// JSX mein {page} use kiya.
+
+// Step 8:
+// Outlet add kiya.
+// Iski help se matching Child Route ka component
+// Navbar ke neeche render hoga.
+
+
+// ==================================================
+// IMPORTANT NOTE
+// ==================================================
+
+// Abhi useState aur Outlet dono ko saath mein rakha gaya hai.
+//
+// useState = Local component state manage karta hai.
+//
+// Outlet = Nested child route render karta hai.
+//
+// Abhi hum useState ki logical limitation ko fix nahi karenge.
+// Isko next implementation mein separately solve karenge.

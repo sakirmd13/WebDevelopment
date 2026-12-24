@@ -188,6 +188,8 @@ import Axios from "./components/UseEffect/Axios";
 import Routing from "./components/ReactRouter/Routing/JugarRouting";
 import ReactRoutingDOM from "./components/ReactRouter/Routing/ReactRoutingDOM";
 import SideBarRoute from "./components/ReactRouter/Routing/SideBarRoute";
+import SidebarRoutWithLink from "./components/ReactRouter/Routing/SidebarRoutWithLink";
+import SidebarRoutWithNavLink from "./components/ReactRouter/Routing/SidebarRoutWithNavLink";
 
 import { BrowserRouter } from "react-router-dom";
 /*
@@ -478,10 +480,12 @@ function App() {
       {/* <UseEffectInReact/> */}
       {/* <CleanupFunctionInReact/> */}
       {/* <Axios/> */}
-      <Routing />
+      {/* <Routing /> */}
       <BrowserRouter>
-        <ReactRoutingDOM />
-        <SideBarRoute/>
+        {/* <ReactRoutingDOM /> */}
+        {/* <SideBarRoute /> */}
+        {/* <SidebarRoutWithLink/> */}
+        <SidebarRoutWithNavLink/>
       </BrowserRouter>
     </>
   );
