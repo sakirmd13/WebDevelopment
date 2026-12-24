@@ -16,6 +16,7 @@ const Routing = () => {
       {page == "home" && <HomeComponent />}
       {page == "productPage" && <ProductComponent />}
       {page == "aboutus" && <AboutUsComponent />}
+      {/* hfygfieweygifweyf */}
     </div>
   );
 };
