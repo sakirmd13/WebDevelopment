@@ -42,6 +42,16 @@ const NavBarComponentWithLink = () => {
                   About us
                 </NavLink>
               </li>
+              <li>
+                <NavLink to="/dashboard" className={navLinkStyles}>
+                  Dashboard
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/login" className={navLinkStyles}>
+                  Login
+                </NavLink>
+              </li>
             </ul>
           </div>
         </div>

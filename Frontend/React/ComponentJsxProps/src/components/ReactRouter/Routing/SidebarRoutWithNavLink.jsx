@@ -5,13 +5,15 @@ import HomeComponent from "../RoutingComponent/HomeComponent";
 import ProductComponent from "../RoutingComponent/ProductComponent";
 import AboutUsComponent from "../RoutingComponent/AboutUsComponent";
 import NotFound from "../RoutingComponent/NotFound";
-import NavBarComponentWithLink from "../RoutingComponent/NavBarComponentWithLink";
+import NavBarComponentWithNavLink from "../RoutingComponent/NavBarComponentWithNavLink";
+import DasbordComponent from "../../NavigationJs/DasbordComponent";
+import LoginComponent from "../../NavigationJs/LoginComponent";
 
-const SidebarRoutWithLink = () => {
+const SidebarRoutWithNavLink = () => {
   return (
     <Routes>
       {/* Parent Route: Navbar har child route par visible rahega */}
-      <Route path="/" element={<NavBarComponentWithLink/>}>
+      <Route path="/" element={<NavBarComponentWithNavLink />}>
         {/* Default Child Route: URL "/" hone par HomeComponent render hoga */}
         <Route index element={<HomeComponent />} />
 
@@ -20,7 +22,9 @@ const SidebarRoutWithLink = () => {
 
         {/* Child Route: URL "/about-us" hone par AboutUsComponent render hoga */}
         <Route path="about-us" element={<AboutUsComponent />} />
+        <Route path="dashboard" element={<DasbordComponent />} />
       </Route>
+      <Route path="login" element={<LoginComponent />} />
       {/* Page not found ke liye bas path me * star likho  */}
       {/* fall back route */}
       <Route path="*" element={<NotFound />} />
@@ -28,7 +32,7 @@ const SidebarRoutWithLink = () => {
   );
 };
 
-export default SidebarRoutWithLink;
+export default SidebarRoutWithNavLink;
 
 // ==================================================
 // NESTED ROUTING IMPLEMENTATION - STEP BY STEP
