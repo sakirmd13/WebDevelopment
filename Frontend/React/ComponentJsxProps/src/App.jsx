@@ -179,15 +179,16 @@ import ReactElement from "./components/vartual_DOM/ReactElement";
 import Rebuild from "./components/vartual_DOM/Rebuild";
 import Key from "./components/vartual_DOM/Key";
 import ProductsTest from "./components/vartual_DOM/ProductsTest";
-import ControlledComponent from "./components/Form/ControlledComponent"
-import UnControlledComponent from "./components/Form/UnControlledComponent"
+import ControlledComponent from "./components/Form/ControlledComponent";
+import UnControlledComponent from "./components/Form/UnControlledComponent";
 import UseRefUsingUncontrolComponent from "./components/UseRef/UseRefUsingUncontrolComponent";
 import UseEffectInReact from "./components/UseEffect/UseEffectInReact";
 import CleanupFunctionInReact from "./components/UseEffect/CleanupFunctionInReact";
-import Axios from "./components/UseEffect/Axios"
+import Axios from "./components/UseEffect/Axios";
 import Routing from "./components/ReactRouter/Routing/JugarRouting";
 import ReactRoutingDOM from "./components/ReactRouter/Routing/ReactRoutingDOM";
 
+import { BrowserRouter } from "react-router-dom";
 /*
 Navbar.jsx mein Navbar component Default Export hai.
 
@@ -476,8 +477,10 @@ function App() {
       {/* <UseEffectInReact/> */}
       {/* <CleanupFunctionInReact/> */}
       {/* <Axios/> */}
-      <Routing/>
-      <ReactRoutingDOM/>
+      <Routing />
+      <BrowserRouter>
+        <ReactRoutingDOM />
+      </BrowserRouter>
     </>
   );
 
