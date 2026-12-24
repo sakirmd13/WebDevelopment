@@ -185,6 +185,8 @@ import UseRefUsingUncontrolComponent from "./components/UseRef/UseRefUsingUncont
 import UseEffectInReact from "./components/UseEffect/UseEffectInReact";
 import CleanupFunctionInReact from "./components/UseEffect/CleanupFunctionInReact";
 import Axios from "./components/UseEffect/Axios"
+import Routing from "./components/ReactRouter/Routing/JugarRouting";
+import ReactRoutingDOM from "./components/ReactRouter/Routing/ReactRoutingDOM";
 
 /*
 Navbar.jsx mein Navbar component Default Export hai.
@@ -473,7 +475,9 @@ function App() {
       {/* <UseRefUsingUncontrolComponent/> */}
       {/* <UseEffectInReact/> */}
       {/* <CleanupFunctionInReact/> */}
-      <Axios/>
+      {/* <Axios/> */}
+      <Routing/>
+      <ReactRoutingDOM/>
     </>
   );
 
