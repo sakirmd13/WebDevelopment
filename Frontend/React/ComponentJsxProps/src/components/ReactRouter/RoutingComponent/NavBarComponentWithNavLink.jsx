@@ -1,6 +1,6 @@
 import { Outlet, NavLink } from "react-router-dom";
 
-const NavBarComponentWithLink = () => {
+const NavBarComponentWithNavLink = () => {
   // Active aur inactive links ke liye dynamic Tailwind classes
   const navLinkStyles = ({ isActive }) =>
     `px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
@@ -65,4 +65,4 @@ const NavBarComponentWithLink = () => {
   );
 };
 
-export default NavBarComponentWithLink;
+export default NavBarComponentWithNavLink;
