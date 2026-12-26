@@ -194,6 +194,8 @@ import SidebarRoutWithNavLink from "./components/ReactRouter/Routing/SidebarRout
 import { BrowserRouter } from "react-router-dom";
 import Propdriling from "./components/ContextAPI/Propdriling";
 import ContextApi from "./components/ContextAPI/ContextApi";
+import ThemNavBar from "./components/ContextAPI/ThemNavBar";
+import { ThemeProvider } from "./components/ContextAPI/ThemeContext";
 /*
 Navbar.jsx mein Navbar component Default Export hai.
 
@@ -491,6 +493,10 @@ function App() {
       </BrowserRouter>
       {/* <Propdriling/> */}
       <ContextApi />
+
+      <ThemeProvider>
+        <ThemNavBar />
+      </ThemeProvider>
     </>
   );
 
