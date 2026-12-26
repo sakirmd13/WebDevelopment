@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { use, useContext } from "react";
 
 // ContextApi.jsx se Context import kar rahe hain
 import { UserContex } from "./ContextApi";
@@ -7,7 +7,10 @@ import { UserContex } from "./ContextApi";
 function GrandChild() {
   // useContext ke through Provider se data receive kar rahe hain
   // UserContex wahi Context object hai jo ContextApi.jsx mein create hua
-  const value = useContext(UserContex);
+//   const value = useContext(UserContex);
+
+//  react 19 ke baad se hun useContext ki jagh use karte hai 
+  const value = use(UserContex)
 
   return (
     <div className="bg-emerald-600 text-white p-4 mt-3 rounded-lg border-2 border-emerald-300 shadow-md">
