@@ -1,4 +1,3 @@
-
 import React, { createContext } from "react";
 import Context from "./Context";
 
@@ -18,11 +17,12 @@ const ContextApi = () => {
       {/* Step 4: Provider ke through data provide kar rahe hain */}
       {/* value={userName} se "wahid" value share hogi */}
       <UserContex.Provider value={userName}>
-
         {/* Context component Provider ke andar render hoga */}
         <Context />
-
       </UserContex.Provider>
+
+      {/* react 19 me provider ka use nahi karne se bhi same kaam hota hai  */}
+      {/* <UserContex value={userName}></UserContex> */}
     </div>
   );
 };
