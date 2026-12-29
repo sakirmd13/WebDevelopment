@@ -10,6 +10,7 @@ const HigherOrderComponent = () => {
           another component with addition behavior
         </p>
         <p>eg:- Dashboard Setting Profile</p>
+        <p>High order function ko utils folder ke under likhte hai our with se file name start hota ahi </p>
       </div>
     </>
   );
