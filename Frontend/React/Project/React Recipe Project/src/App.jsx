@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router-dom";import Navbar from "./Components/Navbar";
+import { Routes, Route } from "react-router-dom";
+import Navbar from "./Components/Navbar";
 import Home from "./Pages/Home";
 import NotFound from "./Pages/NotFound";
 import RecipeDetail from "./Pages/RecipeDetail";

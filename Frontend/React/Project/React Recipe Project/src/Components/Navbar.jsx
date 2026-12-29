@@ -1,5 +1,4 @@
-import React from "react";
-import {Link } from "react-router-dom"
+import { Link } from "react-router-dom";
 const Navbar = () => {
   return (
     <header className="sticky top-0 z-10 bg-card/95 backdrop-blur-sm border-b border-border shadow-xs">

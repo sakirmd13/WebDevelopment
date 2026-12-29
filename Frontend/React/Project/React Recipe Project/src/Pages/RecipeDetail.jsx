@@ -2,31 +2,41 @@ import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import axios from "axios";
 function RecipeDetail() {
-  //
   const { id } = useParams();
-  //
-  const [recipe, setRecipe] = useState({});//
-  const [loading, setLoading] = useState(true); //
-  const [errormessage, setError] = useState(""); //
+  const [recipe, setRecipe] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [errormessage, setError] = useState("");
 
-  //
-  async function fetchRecipe() {
-    try {
-      const { data } = await axios.get(`https://dummyjson.com/recipes/${id}`);
-      setRecipe(data);
-    } catch (error) {
-      setError("Could not load recipe details. Please try again");
-    } finally {
-      setLoading(false);
-    }
-  }
-  //
   useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchRecipe() {
+      setLoading(true);
+      setError("");
+
+      try {
+        const { data } = await axios.get(
+          `https://dummyjson.com/recipes/${id}`,
+          { signal: controller.signal },
+        );
+        setRecipe(data);
+      } catch {
+        if (!controller.signal.aborted) {
+          setError("Could not load recipe details. Please try again");
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
     fetchRecipe();
+    return () => controller.abort();
   }, [id]);
 
   if (loading) {
-    return <p className="text-center py-6 text-muted">Loding...</p>;
+    return <p className="text-center py-6 text-muted">Loading...</p>;
   }
 
   if (errormessage) {

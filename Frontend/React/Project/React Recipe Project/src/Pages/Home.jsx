@@ -74,9 +74,6 @@ function Home() {
 
   return (
     <main className="max-w-6xl mx-auto px-4 py-8">
-<<<<<<< HEAD
-      <section className="mb-10 rounded-2xl px-2 py-1 text-center sm:px-10">
-=======
       <section className="mb-10 rounded-2xl border border-border bg-card px-6 py-10 text-center sm:px-10">
         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-accent">
           Find something delicious
@@ -88,8 +85,6 @@ function Home() {
           Search recipes by name, ingredient, or cuisine, then explore the
           details one dish at a time.
         </p>
-
->>>>>>> 0c0067e75fa0e392be66aebc13054d63875380d8
         <form
           className="mx-auto mt-7 flex max-w-xl flex-col gap-3 sm:flex-row"
           onSubmit={handleSearchSubmit}
@@ -109,11 +104,7 @@ function Home() {
           />
           <button
             type="submit"
-<<<<<<< HEAD
             className="rounded-lg bg-accent px-6 py-3 font-semibold text-white transition hover:bg-accent-hover focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent"
-=======
-            className="rounded-lg bg-accent px-6 py-3 font-semibold text-white transition hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
->>>>>>> 0c0067e75fa0e392be66aebc13054d63875380d8
           >
             Search recipes
           </button>
@@ -121,11 +112,7 @@ function Home() {
             <button
               type="button"
               onClick={handleClearSearch}
-<<<<<<< HEAD
               className="rounded-lg border border-border px-4 py-3 font-medium text-text transition hover:bg-background focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-accent"
-=======
-              className="rounded-lg border border-border px-4 py-3 font-medium text-text transition hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
->>>>>>> 0c0067e75fa0e392be66aebc13054d63875380d8
             >
               Clear
             </button>
