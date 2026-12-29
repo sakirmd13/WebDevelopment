@@ -5,9 +5,11 @@ RecipeFinder is a responsive React recipe browser built with Vite and Tailwind C
 ## Features
 
 - Browse recipes in a responsive card grid
+- Search recipes by name, ingredient, or cuisine
 - View cuisine, difficulty, rating, preparation time, and cooking time
 - Open a recipe detail page with ingredients and instructions
-- Load additional recipes from the API
+- Load additional recipes with paginated results
+- See loading, empty, and recoverable error states
 - Navigate between pages with React Router
 
 ## Tech Stack
@@ -53,7 +55,8 @@ Open the local URL printed by Vite, usually `http://localhost:5173`.
 
 Recipe data is fetched from DummyJSON:
 
-- `GET https://dummyjson.com/recipes?limit=6&skip=<count>` - recipe list
+- `GET https://dummyjson.com/recipes?limit=6&skip=<count>` - paginated recipe list
+- `GET https://dummyjson.com/recipes/search?q=<query>&limit=6&skip=<count>` - recipe search
 - `GET https://dummyjson.com/recipes/<id>` - recipe details
 
 An internet connection is required to load recipe data.

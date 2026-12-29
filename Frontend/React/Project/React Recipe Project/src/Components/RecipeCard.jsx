@@ -1,5 +1,3 @@
-
-import React from "react";
 import { Link } from "react-router-dom";
 
 // RecipeCard component parent component se recipe ka data receive karta hai
