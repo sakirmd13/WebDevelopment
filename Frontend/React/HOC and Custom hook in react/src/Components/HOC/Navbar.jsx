@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router";
 const Navbar = () => {
   return (
@@ -8,6 +7,8 @@ const Navbar = () => {
       <Link to={"/dashboard"}>Dashboard</Link>
       <br />
       <Link to={"/profile"}>Profile</Link>
+      <br />
+      <Link to={"/custom-hook"}>Custom Hook</Link>
     </div>
   );
 };
