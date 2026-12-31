@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { Compass, Home } from 'lucide-react'
+import React from 'react'
 import { Link } from 'react-router'
 
 function NotFound() {
@@ -14,16 +15,16 @@ function NotFound() {
           </p>
         </div>
         <div className="flex items-center justify-center gap-3 pt-2">
-          <Button asChild variant="secondary" size="lg">
-            <Link to="/">
+          <Link to="/">
+            <Button variant="secondary" size="md">
               <Home className="w-4 h-4" /> Home
-            </Link>
-          </Button>
-          <Button asChild variant="default" size="lg">
-            <Link to="/explore">
+            </Button>
+          </Link>
+          <Link to="/explore">
+            <Button variant="primary" size="md">
               <Compass className="w-4 h-4" /> Browse Gatherings
-            </Link>
-          </Button>
+            </Button>
+          </Link>
         </div>
       </div>
     </div>
